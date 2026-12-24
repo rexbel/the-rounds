@@ -6,6 +6,7 @@
 import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {originalSurface,materialAtlasReady,enhanceFacadeWindow} from './surface-atlas.js';
+import {courtIrradiance,courtIrradianceReady} from './court-lighting.js';
 
 const SIZE=256;
 const clamp=(v)=>Math.min(1,Math.max(0,v));
@@ -61,12 +62,13 @@ export function enhanceSurface(material,skyEnvironment){
  const profile=profileFor(material.name||'');if(!profile)return;detailed.add(material);
  const raster=originalSurface(material.name||'');
  const {type,family,uv,strength,tone}=profile,wet=family==='wet',brick=family==='brick',limestone=family==='limestone';
- if(wet){material.roughness=Math.min(material.roughness,.31);material.envMap=skyEnvironment||null;material.envMapIntensity=.95;material.metalness=Math.min(material.metalness,.09);}
+ if(wet){material.roughness=Math.min(material.roughness,.31);material.envMap=skyEnvironment||null;material.envMapIntensity=.48;material.metalness=Math.min(material.metalness,.09);}
  material.onBeforeCompile=shader=>{
-  shader.uniforms.roundsSurfaceMap={value:packedMap(type)};if(raster){shader.uniforms.roundsRasterMap=raster.texture;shader.uniforms.roundsRasterReady=raster.ready||materialAtlasReady;}
+  shader.uniforms.roundsSurfaceMap={value:packedMap(type)};if(wet){shader.uniforms.roundsCourtMap=courtIrradiance;shader.uniforms.roundsCourtReady=courtIrradianceReady;}if(raster){shader.uniforms.roundsRasterMap=raster.texture;shader.uniforms.roundsRasterReady=raster.ready||materialAtlasReady;}
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 roundsWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\nroundsWorld=(modelMatrix*vec4(position,1.0)).xyz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
     uniform sampler2D roundsSurfaceMap;
+    ${wet?'uniform sampler2D roundsCourtMap; uniform float roundsCourtReady;':''}
     ${raster?'uniform sampler2D roundsRasterMap; uniform float roundsRasterReady;':''}
     varying vec3 roundsWorld;
     float roundsHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -113,6 +115,18 @@ export function enhanceSurface(material,skyEnvironment){
        surfaceBump=mix(.22,surfaceBump,joint);
       }
     `:''}
+    ${wet?`
+    vec3 courtField=vec3(0.,1.,1.);
+    bool courtBaked=roundsCourtReady>.5 && absNormal.y>.72 && roundsWorld.z>.0 && roundsWorld.z<15.5 && abs(roundsWorld.x)<14.;
+    if(courtBaked){
+      vec2 cp=vec2((roundsWorld.x+14.)/28.,1.-roundsWorld.z/15.5);
+      courtField=texture2D(roundsCourtMap,cp).rgb;
+      float edge=smoothstep(.0,.035,min(min(cp.x,1.-cp.x),min(cp.y,1.-cp.y)));
+      courtField=mix(vec3(.12,1.,1.),courtField,edge);
+      // Darker, cool blue-hour stone with actual geometry occlusion. Direct
+      // and diffuse illumination remain rendered; this field supplies bounce.
+      diffuseColor.rgb*=vec3(.57,.63,.72)*mix(.45,1.,courtField.g);
+    }`:''}
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor=clamp(${wet?'mix(.20,.33,texture2D(roundsSurfaceMap,surfaceUV*.12).b)':'roughnessFactor+(surfaceSample.b-.53)*.29'},.10,.98);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -129,11 +143,28 @@ export function enhanceSurface(material,skyEnvironment){
       float mullions=.46+.54*pow(.5+.5*cos(p.x*3.05+1.7*sin(p.y*.62)),4.);
       float lanterns=exp(-abs(abs(p.x)-3.8)*2.1)*(exp(-abs(p.y-2.2)*.85)+exp(-abs(p.y-6.6)*.68)+exp(-abs(p.y-10.8)*.68));
       float street=exp(-abs(abs(p.x)-6.0)*1.65)*exp(-abs(p.y-9.8)*.5);
-      totalEmissiveRadiance+=vec3(1.0,.50,.15)*(entrance*mullions*.66+lanterns*.35+street*.17)*wetness*(.35+.65*fresnel)*(.62+.55*surfaceSample.r);
+      if(courtBaked){
+        // Spatially varying bounce off actual fixtures and the lobby, with
+        // soft shadows from real exported architecture and landscape. This
+        // never substitutes for the real planar specular reflection.
+        totalEmissiveRadiance += vec3(.43,.21,.075)*pow(courtField.r,.88)*(.57+.48*surfaceSample.r)*mix(.45,1.,courtField.g) +
+          diffuseColor.rgb*vec3(.19,.29,.49)*courtField.b*.07;
+        totalEmissiveRadiance += vec3(1.0,.46,.13)*(entrance*mullions*.45+lanterns*.30+street*.10)*wetness*(.35+.65*fresnel)*(.55+.55*surfaceSample.r);
+      }else{
+        totalEmissiveRadiance+=vec3(1.0,.50,.15)*(entrance*mullions*.66+lanterns*.35+street*.17)*wetness*(.35+.65*fresnel)*(.62+.55*surfaceSample.r);
+      }
     }`:''}
+    ${limestone?`
+      if(absNormal.y<.5 && roundsWorld.z>-.30 && roundsWorld.z<3.7 && roundsWorld.y<5.3){
+       float sideWash=exp(-pow((abs(roundsWorld.x)-5.0)*2.15,2.));
+       float upWash=exp(-abs(roundsWorld.y-1.15)*.90);
+       float canopyWash=exp(-abs(roundsWorld.y-4.5)*1.8);
+       totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.54,.21)*sideWash*(upWash*.78+canopyWash*.63);
+      }
+    `:''}
   `);
  };
- material.customProgramCacheKey=()=>`rounds-blue-hour-v2-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>`rounds-blue-hour-v4-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
 }
 
 /** Original equirectangular dusk gradient, used in rough wet-surface reflections. */

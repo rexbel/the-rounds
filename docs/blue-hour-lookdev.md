@@ -21,3 +21,19 @@ December 24, 2026. Goal: bring the real-time playable world closer to the approv
 
 ## Acceptance status
 3,888 camera combinations and 1,296 combined exported geometry rays include the updated exterior. No structural blocking in those sampled views. Existing physics route, Enlace evidence handling and direct Resume access remain required. Browser QA completed the guided route through the care wing, rejected an invented extraction, accepted an exact source quote, and recorded fictional human review. The full campus expansion and physical-device frame-rate measurements are later work. The composition matches the central doctor, curved hospital entry, warm glazing, landscaped court, wet paving and minimal interface of the concept; photographic realism is still different and no objective percentage match is asserted. The art image remains aspirational; the delivered artifact is interactive WebGL, not an offline photorealistic render.
+
+## Native GPU verified lighting pass
+- `assets/bake_court_lighting.py` uses the Blender BVH of the exported architecture and landscape for a small, original 512×288 linear RGB irradiance field. Six finite-area canopy fixtures, six bollards, side lamps, lobby transmission and eight ambient directions create soft spatially varying contact/illumination values. It is data sampled by actual wet paving, not a screen overlay.
+- Clearer Fresnel glass reveals the real lobby; warm jamb wash, lower diffuse sky fill, a stronger amber interior and contact shadows add depth. The low tier throttles idle submissions to leave browser time for controls. Asset and physics checks are separate from device rendering.
+- The software-rendered cloud browser showed a warmer, clearer entrance but timed out during interaction verification. On December 24, the exact baseline and candidate were then tested in separate isolated copies on a physical Mac mini (Apple M4 Pro, 16 GPU cores, 48 GB unified memory). Both passed the guided route from arrival to reception to Enlace, both evidence choices, fictional human review, direct Resume access, and native browser rendering. Manual camera orbit at Enlace kept the doctor visible. The native WebGL renderer reported ANGLE Metal on Apple M4 Pro, not the cloud software fallback.
+
+
+### Native GPU benchmark
+Chrome native WebGL, approximately 1920 CSS pixels wide at 1.12 rendering scale, 60 Hz display. The test harness was temporary and is not part of the release. Actual outer render-submission intervals were measured during the three guided walking legs; these readings are not GPU utilization or an uncapped frame-rate estimate.
+
+| Mode | Baseline mean FPS (three legs) | Lighting mean FPS (three legs) | Baseline p95 intervals (ms) | Lighting p95 intervals (ms) |
+|---|---|---|---|---|
+| Auto, remained High | 60.1 / 60 / 60 | 60.1 / 60 / 60.1 | 19.0 / 18.6 / 18.5 | 18.8 / 19.1 / 18.7 |
+| Manual High | 59.5 / 60 / 60 | 60 / 60 / 60 | 19.6 / 18.4 / 18.2 | 19.3 / 19.2 / 18.5 |
+
+Viewport heights differed by 56 CSS pixels, so this is a practical interaction benchmark, not a controlled statistical microbenchmark. No practical regression was observed at 60 Hz on this device. Native builds passed all asset, camera, physics and geometry tests. The lighting candidate improves the coherent warm pool and lobby clarity while the pavement still needs more varied blue-hour specular response, architectural depth, refined foliage and a more natural character. No literal percentage similarity is asserted. Mobile and lower-tier physical device performance remain unmeasured.

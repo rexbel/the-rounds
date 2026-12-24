@@ -9,10 +9,11 @@ import {cameraCandidate,keepCameraClear} from './camera-rig.js';
 import {setRouteMission,setGuideLabel,updateRouteHUD} from './hud.js';
 import {enhanceSurface,makeBlueHourEnvironment,makeWetCourtReflection,reflectionLayer,reflectionCandidate} from './lookdev.js';
 import {loadOriginalAtlases} from './surface-atlas.js';
+import {loadCourtIrradiance,clearArchitecturalGlass} from './court-lighting.js';
 const $=s=>document.querySelector(s),viewport=$('#viewport'),V=(x,y,z)=>new T.Vector3(x,y,z);
-let renderer,scene,camera,composer,bloom,world,controller,playerBody,playerCollider,doctor,rig,npcs=[],doors=[],doorCollider,doorOpen=0,ready=false,poor=false,mobile=matchMedia('(max-width:760px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,quality=!mobile,last=0,lastDraw=-1,dirty=true,slowFrames=0,stage=0,mode='none',guided=[],yaw=.07,drag=null,clock=0,weather,stationScreen,marker,markerHalo,markerLight,toastTimer,contactShadow,walkSpeed=0,cameraMoving=false,actualBearing=.07;
+let renderer,scene,camera,composer,bloom,world,controller,playerBody,playerCollider,doctor,rig,npcs=[],doors=[],doorCollider,doorOpen=0,ready=false,poor=false,mobile=matchMedia('(max-width:760px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,quality=!mobile,last=0,lastDraw=-1,dirty=true,slowFrames=0,stage=0,mode='none',guided=[],yaw=.07,drag=null,clock=0,weather,stationScreen,marker,markerHalo,markerLight,toastTimer,contactShadow,castShadow,walkSpeed=0,cameraMoving=false,actualBearing=.07;
 let focusReturn=null,activePanel=null,blueHourEnvironment=null,wetCourt=null,qualityMode='auto',severeFrames=0,lowMotionRatio=.70,idleSince=0,sharpIdle=false;
-const fixtureHalos=[];
+const fixtureHalos=[],courtGlows=[];
 const arrivalSpawn=V(0,.08,9.8),careWaypoint=V(6.5,.08,-7.4);
 let pos=V(0,0.08,9.8),velocity=V(0,0,0),camGoal=V(0,0,0),look=V(0,1.45,0),keys=new Set,joy={x:0,y:0},modal=false,verified=false,reviewed=false;
 const missionData=[
@@ -28,7 +29,7 @@ function box(w,h,d,x,y,z,mat,parent=scene){return mesh(new T.BoxGeometry(w,h,d),
 function sign(text,sub,w,h,x,y,z,opts={}){let c=document.createElement('canvas');c.width=1024;c.height=256;let g=c.getContext('2d');if(opts.bg){g.fillStyle=opts.bg;g.fillRect(0,0,1024,256)}g.fillStyle=opts.fg||'#ecdcbe';g.font='600 84px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText(text,512,sub?104:128,980);if(sub){g.font='500 26px system-ui';g.fillStyle=opts.subcolor||'#d8c49d';g.fillText(sub,512,191,960)}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;let material=new T.MeshBasicMaterial({map:t,transparent:!opts.bg,side:T.DoubleSide,depthWrite:false});let o=new T.Mesh(new T.PlaneGeometry(w,h),material);o.position.set(x,y,z);scene.add(o);return o}
 function spot(x,y,z,c,p,d=12){let l=new T.PointLight(c,p,d,2);l.position.set(x,y,z);l.layers.enable(reflectionLayer);scene.add(l);return l}
 function glowTexture(){let c=document.createElement('canvas');c.width=c.height=128;let g=c.getContext('2d');let gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,205,114,.6)');gr.addColorStop(.3,'rgba(255,166,78,.33)');gr.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
-function groundGlow(x,z,scale,map){let o=new T.Mesh(new T.PlaneGeometry(scale,scale),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.20}));o.rotation.x=-Math.PI/2;o.position.set(x,.09,z);scene.add(o)}
+function groundGlow(x,z,scale,map){let o=new T.Mesh(new T.PlaneGeometry(scale,scale),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.20}));o.rotation.x=-Math.PI/2;o.position.set(x,.09,z);scene.add(o);courtGlows.push(o)}
 function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.009);camera=new T.PerspectiveCamera(mobile?66:64,1,.08,160);renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});renderer.setPixelRatio(mobile?.80:Math.min(devicePixelRatio,1.12));renderer.shadowMap.enabled=quality;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;viewport.append(renderer.domElement);
  let pmrem=new T.PMREMGenerator(renderer),env=new RoomEnvironment();let tex=pmrem.fromScene(env,.035);scene.environment=tex.texture;scene.environmentIntensity=.20;env.dispose();pmrem.dispose();
  // Original blue-hour skyline: broader cool horizon, darker upper sky,
@@ -41,9 +42,9 @@ function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.0
  #include <colorspace_fragment>
  }`});
  const sky=new T.Mesh(skyGeo,skyMat);sky.layers.enable(reflectionLayer);scene.add(sky);
- const hemi=new T.HemisphereLight(0xb2c9f2,0x8b7562,.54);hemi.layers.enable(reflectionLayer);scene.add(hemi);
- const moon=new T.DirectionalLight(0xa8c6fa,.47);moon.position.set(-21,27,16);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:90});moon.shadow.normalBias=.028;moon.shadow.bias=-.0002;moon.shadow.radius=2;moon.layers.enable(reflectionLayer);scene.add(moon);
- const rim=new T.DirectionalLight(0xf0b578,.22);rim.position.set(22,10,-10);rim.layers.enable(reflectionLayer);scene.add(rim);const fill=new T.DirectionalLight(0xecc4a1,.21);fill.position.set(-5,6,14);fill.layers.enable(reflectionLayer);scene.add(fill);
+ const hemi=new T.HemisphereLight(0xa4b9e3,0x79614a,.39);hemi.layers.enable(reflectionLayer);scene.add(hemi);
+ const moon=new T.DirectionalLight(0x9bbcf8,.39);moon.position.set(-21,27,16);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:90});moon.shadow.normalBias=.028;moon.shadow.bias=-.0002;moon.shadow.radius=2;moon.layers.enable(reflectionLayer);scene.add(moon);
+ const rim=new T.DirectionalLight(0xf0b578,.22);rim.position.set(22,10,-10);rim.layers.enable(reflectionLayer);scene.add(rim);const fill=new T.DirectionalLight(0xe6c6a3,.15);fill.position.set(-5,6,14);fill.layers.enable(reflectionLayer);scene.add(fill);
  const glow=glowTexture();
  // Tiny fixture-local radiance halos (high quality only) rather than a
  // global bloom pass. They stay depth-tested against the real soffit.
@@ -52,7 +53,7 @@ function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.0
  // Local warm practicals under the curved soffit and within the visible lobby.
  function pool(x,y,z,intensity,target,shadowed=false){const light=new T.SpotLight(0xffbd76,intensity,13,Math.PI/3,.70,2);light.position.set(x,y,z);light.target.position.set(target,0,z+.35);light.layers.enable(reflectionLayer);if(shadowed){light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.025;light.shadow.bias=-.00015;light.shadow.camera.near=.25;light.shadow.camera.far=13;}scene.add(light,light.target)}
  pool(-2.9,4.76,2.0,75,-2.9,true);pool(2.9,4.76,2.0,75,2.9);
- spot(-1.55,4.04,1.7,0xffb579,37,10);spot(1.55,4.04,1.7,0xffb579,37,10);spot(0,4.55,-2.9,0xffb66c,82,12);spot(0,3.15,-14.2,0xffae6b,47,11);spot(-5.4,3.6,-5,0xffc085,72,12);spot(2,5,-9,0xffd6a2,62,14);spot(7.4,3.5,-13,0xc2dbe2,37,10);
+ spot(-1.55,4.04,1.7,0xffb579,37,10);spot(1.55,4.04,1.7,0xffb579,37,10);spot(0,4.55,-2.9,0xffb465,118,12);spot(0,3.15,-14.2,0xffae6b,47,11);spot(-5.4,3.6,-5,0xffb76a,96,12);spot(2,5,-9,0xffc384,88,14);spot(7.4,3.5,-13,0xc2dbe2,37,10);
  for(let x of [-6,6]){spot(x,3.9,10.4,0xffc18a,27,7);groundGlow(x,10.4,4.0,glow)}
  groundGlow(0,2.8,7.5,glow);groundGlow(8.5,2.35,5.6,glow);for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])groundGlow(x,z,1.6,glow);
  try{wetCourt=makeWetCourtReflection(renderer);if(wetCourt)scene.add(wetCourt)}catch(error){console.warn('Optional planar reflection unavailable',error)}
@@ -74,19 +75,19 @@ async function loadEveningEnvironment(){
   source.mapping=T.EquirectangularReflectionMapping;
   pmrem=new T.PMREMGenerator(renderer);const filtered=pmrem.fromEquirectangular(source).texture;
   const oldSky=blueHourEnvironment;blueHourEnvironment=filtered;
-  scene.traverse(o=>{if(!o.isMesh)return;for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat?.isMeshStandardMaterial&&mat.envMap&&mat.envMap===oldSky){mat.envMap=filtered;mat.envMapIntensity=.80;mat.needsUpdate=true}});
-  scene.environment=filtered;scene.environmentIntensity=.24;if(wetCourt)wetCourt.userData.refresh=true;dirty=true;
+  scene.traverse(o=>{if(!o.isMesh)return;for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat?.isMeshStandardMaterial&&mat.envMap&&mat.envMap===oldSky){mat.envMap=filtered;mat.envMapIntensity=.46;mat.needsUpdate=true}});
+  scene.environment=filtered;scene.environmentIntensity=.22;if(wetCourt)wetCourt.userData.refresh=true;dirty=true;
  }catch(error){console.warn('Optional evening HDRI unavailable; using authored dusk gradient',error)}
  finally{source?.dispose();pmrem?.dispose()}
 }
 function applyWorldMaterials(root){
  root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;let ms=Array.isArray(o.material)?o.material:[o.material];
   for(let a of ms){enhanceSurface(a,blueHourEnvironment);if(reflectionCandidate(a))o.layers.enable(reflectionLayer);
-   if(a.name==='Atrium Glass'){a.transparent=true;a.opacity=.19;a.depthWrite=false;a.side=T.DoubleSide;a.roughness=.09;a.metalness=.09;a.envMapIntensity=.65;a.color.lerp(new T.Color(0xd8e5e9),.38);o.castShadow=false;o.renderOrder=2;}
+   if(a.name==='Atrium Glass'){clearArchitecturalGlass(a);a.side=T.DoubleSide;a.color.set(0xbccfd6);o.castShadow=false;o.renderOrder=2;}
    if(a.name==='Powder coated metal'&&!a.roughnessMap)a.roughness=Math.max(.30,Math.min(.42,a.roughness));
-   if(a.name==='Terrazzo pale'){a.color.set(0xc3ae90);a.roughness=.32;}
-   if(a.name==='Terrazzo warm'){a.color.set(0xc9ae88);a.roughness=.34;}
-   if(a.name==='Terrazzo grey'){a.color.set(0xa99c88);a.roughness=.38;}
+   if(a.name==='Terrazzo pale'){a.color.set(0xb99a76);a.roughness=.34;}
+   if(a.name==='Terrazzo warm'){a.color.set(0xc6a176);a.roughness=.36;}
+   if(a.name==='Terrazzo grey'){a.color.set(0x9d866a);a.roughness=.38;}
    if(a.name==='Ceiling light'){a.color.set(0xffdcac);a.emissive.set(0xffc47e);a.emissiveIntensity=2.4;}
    if(/^(Leaf card|Plant leaf card|Hydrangea card)/i.test(a.name)&&a.map){a.alphaTest=.47;a.transparent=false;a.depthWrite=true;a.side=T.DoubleSide;a.roughness=.77;a.metalness=0;a.color.set(0xffffff);a.needsUpdate=true;}
 
@@ -99,7 +100,7 @@ function bakedContactShadows(){
  const tex=new T.CanvasTexture(c),mat=new T.MeshBasicMaterial({map:tex,depthWrite:false,transparent:true,opacity:.72,toneMapped:false});const shade=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,places.length);const tmp=new T.Object3D();tmp.rotation.x=-Math.PI/2;for(let i=0;i<places.length;i++){const [x,z,w,d]=places[i];tmp.position.set(x,.097,z);tmp.scale.set(w,d,1);tmp.updateMatrix();shade.setMatrixAt(i,tmp.matrix)}shade.renderOrder=4;shade.frustumCulled=false;scene.add(shade);
  // Soft elongated warm reflection under the glazing. Baked approximation,
  // no screen-space or planar reflection pass needed for low quality mode.
- const shine=new T.Mesh(new T.PlaneGeometry(5.3,9.0),new T.MeshBasicMaterial({map:glowTexture(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.23}));shine.position.set(0,.093,4.3);shine.rotation.x=-Math.PI/2;scene.add(shine);
+ const shine=new T.Mesh(new T.PlaneGeometry(5.3,9.0),new T.MeshBasicMaterial({map:glowTexture(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.23}));shine.position.set(0,.093,4.3);shine.rotation.x=-Math.PI/2;scene.add(shine);courtGlows.push(shine);
 }
 function configureScene(gltf){const hospital=gltf.scene;scene.add(hospital);hospital.updateMatrixWorld(true);bakedContactShadows();
  // Model reference empties establish spatial targets. Until collision geometry
@@ -119,7 +120,7 @@ function configureScene(gltf){const hospital=gltf.scene;scene.add(hospital);hosp
 
  // Architectural direction and inlays are authored in the V3 GLB.
  const metal=m(0x29474d,.35,.3),glass=new T.MeshStandardMaterial({color:0xd4e9eb,transparent:true,opacity:.18,roughness:.08,metalness:.08,depthWrite:false,side:T.DoubleSide});
- for(let s of [-1,1]){let door=new T.Group();door.position.set(s*.96,0,.1);scene.add(door);doors.push({group:door,side:s});let g=box(1.82,3.24,.065,0,1.65,0,glass,door);g.castShadow=false;for(let x of [-.91,.91])box(.055,3.28,.085,x,1.65,0,metal,door);for(let y of [.04,3.28])box(1.84,.08,.09,0,y,0,metal,door);box(1.79,.08,.033,0,1.14,.045,m(0x9ec7bf),door)}
+ for(let s of [-1,1]){let door=new T.Group();door.position.set(s*.96,0,.1);scene.add(door);doors.push({group:door,side:s});clearArchitecturalGlass(glass);let g=box(1.82,3.24,.065,0,1.65,0,glass,door);g.castShadow=false;for(let x of [-.91,.91])box(.055,3.28,.085,x,1.65,0,metal,door);for(let y of [.04,3.28])box(1.84,.08,.09,0,y,0,metal,door);box(1.79,.08,.033,0,1.14,.045,m(0x9ec7bf),door)}
  // Small route light at the objective and in-world wayfinding strips.
  const circle=new T.RingGeometry(.65,.78,64);marker=new T.Mesh(circle,new T.MeshBasicMaterial({color:0xf4c784,side:T.DoubleSide,transparent:true,opacity:.95,depthWrite:false}));marker.rotation.x=-Math.PI/2;marker.position.copy(missionData[stage].target);marker.position.y=.105;scene.add(marker);
  markerHalo=new T.Mesh(new T.CircleGeometry(.64,48),new T.MeshBasicMaterial({color:0xf5bd70,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false}));markerHalo.rotation.x=-Math.PI/2;markerHalo.position.copy(marker.position);scene.add(markerHalo);markerLight=spot(missionData[stage].target.x,.4,missionData[stage].target.z,0xffc976,5,3);
@@ -144,8 +145,10 @@ function installPlayerVisibility(root){
 }
 function setupPeople(model){doctor=model.scene;scene.add(doctor);doctor.position.copy(pos);doctor.rotation.y=Math.PI;rig=rigParts(doctor);
  doctor.traverse(o=>{if(o.isMesh)o.castShadow=false});
- const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,7,64,64,62);g.addColorStop(0,'rgba(0,0,0,.50)');g.addColorStop(.48,'rgba(0,0,0,.31)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
- contactShadow=new T.Mesh(new T.PlaneGeometry(1.20,.94),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.72}));contactShadow.rotation.x=-Math.PI/2;scene.add(contactShadow);
+ const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,7,64,64,62);g.addColorStop(0,'rgba(0,0,0,.76)');g.addColorStop(.48,'rgba(0,0,0,.46)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+ contactShadow=new T.Mesh(new T.PlaneGeometry(1.20,.94),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.86,toneMapped:false}));contactShadow.rotation.x=-Math.PI/2;contactShadow.renderOrder=6;scene.add(contactShadow);
+ // CPU-friendly soft directional shadow; geometry-visible foot contact stays separate.
+ const sc=document.createElement('canvas');sc.width=128;sc.height=256;const sd=sc.getContext('2d');sd.filter='blur(10px)';sd.fillStyle='rgba(9,12,19,.52)';sd.beginPath();sd.moveTo(48,230);sd.lineTo(77,230);sd.lineTo(84,175);sd.lineTo(102,99);sd.lineTo(91,68);sd.lineTo(78,66);sd.ellipse(64,48,15,23,0,0,Math.PI*2);sd.lineTo(43,70);sd.lineTo(29,100);sd.lineTo(44,173);sd.closePath();sd.fill();const st=new T.CanvasTexture(sc);castShadow=new T.Mesh(new T.PlaneGeometry(.95,2.25),new T.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false,opacity:.63}));castShadow.rotation.x=-Math.PI/2;castShadow.renderOrder=5;scene.add(castShadow);
  let npc=clone(doctor);npc.position.set(-5.6,.08,-6.4);npc.scale.multiplyScalar(.965);npc.traverse(o=>{if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x9e725b)}if(o.isMesh&&/white lab/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0xe4d6bb)}});npc.rotation.y=0;scene.add(npc);let r=rigParts(npc);npcs.push({rig:r,base:V(-5.6,.08,-6.4),stationary:true});
  let npc2=clone(doctor);npc2.traverse(o=>{if(o.isMesh&&/white lab|lab coat|coat cotton/i.test(o.material?.name||'')&&!o.material.map){o.material=o.material.clone();o.material.color.set(0x8bb7a9)}if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x7b4938)}});npc2.position.set(2,.08,-6.5);npc2.scale.multiplyScalar(.935);scene.add(npc2);npcs.push({rig:rigParts(npc2),base:V(2,.08,-6.5),stationary:false});
  // Outdoor staff remain on the outer plaza lanes, outside all authored
@@ -267,7 +270,7 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
  walkSpeed=T.MathUtils.lerp(walkSpeed,modal?0:priorPos.distanceTo(pos)/Math.max(dt,.015),1-Math.exp(-dt*13));
  doctor.position.copy(pos);if(!reduced&&!modal)doctor.position.y+=Math.min(.035,walkSpeed*.010)*Math.abs(Math.sin(rig.phase));
  animateRig(rig,walkSpeed,dt);
- if(contactShadow){contactShadow.position.set(pos.x,.10,pos.z);contactShadow.scale.setScalar(1+walkSpeed*.035)}
+ if(contactShadow){contactShadow.position.set(pos.x,.10,pos.z);contactShadow.scale.setScalar(1+walkSpeed*.035)}if(castShadow){castShadow.visible=pos.z>.6;castShadow.position.set(pos.x+.09,.1005,pos.z+.80);castShadow.rotation.z=-.10;}
  // Ambient hallway movement, independent of visitor.
  for(let n of npcs){if(n.outdoor){
    const visible=pos.z>-.8;n.rig.root.visible=visible;n.shade.visible=visible;if(!visible)continue;
@@ -287,7 +290,11 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
    if(active||modal){idleSince=0;if(sharpIdle){sharpIdle=false;renderer.setPixelRatio(lowMotionRatio);resize()}}
    else {if(!idleSince)idleSince=now;if(!sharpIdle&&now-idleSince>1100){sharpIdle=true;renderer.setPixelRatio(Math.min(devicePixelRatio,.85));resize()}}
  }
- if(dirty||active||now-lastDraw>(modal?1500:reduced?1400:quality?110:520)){updateHUD();renderer.render(scene,camera);lastDraw=now;dirty=false}
+ // Low tier is explicitly an interaction-first renderer: while idle leave the
+ // main thread time for input, and while moving bound submissions. The high
+ // tier retains its usual cinematic ambient animation.
+ const renderInterval=modal?4000:reduced?2400:quality?110:2400;
+ if(dirty||(active&&(quality||now-lastDraw>105))||(!modal&&now-lastDraw>renderInterval)){updateHUD();renderer.render(scene,camera);lastDraw=now;dirty=false}
 }
 function updateQualityLabel(){const label=qualityMode==='auto'?`Quality: auto (${quality?'high':'low'})`:`Quality: ${qualityMode} (manual)`;$('#quality').textContent=label;}
 function applyQuality(high,lowRatio=.70){quality=high;lowMotionRatio=lowRatio;sharpIdle=false;idleSince=0;renderer.shadowMap.enabled=high;renderer.shadowMap.needsUpdate=high;renderer.setPixelRatio(high?Math.min(devicePixelRatio,1.12):lowRatio);updateQualityLabel();resize()}
@@ -309,5 +316,5 @@ for(let b of document.querySelectorAll('[data-key]')){b.addEventListener('pointe
 const joystick=$('#joystick'),stick=$('#stick');let stickID=null;function joystickMove(e){if(e.pointerId!==stickID)return;let r=joystick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy),max=r.width*.32;let f=len>max?max/len:1;dx*=f;dy*=f;joy.x=dx/max;joy.y=dy/max;stick.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();stickID=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',joystickMove);for(let ev of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(ev,e=>{stickID=null;joy.x=joy.y=0;stick.style.transform='translate(-50%,-50%)'});
 viewport.addEventListener('pointerdown',e=>{if(modal)return;viewport.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX};});viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});for(let ev of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
-async function init(){try{setupRenderer();progress('Loading architecture from Blender…',35);const loader=new GLTFLoader();let [hospital,character,landscape]=await Promise.all([loader.loadAsync('/models/hospital.glb'),loader.loadAsync('/models/doctor.glb'),loader.loadAsync('/models/landscape.glb').catch(error=>{console.warn('Optional exterior detail unavailable',error);return null}),RAPIER.init()]);progress('Preparing the character and collision world…',83);configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene)}setupPeople(character);setupPhysics();camera.position.set(1.7,4.5,16.2);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!modal)$('#route-announcement').textContent='The Rounds is ready. Enter the hospital or open your resume.';progress('Ready to explore',100);$('#loading').hidden=true;if(reduced){$('#motion').textContent='Restore motion';$('#motion').setAttribute('aria-pressed','true')};new ResizeObserver(resize).observe(viewport);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;$('#loading').hidden=false;progress('3D is unavailable on this device. The accessible portfolio and Enlace exercise are still available.',100)});requestAnimationFrame(tick);requestAnimationFrame(()=>{setTimeout(()=>loadOriginalAtlases().then(()=>{dirty=true}),50);setTimeout(loadEveningEnvironment,285)})}catch(e){console.error('Scene setup failed',e);progress('3D could not start on this device. You can still open the accessible portfolio.',100)}}
+async function init(){try{setupRenderer();progress('Loading architecture from Blender…',35);const loader=new GLTFLoader();let [hospital,character,landscape]=await Promise.all([loader.loadAsync('/models/hospital.glb'),loader.loadAsync('/models/doctor.glb'),loader.loadAsync('/models/landscape.glb').catch(error=>{console.warn('Optional exterior detail unavailable',error);return null}),RAPIER.init()]);progress('Preparing the character and collision world…',83);configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene)}setupPeople(character);setupPhysics();camera.position.set(1.7,4.5,16.2);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!modal)$('#route-announcement').textContent='The Rounds is ready. Enter the hospital or open your resume.';progress('Ready to explore',100);$('#loading').hidden=true;if(reduced){$('#motion').textContent='Restore motion';$('#motion').setAttribute('aria-pressed','true')};new ResizeObserver(resize).observe(viewport);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;$('#loading').hidden=false;progress('3D is unavailable on this device. The accessible portfolio and Enlace exercise are still available.',100)});requestAnimationFrame(tick);requestAnimationFrame(()=>{setTimeout(()=>loadOriginalAtlases().then(()=>{dirty=true}),50);setTimeout(loadEveningEnvironment,285);setTimeout(()=>loadCourtIrradiance().then(ok=>{if(ok){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}}),350)})}catch(e){console.error('Scene setup failed',e);progress('3D could not start on this device. You can still open the accessible portfolio.',100)}}
 init();
