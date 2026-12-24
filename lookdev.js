@@ -154,6 +154,16 @@ export function enhanceSurface(material,skyEnvironment){
       }else{
         totalEmissiveRadiance+=vec3(1.0,.50,.15)*(entrance*mullions*.66+lanterns*.35+street*.17)*wetness*(.35+.65*fresnel)*(.62+.55*surfaceSample.r);
       }
+    }
+    if(absNormal.y>.74 && roundsWorld.x<-9.6 && roundsWorld.x>-13.6 && roundsWorld.z>6.64 && roundsWorld.z<13.5){
+      vec2 t=roundsWorld.xz;float rear=exp(-max(.0,t.y-6.64)*.64);float spread=.14+max(.0,t.y-6.64)*.09;
+      float redStreak=(exp(-pow((t.x+10.49)/spread,2.))+exp(-pow((t.x+11.71)/spread,2.)))*rear;
+      totalEmissiveRadiance+=vec3(.43,.027,.008)*redStreak*(.42+.58*surfaceSample.r);
+    }
+    if(absNormal.y>.74 && roundsWorld.x<-13.1 && roundsWorld.z<3.0){
+      vec2 p=roundsWorld.xz;float lamps=0.;
+      for(int k=0;k<4;k++){float z=-2.85-float(k)*5.48;lamps+=exp(-pow((p.x+14.1)*.8,2.)-pow((p.y-z)*.57,2.));}
+      totalEmissiveRadiance+=vec3(.30,.13,.037)*lamps*(.45+.55*surfaceSample.r);
     }`:''}
     ${limestone?`
       if(absNormal.y<.5 && roundsWorld.z>-.30 && roundsWorld.z<3.7 && roundsWorld.y<5.3){
@@ -165,7 +175,7 @@ export function enhanceSurface(material,skyEnvironment){
     `:''}
   `);
  };
- material.customProgramCacheKey=()=>`rounds-blue-hour-v5-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>`rounds-blue-hour-v6-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
 }
 
 /** Original equirectangular dusk gradient, used in rough wet-surface reflections. */
@@ -186,7 +196,7 @@ export function makeBlueHourEnvironment(renderer){
  */
 const REFLECTION_LAYER=2;
 export const reflectionLayer=REFLECTION_LAYER;
-export function reflectionCandidate(material){return /Amber interior glow|Ceiling light|Ivory limestone|Powder coated metal|Brownstone|Brushed brass|American walnut|Atrium Glass|Dim warm window|Timber highlight|Facade tinted glass|Marquee|Tree bark|Bollard warm light lens/i.test(material?.name||'');}
+export function reflectionCandidate(material){return /Amber interior glow|Ceiling light|Ivory limestone|Powder coated metal|Brownstone|Brushed brass|American walnut|Atrium Glass|Dim warm window|Timber highlight|Facade tinted glass|Marquee|Tree bark|Bollard warm light lens|Taxi warm yellow paint|Tail light|Taxi rear/i.test(material?.name||'');}
 export function makeWetCourtReflection(renderer){
  if(!renderer.extensions.has('EXT_color_buffer_float'))return null;
  const shader={name:'RoundsWetCourt',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},reflectStrength:{value:0},reflectTexel:{value:new T.Vector2(1/272,1/160)}},vertexShader:`

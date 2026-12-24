@@ -45,7 +45,7 @@ export function enhanceFacadeWindow(material){
    if(roundsWindowReady>.5&&paneNormal.z>.92){
     vec3 p=roundsWindowWorld;float wing=sign(p.x)*8.1;vec2 q=vec2((p.x-wing+4.05)/2.03,(p.y-1.5)/2.55);vec2 cell=floor(q+.5);vec2 center=vec2(wing-4.05+cell.x*2.03,1.5+cell.y*2.55);vec2 inner=(p.xy-center)/1.48+.5;
     bool hospital=abs(p.z-.14)<.026&&abs(p.x)>3.1&&abs(p.x)<13.1&&cell.x>=0.&&cell.x<=4.&&cell.y>=0.&&cell.y<=2.&&all(greaterThanEqual(inner,vec2(-.005)))&&all(lessThanEqual(inner,vec2(1.005)));
-    float townRow=floor((abs(p.x)-18.5)/6.8+.5);float town=sign(p.x)*(18.5+townRow*6.8);vec2 tc=floor(vec2((p.x-town)/2.1,(p.y-1.63)/2.52)+.5);vec2 townCenter=vec2(town+tc.x*2.1,1.63+tc.y*2.52);vec2 townUv=(p.xy-townCenter)/vec2(1.02,1.43)+.5;
+    float rowStart=p.x<0.?21.3:18.5;float townRow=floor((abs(p.x)-rowStart)/6.8+.5);float town=sign(p.x)*(rowStart+townRow*6.8);vec2 tc=floor(vec2((p.x-town)/2.1,(p.y-1.63)/2.52)+.5);vec2 townCenter=vec2(town+tc.x*2.1,1.63+tc.y*2.52);vec2 townUv=(p.xy-townCenter)/vec2(1.02,1.43)+.5;
     bool townhouse=abs(p.z-1.7175)<.027&&townRow>=0.&&townRow<=2.&&abs(tc.x)<=1.&&tc.y>=0.&&tc.y<=3.&&all(greaterThanEqual(townUv,vec2(-.005)))&&all(lessThanEqual(townUv,vec2(1.005)));
     float towerFloor=floor((p.y-8.53)/2.55+.5);vec2 towerCenter=vec2(sign(p.x)*1.34,8.53+towerFloor*2.55);vec2 towerUv=(p.xy-towerCenter)/vec2(1.55,1.69)+.5;
     bool tower=abs(p.z-.15)<.03&&towerFloor>=0.&&towerFloor<=1.&&abs(p.x)<2.45&&all(greaterThanEqual(towerUv,vec2(-.005)))&&all(lessThanEqual(towerUv,vec2(1.005)));
