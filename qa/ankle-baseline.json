@@ -1,5 +1,5 @@
 {
-  "dir": "<workspace>/rounds-phase-a2-candidate",
+  "dir": "<local-checkout>",
   "reports": [
     {
       "speed": 0.35,

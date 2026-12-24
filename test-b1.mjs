@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Vector3,PerspectiveCamera} from 'three';
+import RAPIER from '@dimforge/rapier3d-compat';
+import {EntryState} from './entry-experience.js';
+import {LANDMARKS,ROOM_BOUNDS,CANONICAL_ROUTES,DIRECTORY,headingDegrees,regionAt,mapMarkup} from './campus-map.js';
+import {directoryEligible,directoryPoint} from './world-interactions.js';
+import {buildGuideRoute} from './guide-route.js';
+import {clearDistance,cameraCandidate} from './camera-rig.js';
+import {retiredPhysicsBoxes,interiorPhysicsBoxes,interiorRooms} from './interior-layout.js';
+const entry=new EntryState();
+assert(!entry.start());assert.equal(entry.progress,0);
+assert(!entry.ready());entry.complete('unknown');assert.equal(entry.completed.size,0);for(const name of ['hospital','doctor','landscape','streetscape','physics','directory'])entry.complete(name);assert(!entry.ready(),'Missing vignette must fail closed');entry.complete('vignette');
+assert.equal(entry.progress,.95);entry.complete('doctor');assert.equal(entry.completed.size,7);
+assert(entry.ready());assert.equal(entry.progress,1);assert(entry.start());assert(!entry.start());assert(entry.playing);
+const fail=new EntryState();fail.fail();assert(!fail.start());assert(!fail.ready());assert.equal(fail.phase,'fallback');
+assert.equal(ROOM_BOUNDS.length,4);assert.equal(LANDMARKS.find(p=>p.id==='reception').x,interiorRooms.reception.anchor[0]);
+assert.equal(LANDMARKS.find(p=>p.id==='enlace').z,interiorRooms.handoff.anchor[2]);
+assert.deepEqual(CANONICAL_ROUTES.at(-1).at(-1),[6.5,-10.82]);assert.equal(regionAt(10.1,-15),'Patient room');assert.equal(regionAt(6.5,-10.82),'Enlace care wing');assert.equal(headingDegrees(Math.PI),0);
+assert(mapMarkup().includes('MAP'));assert(mapMarkup().includes('WARD'));
+const eye=new PerspectiveCamera(64,1.5,.08,100);eye.position.set(-3.4,2.55,12);eye.lookAt(directoryPoint());eye.updateMatrixWorld(true);eye.updateProjectionMatrix();
+const front={x:-3.4,z:9.05};assert(directoryEligible({player:front,camera:eye,clearDistance}),'Front directory approach must show prompt');
+assert(!directoryEligible({player:{x:-3.4,z:7.6},camera:eye,clearDistance}),'No access from rear');
+assert(!directoryEligible({player:{x:0,z:9.8},camera:eye,clearDistance}),'No access outside range');
+assert(!directoryEligible({player:front,camera:eye,clearDistance:()=>0}),'No access through occluder');
+eye.lookAt(new Vector3(6,1.2,18));eye.updateMatrixWorld(true);assert(!directoryEligible({player:front,camera:eye,clearDistance}),'No offscreen prompt');
+await RAPIER.init();const source=fs.readFileSync('main.js','utf8');let world,controller,playerBody,playerCollider,doorCollider,pos={x:0,y:.08,z:9.8};const setup=source.slice(source.indexOf('function collider('),source.indexOf('function move('));eval(setup+'\nsetupPhysics();');
+function walk(x,z){for(let i=0;i<260;i++){const p=playerBody.translation(),d=Math.hypot(x-p.x,z-p.z);if(d<.08)return true;controller.computeColliderMovement(playerCollider,{x:(x-p.x)/d*Math.min(.09,d),y:0,z:(z-p.z)/d*Math.min(.09,d)});const m=controller.computedMovement();playerBody.setNextKinematicTranslation({x:p.x+m.x,y:.94,z:p.z+m.z});world.step()}return false}
+assert(walk(-3.4,9.05));const egress=buildGuideRoute({x:-3.4,z:9.05},0).points;assert.deepEqual(egress.slice(0,2),[[-2.15,9.05],[-2.15,7.2]]);for(const [x,z] of egress.slice(0,3))assert(walk(x,z),'Kiosk egress collision at '+x+','+z);
+let checked=0,min=Infinity;for(let x of [-4.7,-3.4,-2.15,0])for(let z of [7.2,9.05,9.8])for(let mobile of [false,true])for(let i=0;i<72;i++){const candidate=cameraCandidate(new Vector3(x,.08,z),i*Math.PI/36,false,mobile);min=Math.min(min,candidate.distance);checked++;assert(candidate.distance>2.7,'Near-kiosk camera truncation');}
+const html=fs.readFileSync('index.html','utf8');for(const id of ['begin-rounds','skip-load','entry-case','entry-motion','map-toggle','map-close','map-destinations'])assert(html.includes('id="'+id+'"'));assert(html.includes('aria-label="Campus preparation"'));
+console.log({entryState:'pass',mapLandmarks:LANDMARKS.length,mapRoomBounds:ROOM_BOUNDS.length,proximityAndOcclusion:'pass',actualRapierKioskEgress:'pass',cameraSweeps:checked,minCamera:min});

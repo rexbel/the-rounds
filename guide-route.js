@@ -5,9 +5,12 @@
  */
 export function buildGuideRoute(pos,stage,toStation=false){
  const p={x:pos.x,z:pos.z};
- if(stage===0&&!toStation)return {mode:'arrival',points:[[0,4],[0,-1.2]]};
- if(stage===1&&!toStation)return {mode:'reception',points:[[0,-2],[-1.8,-2.6],[-3.45,-3.8]]};
- let points=[];
+ // Front of the physical directory: egress to its east edge before entering
+ // the central court. Do not route diagonally through the new kiosk proxy.
+ const directoryExit=(p.x>-4.5&&p.x<-2.15&&p.z>8.49&&p.z<10.15)?[[-2.15,p.z],[-2.15,7.2]]:[];
+ if(stage===0&&!toStation)return {mode:'arrival',points:[...directoryExit,[0,4],[0,-1.2]]};
+ if(stage===1&&!toStation)return {mode:'reception',points:[...directoryExit,...(p.z>0?[[0,4],[0,-1.3]]:[]),[0,-2],[-1.8,-2.6],[-3.45,-3.8]]};
+ let points=[...directoryExit];
  const eastOfHandoff=p.x>9.25 && p.z<-8.75;
  const patientRoom=p.x>7.69&&p.z<-12.68;
  if(patientRoom){

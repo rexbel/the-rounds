@@ -1,4 +1,5 @@
 import {Vector3, Box3, Ray} from 'three';
+import {DIRECTORY} from './campus-map.js';
 import {retiredCameraBoxes,interiorCameraBoxes} from './interior-layout.js';
 // Authored opaque architecture and furniture. These are camera blockers, not
 // character colliders: the visible building is taller than its navigation mesh.
@@ -29,6 +30,7 @@ add(-11.1,.81,4.6,1.94,1.68,4.36);add(4.92,.80,3.42,1.55,1.60,.55);add(-8.74,.58
 for(const [x,w] of [[3.8,1.1],[10.1,3.8]])add(x,3.4,-10.25,w,.08,.15);
 add(2.9,3.4,-14.5,.10,.09,8.1);
 for(const [,x,y,z,w,h,d] of interiorCameraBoxes)add(x,y,z,w,h,d);
+add(...DIRECTORY.box);
 export const cameraSolids=solids;
 const pad=.22, padded=solids.map(b=>b.clone().expandByScalar(pad));
 const ray=new Ray(),hit=new Vector3(),dir=new Vector3();

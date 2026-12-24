@@ -40,6 +40,7 @@ function anatomy(a){
 
 await RAPIER.init();
 const {interiorPhysicsBoxes,retiredPhysicsBoxes}=await M('interior-layout.js');
+const DIRECTORY=fs.existsSync(path.join(root,'campus-map.js'))?(await M('campus-map.js')).DIRECTORY:undefined;
 let world,controller,playerBody,playerCollider,doorCollider,pos=new Vector3(0,.08,9.8),npcs=[];
 const setup=source.slice(source.indexOf('function collider('),source.indexOf('function move(desired'));
 const trace=[];

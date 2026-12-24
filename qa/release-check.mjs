@@ -18,6 +18,7 @@ const specs=[
  {name:'actual skinned feet / acceleration transitions',args:['qa/ankle-temporal-regression.mjs',root],recommend:'Inspect stance-to-swing boundary, planted world anchor and stride-length normalization; preserve launch continuity while avoiding foot skating.'},
  {name:'negative control: deliberately inverted visual asset (must fail)',args:['qa/anatomy-regression.mjs',root,'--invert-visual'],expectFailure:true,recommend:'If this inverted actor passes, the test oracle is circular or broken. Inspect independent facial/sole landmarks and alignment thresholds.'},
 ];
+if(fs.existsSync(path.join(root,'entry-experience.js')))specs.push({name:'independent B1 entry, map and kiosk mutation controls',args:['qa/b1-independent.mjs',root],recommend:'Check real resource readiness, canonical landmarks and orientation data, visible front-side line of sight, exact GLB face and four-side collision recovery; fix source rather than suppressing failing mutation.'});
 const results=[];
 try{
  for(const s of specs){

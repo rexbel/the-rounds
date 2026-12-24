@@ -70,6 +70,7 @@ for(const [name,angle] of [['right angle',Math.PI/2],['reverse',0]])for(const hz
 // Actual NPC steering and real shared Rapier KCC, matching production geometry.
 await RAPIER.init();
 const {interiorPhysicsBoxes,retiredPhysicsBoxes}=await M('interior-layout.js');
+const DIRECTORY=fs.existsSync(path.join(root,'campus-map.js'))?(await M('campus-map.js')).DIRECTORY:undefined;
 let world,controller,playerBody,playerCollider,doorCollider,pos={x:0,y:.08,z:9.8},npcs=[];
 const setup=source.slice(source.indexOf('function collider('),source.indexOf('function move(desired'));
 // Match actual setupPeople ordering: the *same already-rotated player*

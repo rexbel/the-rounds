@@ -72,3 +72,31 @@ Inspired by [Bruno Simon's portfolio](https://github.com/brunosimon/folio-2025) 
 ## Accepted Phase A3 archive
 
 The [Living Hospital A3 motion baseline](docs/phase-a3-accepted.md) records the rationale, editable assets, native QA evidence, and the separately approved Phase B design plan. This archive branch is not a deployment or change to the stable portfolio.
+
+## Phase B1 · The Night Shift source archive
+
+![Actual B1 K1 entry scene](docs/screenshots/phase-k1-entry-ready.png)
+
+![Actual B1 K1 directory in the playable world](docs/screenshots/phase-k1-high-directory.webp)
+
+### Phase B1 preview: The Night Shift
+
+Separate design review built from the accepted Phase A3 motion baseline. The original arrival scene stages actual resource loads, supports direct résumé/case access, truthful loading/fallback, a nonblocking transition and reduced-motion path. The new bronze campus directory is a physical object linked to shared map landmarks, actual geometry and guide routes. Its in-world prompt requires proximity and line-of-sight; map pauses guidance while open, then resumes on close. The original doctor, hospital, landscape, NPC animation, case review and stable Phase A3 remain unchanged. See docs/phase-b1-entry-and-map.md, assets/b1-arrival-notes.md and the new test-b1 / test-b1-assets and independent QA gate.
+
+This is a private isolated review. No real patient data or hospital service is present.
+
+### K1 kiosk-first refinement
+
+The original miniature hospital relief was removed from the arrival stage; the world directory model is reused at authored GLB markers. Actual physical map face projection provides accessible keyboard/tap/click target before entry. The same directory dialog after Start shows real live location and has direct résumé access; before Start it shows only planned spawn and no Guide. Opening résumé from a directory suspends that same directory and restores focus to it on close; closing the map returns to the invoking kiosk and resumes prior Guide. Direct résumé and Enlace still work without WebGL. Existing world directory model, doctor and movement logic are unchanged.
+
+Verified installed engineering-owner and frontend-designer profiles coordinated explicit shared contract, two bounded implementation specialists, read-only QA and security assessments, root integration and exact automated/natively captured checks. A P1 loading context-loss guard and explicit invoking button focus fix were added through that review. See docs/phase-b1-k1-directory.md and test-k1-directory.mjs for details.
+
+### K1 direct kiosk selection correction
+
+The actual campus directory screen opens the same live map from the default arrival view without walking closer. Pointer selection uses the front screen plane, a six metre reach cap, scene occlusion, and a tap threshold; the walk-up E prompt retains its original proximity rule. See [why, implementation, and reproducible regression](docs/k1-visible-kiosk-pointer.md).
+
+## Knowledge archive and reproducibility
+
+The [accepted Phase A3 motion baseline](docs/phase-a3-accepted.md) is preserved. B1 adds the arrival and directory experience; [design and implementation notes](docs/phase-b1-entry-and-map.md), [K1 directory rationale](docs/phase-b1-k1-directory.md) and [the corrected direct kiosk interaction](docs/k1-visible-kiosk-pointer.md) record why, what, how, actual visual evidence and validation.
+
+Fresh checkout: `npm ci && npm test && npm run build`; use `npm run dev` to explore locally. Verify archived exact native motion with `gzip -dc qa/evidence/native-k1-pointer-final.json.gz > /tmp/rounds-k1-pointer.json` and `npm run qa:live -- /tmp/rounds-k1-pointer.json`. This source archive is not a production deployment, merge or release.

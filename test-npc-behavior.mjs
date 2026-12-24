@@ -1,3 +1,4 @@
+import {DIRECTORY} from './campus-map.js';
 import {resolvedForward} from './facing.js';
 import assert from 'node:assert/strict';import fs from 'node:fs';import RAPIER from '@dimforge/rapier3d-compat';import {Vector3} from 'three';import {STAFF_ROLES,createNpcBehavior,advanceNpc,createDeskAttention,updateDeskAttention} from './npc-behavior.js';import {stepPlanarVelocity,guideApproachSpeed} from './player-motion.js';import {buildGuideRoute} from './guide-route.js';import {interiorPhysicsBoxes,retiredPhysicsBoxes} from './interior-layout.js';
 await RAPIER.init();const source=fs.readFileSync('main.js','utf8');let world,controller,playerBody,playerCollider,doorCollider,pos={x:0,y:.08,z:9.8},npcs=[],boxes=[];

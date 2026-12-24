@@ -18,3 +18,7 @@ The project uses original authored geometry, scene design, branding and controls
 This public archive makes the methodology and implementation inspectable. No general project license has yet been selected; the current `package.json` identifies the project as UNLICENSED. Public repository access does not itself grant permission to redistribute or modify the original project assets outside GitHub's applicable terms. Consult the project owner regarding broader code and asset licensing; separately preserve all upstream and third-party notices. A future explicit project license should distinguish original code and original art from third-party assets. No license grant is implied by this document.
 
 Before adding any motion data, capture, texture, artwork, or model, record its source URL, exact terms, authorship, allowed use and redistribution constraints; use original authored clips by default.
+
+## B1/K1 modular additions
+
+Original authored bluestone platform, bronze directory, lamp, bench and planter geometry are retained in `assets/b1-arrival.blend`, `assets/b1-directory.blend` and `assets/build_b1_arrival.py`. See [the B1 asset notes](../assets/b1-arrival-notes.md) for the exact regeneration commands, marker transforms, and unchanged reused directory mesh identity. The runtime map graphics and lettering are original; screenshot evidence uses this projects synthetic scene, not third-party art. No new outside asset or reuse license is introduced.

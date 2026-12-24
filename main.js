@@ -5,8 +5,12 @@ import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import RAPIER from '@dimforge/rapier3d-compat';
-import {cameraCandidate,keepCameraClear} from './camera-rig.js';
-import {setRouteMission,setGuideLabel,updateRouteHUD} from './hud.js';
+import {cameraCandidate,keepCameraClear,clearDistance} from './camera-rig.js';
+import {DirectoryFlow} from './directory-flow.js';
+import {EntryState,createEntryScene} from './entry-experience.js';
+import {DIRECTORY,createDirectoryCanvas,drawDirectory} from './campus-map.js';
+import {directoryEligible,directoryPoint,directoryPointerHit,pointerTap} from './world-interactions.js';
+import {setRouteMission,setGuideLabel,updateRouteHUD,setDirectoryPhase} from './hud.js';
 import {enhanceSurface,makeBlueHourEnvironment,makeWetCourtReflection,reflectionLayer,reflectionCandidate} from './lookdev.js';
 import {loadOriginalAtlases} from './surface-atlas.js';
 import {loadCourtIrradiance,clearArchitecturalGlass} from './court-lighting.js';
@@ -21,6 +25,8 @@ const $=s=>document.querySelector(s),viewport=$('#viewport'),V=(x,y,z)=>new T.Ve
 let renderer,scene,camera,composer,bloom,world,controller,playerBody,playerCollider,doctor,rig,npcs=[],doors=[],doorCollider,doorOpen=0,ready=false,poor=false,mobile=matchMedia('(max-width:760px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,quality=!mobile,last=0,lastDraw=-1,dirty=true,slowFrames=0,stage=0,mode='none',guided=[],yaw=.26,drag=null,clock=0,weather,stationScreen,marker,markerHalo,markerLight,toastTimer,contactShadow,castShadow,walkSpeed=0,cameraMoving=false,actualBearing=.26;
 let focusReturn=null,activePanel=null,blueHourEnvironment=null,wetCourt=null,qualityMode='auto',severeFrames=0,lowMotionRatio=.70,idleSince=0,sharpIdle=false,guideStuckTime=0;
 const fixtureHalos=[],courtGlows=[];
+const entry=new EntryState(),mapFlow=new DirectoryFlow();let entryView=null,entryDirty=true,directoryMesh=null,directoryCanvas=null,directoryTexture=null,directoryKey='',directoryNear=false,mapFocusReturn=null;
+$('#hud-layer').inert=true;
 const ambientFrustum=new T.Frustum(),ambientViewProjection=new T.Matrix4(),ambientSphere=new T.Sphere(V(0,0,0),1.22);
 const arrivalSpawn=V(0,.08,9.8),careWaypoint=V(6.5,.08,-7.4);
 let pos=V(0,0.08,9.8),velocity=V(0,0,0),camGoal=V(0,0,0),look=V(0,1.45,0),keys=new Set,joy={x:0,y:0},modal=false,verified=false,reviewed=false;
@@ -30,7 +36,11 @@ const missionData=[
  {chapter:'CLINICAL INTELLIGENCE',title:'Make evidence visible.',text:'Follow the hospital street to the private Enlace handoff room. Try reviewing an AI extracted fact against the original note.',objective:'Reach the Enlace terminal',button:'Guide me to Enlace',target:V(6.50,.08,-10.82)},
  {chapter:'ROUNDS COMPLETE',title:'Evidence. Judgment. Action.',text:'You checked the evidence and recorded human review. Explore my other projects anytime.',objective:'Case reviewed',button:'Revisit the Enlace station',target:V(6.50,.08,-10.82)}
 ];
-const progress=(text,p)=>{$('#load-text').textContent=text;$('#load-progress').style.width=p+'%'};
+const progress=(text,p)=>{$('#load-text').textContent=text;$('#load-progress').style.width=p+'%';$('.load-track').setAttribute('aria-valuenow',String(Math.round(p)));entryDirty=true};
+function updateEntryDirectoryTarget(rect){const b=$('#entry-directory');b.dataset.anchored=String(!!rect);if(!rect)return;for(const [property,key] of [['--kiosk-left','left'],['--kiosk-top','top'],['--kiosk-width','width'],['--kiosk-height','height']])b.style.setProperty(property,rect[key]+'px')}
+function completeEntry(id){if(entry.phase!=='loading')return;entry.complete(id);progress(entry.progress>=.8?'Preparing the clinical campus…':('Preparing campus · '+entry.completed.size+' of '+entry.total+' checks'),entry.progress*100)}
+function beginRounds(){if(modal||mapFlow.phase!=='closed'||!entry.start())return;if(!reduced)$('#game').classList.add('entry-transition');clearInput();$('#loading').hidden=true;$('#hud-layer').inert=modal;entryView?.close();entryView=null;renderer.shadowMap.needsUpdate=true;last=performance.now();dirty=true;$('#route-announcement').textContent='Your rounds have begun. Use W A S D, arrow keys, touch, or Guide me.';if(!modal)$('#auto').focus({preventScroll:true})}
+function failEntry(message){if(entry.phase==='fallback')return;entry.fail();mapFlow.fallback();if(mapFlow.phase!=='closed')mapFocusReturn=$('#entry-directory');clearInput();guided=[];mode='none';velocity.set(0,0,0);$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;setDirectoryPhase(false,arrivalSpawn,missionData[0].target);syncDirectoryVisibility();entryView?.close();entryView=null;updateEntryDirectoryTarget(null);$('#loading').classList.remove('has-vignette');ready=false;$('#hud-layer').inert=true;$('#loading').hidden=false;$('#begin-rounds').disabled=true;$('#load-text').textContent=message;entryDirty=true;if(!modal){if(mapFlow.active&&!canFocus(document.activeElement))$('#map-resume').focus({preventScroll:true});else if(!mapFlow.active&&!canFocus(document.activeElement))$('#entry-directory').focus({preventScroll:true})}}
 function m(color,rough=.68,metal=0){return new T.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
 function mesh(geo,mat,x,y,z,parent=scene){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function box(w,h,d,x,y,z,mat,parent=scene){return mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent)}
@@ -67,7 +77,7 @@ function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.0
  try{wetCourt=makeWetCourtReflection(renderer);if(wetCourt)scene.add(wetCourt)}catch(error){console.warn('Optional planar reflection unavailable',error)}
  resize();
 }
-function resize(){if(!renderer)return;mobile=matchMedia('(max-width:760px)').matches;dirty=true;let w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile?67:(pos.z<-.5?64:66);camera.updateProjectionMatrix();composer?.setSize(w,h)}
+function resize(){if(!renderer)return;entryDirty=true;mobile=matchMedia('(max-width:760px)').matches;dirty=true;let w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile?67:(pos.z<-.5?64:66);camera.updateProjectionMatrix();composer?.setSize(w,h)}
 function directionalSign(title,subtitle,x,y,z,rot=0,w=2.6){
  const c=document.createElement('canvas');c.width=768;c.height=256;let g=c.getContext('2d');g.fillStyle='#18353c';g.fillRect(0,0,768,256);g.fillStyle='#a9d6c7';g.fillRect(0,0,12,256);g.fillStyle='#ebd7ad';g.font='600 34px system-ui';g.fillText(subtitle.toUpperCase(),40,65);g.fillStyle='#f2f5e7';g.font='700 66px system-ui';g.fillText(title,40,151,700);g.fillStyle='#91c6bd';g.fillRect(40,192,688,4);let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
  let panel=mesh(new T.PlaneGeometry(w,w/3),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),x,y,z);panel.rotation.y=rot;panel.castShadow=false;return panel;
@@ -186,7 +196,7 @@ function setupPhysics(){world=new RAPIER.World({x:0,y:-9.81,z:0});playerBody=wor
  for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])collider(x,.45,z,.38,.90,.38);
  collider(-11.1,.75,4.6,1.86,1.5,4.3);collider(4.92,.80,3.42,1.55,1.60,.55);collider(-8.74,.58,7.05,1.0,1.16,1.65);
  collider(3.8,1.7,-10.25,1.1,3.4,.18);collider(10.1,1.7,-10.25,3.8,3.4,.18);collider(2.9,1.7,-14.5,.12,3.4,8.1);
- collider(6.5,.6,-14.8,1.6,1.2,2.8);collider(6.5,1,-12,1.6,2,.64);collider(9,.6,-15,1.1,1.2,.83);for(const [,x,y,z,w,h,d] of interiorPhysicsBoxes)collider(x,y,z,w,h,d);world.step();
+ collider(6.5,.6,-14.8,1.6,1.2,2.8);collider(6.5,1,-12,1.6,2,.64);collider(9,.6,-15,1.1,1.2,.83);for(const [,x,y,z,w,h,d] of interiorPhysicsBoxes)collider(x,y,z,w,h,d);collider(...DIRECTORY.box);world.step();
 }
 // Each staff member has a small collision capsule. The player KCC and staff
 // KCC share the same actual world; no new per-frame physics step is needed.
@@ -195,42 +205,71 @@ function moveNpc(n,dx,dz){const a=n.rig.root;n.controller.computeColliderMovemen
 function move(desired,dt){if(!world)return;controller.computeColliderMovement(playerCollider,{x:desired.x*dt,y:0,z:desired.z*dt});let delta=controller.computedMovement(),p=playerBody.translation();if(!resolvedForward(doctor.rotation.y,delta.x,delta.z,.45)){velocity.set(0,0,0);delta={x:0,z:0};}else if(Math.hypot(delta.x,delta.z)>.002){const actual=headingYaw(delta.x,delta.z);doctor.rotation.y=reduced?actual:turnTowards(doctor.rotation.y,actual,dt*8.5);}playerBody.setNextKinematicTranslation({x:p.x+delta.x,y:.94,z:p.z+delta.z});world.step();let t=playerBody.translation();pos.set(t.x,.08,t.z)}
 function transition(n){if(n===stage)return;dirty=true;stage=n;let d=missionData[stage];setRouteMission(d,stage);setGuideLabel(guided.length>0,false);marker?.position.set(d.target.x,.105,d.target.z);markerHalo?.position.copy(marker.position);markerLight?.position.set(d.target.x,.6,d.target.z)}
 function reset(){if(!ready)return;dirty=true;closePanels(false);closePopovers(false);clearInput();guided=[];mode='none';verified=false;reviewed=false;updateCase();transition(0);pos.copy(arrivalSpawn);velocity.set(0,0,0);playerBody.setTranslation({x:pos.x,y:.94,z:pos.z},true);playerBody.setNextKinematicTranslation({x:pos.x,y:.94,z:pos.z});world.step();doctor.position.copy(pos);doctor.rotation.set(0,headingYaw(0,-1),0);rig.initialized=false;yaw=mobile?.13:.26;actualBearing=yaw;walkSpeed=0;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);setGuideLabel(false,false);toast('Back at the entrance.')}
-function guide(toStation=false){if(!ready)return;dirty=true;if(modal)closePanels(false);closePopovers(false);const route=buildGuideRoute(pos,stage,toStation);guided=route.points.map(([x,z])=>V(x,.08,z));mode=route.mode;guideStuckTime=0;if(mode==='station'&&stage>0&&stage<2)transition(2);setGuideLabel(true,false);}
+function guide(toStation=false){if(!ready||!entry.playing)return;dirty=true;if(modal)closePanels(false);closePopovers(false);const route=buildGuideRoute(pos,stage,toStation);guided=route.points.map(([x,z])=>V(x,.08,z));mode=route.mode;guideStuckTime=0;if(mode==='station'&&stage>0&&stage<2)transition(2);setGuideLabel(true,false);}
 function stopGuide(){guided=[];mode='none';guideStuckTime=0;dirty=true;setGuideLabel(false,nearTarget()&&stage!==0)}
 function toast(text){let t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2500)}
 function nearTarget(){let target=missionData[stage].target;return Math.hypot(pos.x-target.x,pos.z-target.z)<(stage===1?1.50:1.35)}
 function interactionContext(){
- if(!ready||stage===0)return null;
+ if(!ready||!entry.playing)return null;
+ if(directoryMesh){const visible=directoryEligible({player:pos,camera,wasNear:directoryNear,clearDistance});directoryNear=visible;if(visible&&!guided.length){const point=directoryPoint();return{kind:'directory',label:'Campus directory',position:point,height:point.y}}}
+ if(stage===0)return null;
  let reception=missionData[1].target,station=missionData[2].target;
  if(Math.hypot(pos.x-station.x,pos.z-station.z)<1.35)return{kind:'station',label:'Review evidence',position:station,height:2.35};
  if(Math.hypot(pos.x-reception.x,pos.z-reception.z)<1.50)return{kind:'reception',label:stage===1?'Check in & view profile':'Open profile',position:reception,height:2.2};
  return null;
 }
 function checkIn(){stopGuide();transition(2);toast('Reception checked in. Next: Enlace care wing.');openPanel('#portfolio')}
-function interact(){if(modal||!ready)return;let context=interactionContext();if(context?.kind==='reception'){if(stage===1)checkIn();else openPanel('#portfolio')}else if(context?.kind==='station'){if(stage<2)transition(2);openCase()}else if(stage===0&&pos.z<1.2){transition(1)}else toast('Walk to the illuminated objective or use Guide me.')}
+function interact(){if(modal||!ready||!entry.playing)return;let context=interactionContext();if(context?.kind==='directory'){clearInput();velocity.set(0,0,0);openMap($('#action'));}else if(context?.kind==='reception'){if(stage===1)checkIn();else openPanel('#portfolio')}else if(context?.kind==='station'){if(stage<2)transition(2);openCase()}else if(stage===0&&pos.z<1.2){transition(1)}else toast('Walk to the illuminated objective or use Guide me.')}
 function clearInput(){keys.clear();joy.x=joy.y=0;drag=null;stickID=null;const stickEl=$('#stick');if(stickEl)stickEl.style.transform='translate(-50%,-50%)'}
 function canFocus(el){return !!el&&el!==document.body&&el!==document.documentElement&&el.isConnected&&!el.closest('[hidden]')&&!el.disabled&&!el.closest('[inert]')}
-function openPanel(sel){
+function syncDirectoryVisibility(){
+ const open=mapFlow.active;$('#map').hidden=!open;
+ $('#map-toggle').setAttribute('aria-expanded',String(open));
+ $('#entry-directory').setAttribute('aria-expanded',String(open));
+ $('#hud-layer').inert=modal||mapFlow.phase!=='closed'||!entry.playing;
+ $('#loading').inert=modal||mapFlow.phase!=='closed';
+}
+function openPanel(sel,source=document.activeElement){
  dirty=true;
- if(!modal)focusReturn=document.activeElement;
- closePopovers(false);modal=true;clearInput();stopGuide();velocity.set(0,0,0);
- $('#hud-layer').inert=true;$('#loading').inert=true;
+ if(!modal)focusReturn=source;
+ const nested=mapFlow.active?mapFlow.suspend():mapFlow.suspended;
+ if(!nested){closePopovers(false);stopGuide();}
+ modal=true;clearInput();velocity.set(0,0,0);syncDirectoryVisibility();
  $('#portfolio').hidden=sel!=='#portfolio';$('#case').hidden=sel!=='#case';let p=$(sel);activePanel=p;p.hidden=false;
  p.scrollTop=0;p.focus({preventScroll:true});
 }
 function closePanels(restore=true){
- const wasOpen=modal;dirty=true;modal=false;activePanel=null;$('#portfolio').hidden=true;$('#case').hidden=true;$('#hud-layer').inert=false;$('#loading').inert=false;
+ const wasOpen=modal;dirty=true;entryDirty=true;modal=false;activePanel=null;$('#portfolio').hidden=true;$('#case').hidden=true;
  clearInput();
+ if(mapFlow.suspended){
+   if(restore){mapFlow.resume();syncDirectoryVisibility();if(entry.playing&&ready&&doctor)updateHUD();$('#map-resume').focus({preventScroll:true});focusReturn=null;return}
+   mapFlow.close();mapFocusReturn=null;
+ }
+ syncDirectoryVisibility();
  if(wasOpen&&restore){let target=canFocus(focusReturn)?focusReturn:$('#loading').hidden?$('#resume'):$('#skip-load');target?.focus({preventScroll:true});}
  focusReturn=null;
 }
-function openCase(){openPanel('#case');updateCase()}
-function closePopovers(restore=true){let target=null;if(!$('#map').hidden)target=$('#map-toggle');if(!$('#settings').hidden)target=$('#settings-toggle');for(let [p,t] of [['#map','#map-toggle'],['#settings','#settings-toggle']]){$(p).hidden=true;$(t).setAttribute('aria-expanded','false')}if(restore&&target)target.focus({preventScroll:true})}
+function openCase(source=document.activeElement){openPanel('#case',source);updateCase()}
+function closePopovers(restore=true){
+ let target=null;if(mapFlow.active)target=mapFocusReturn||(entry.playing?$('#map-toggle'):$('#entry-directory'));if(!$('#settings').hidden)target=$('#settings-toggle');
+ mapFlow.close();mapFocusReturn=null;$('#settings').hidden=true;$('#settings-toggle').setAttribute('aria-expanded','false');syncDirectoryVisibility();dirty=true;entryDirty=true;
+ if(restore&&target){if(entry.playing&&ready&&doctor)updateHUD();(canFocus(target)?target:entry.playing?$('#map-toggle'):$('#entry-directory'))?.focus({preventScroll:true})}
+}
+function openMap(source){
+ if(modal)return;if(mapFlow.active){closePopovers();return}
+ closePopovers(false);if(!mapFlow.open(entry.playing))return;mapFocusReturn=source;clearInput();velocity.set(0,0,0);
+ setDirectoryPhase(entry.playing,arrivalSpawn,missionData[0].target);syncDirectoryVisibility();
+ if(entry.playing&&ready&&doctor)updateHUD();
+ $('#map').scrollTop=0;$('#map').focus({preventScroll:true});dirty=true;
+}
 function togglePopover(panel,toggle){let open=$(panel).hidden;closePopovers(false);if(open){$(panel).hidden=false;$(toggle).setAttribute('aria-expanded','true');$(panel).focus({preventScroll:true});}else $(toggle).focus({preventScroll:true})}
 function updateCase(){let result=$('#case-result');result.hidden=true;$('#review').hidden=!verified||reviewed;$('#review-result').hidden=!reviewed;if(verified){result.hidden=false;result.classList.remove('error');result.textContent='Verified: the extracted text exactly matches the synthetic note. Prototype rules flag a higher monitoring need; a clinician must make the decision.'}if(reviewed){$('#review-result').textContent='Human review recorded in this fictional exercise. No care order, placement or patient data was changed.';$('#review-result').hidden=false}}
 for(let b of document.querySelectorAll('[data-choice]'))b.addEventListener('click',()=>{let r=$('#case-result');r.hidden=false;if(b.dataset.choice==='exact'){verified=true;r.classList.remove('error');r.textContent='Verified: the extracted text exactly matches the synthetic note. Prototype rules flag a higher monitoring need; a clinician must make the decision.';$('#review').hidden=reviewed}else{verified=false;reviewed=false;r.classList.add('error');r.textContent='Rejected: this wording does not occur in the cited note. The system discards the invented fact.';$('#review').hidden=true;$('#review-result').hidden=true}})
 $('#review').onclick=()=>{if(!verified)return;reviewed=true;updateCase();transition(3);toast('Rounds complete. Human review recorded.')}
-function updateHUD(){updateRouteHUD({data:missionData[stage],stage,pos,yaw:doctor.rotation.y,waypoints:guided,context:interactionContext(),modal,camera})}
+function updateDirectory(){if(!directoryTexture)return;const target=missionData[stage].target,key=[Math.round(pos.x*5),Math.round(pos.z*5),Math.round(doctor.rotation.y*12),stage,guided.length].join(':');if(key===directoryKey||Math.hypot(pos.x-DIRECTORY.x,pos.z-DIRECTORY.z)>8)return;directoryKey=key;drawDirectory(directoryCanvas,{position:pos,yaw:doctor.rotation.y,route:guided,target});directoryTexture.needsUpdate=true;}
+function installDirectory(asset){if(asset){asset.position.set(DIRECTORY.x,.08,DIRECTORY.z);scene.add(asset);applyWorldMaterials(asset);}else{const fallback=new T.Group();fallback.position.set(DIRECTORY.x,.08,DIRECTORY.z);scene.add(fallback);box(1.2,.1,.46,0,.05,0,m(0x3b4948),fallback);box(1.06,1.64,.32,0,.87,0,m(0x606c60,.52,.45),fallback);}
+ directoryCanvas=createDirectoryCanvas();directoryTexture=new T.CanvasTexture(directoryCanvas);directoryTexture.colorSpace=T.SRGBColorSpace;directoryMesh=new T.Mesh(new T.PlaneGeometry(DIRECTORY.width,DIRECTORY.height),new T.MeshBasicMaterial({map:directoryTexture,toneMapped:false}));directoryMesh.position.set(DIRECTORY.x,DIRECTORY.faceY+.08,DIRECTORY.z+DIRECTORY.faceZ);scene.add(directoryMesh);drawDirectory(directoryCanvas,{position:pos,yaw:Math.PI,target:missionData[0].target});directoryTexture.needsUpdate=true;}
+function updateHUD(){updateDirectory();updateRouteHUD({data:missionData[stage],stage,pos,yaw:doctor.rotation.y,waypoints:guided,context:$('#map').hidden?interactionContext():null,modal,camera})}
 function cameraStep(dt){
  const indoor=pos.z<-.5,desiredFov=mobile?67:(indoor?64:66);if(Math.abs(camera.fov-desiredFov)>.06){camera.fov=T.MathUtils.lerp(camera.fov,desiredFov,reduced?1:1-Math.exp(-dt*5));camera.updateProjectionMatrix();}const target=cameraCandidate(pos,yaw,indoor,mobile), pivot=target.pivot;
  const old=camera.position.clone();
@@ -253,7 +292,7 @@ function cameraStep(dt){
  look.copy(aim);camera.lookAt(look);
  cameraMoving=old.distanceTo(next)>.008;
 }
-function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return;let elapsed=(now-last)/1000||.016;let dt=Math.min(.105,elapsed);last=now;clock+=dt;
+function tick(now){requestAnimationFrame(tick);if(document.hidden)return;if(!entry.playing){if(entryView&&entryDirty&&!modal){entryView.render(entry.progress,reduced);updateEntryDirectoryTarget(entryView.directoryProjection());entryDirty=false}return}if(!ready)return;let elapsed=(now-last)/1000||.016;let dt=Math.min(.105,elapsed);last=now;clock+=dt;
  if(elapsed>.16&&clock>1)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);
  if(qualityMode==='auto'&&quality&&slowFrames>4){applyQuality(false,.60);slowFrames=0}
  // A deliberately selected high tier stays selected despite ordinary slow
@@ -262,7 +301,7 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
  if(qualityMode==='high'&&severeFrames>=9){qualityMode='auto';applyQuality(false,.60);slowFrames=0;severeFrames=0;toast('High quality paused to preserve controls.')}
  
  let priorPos=pos.clone(),priorYaw=doctor.rotation.y;
- if(!modal){
+ if(!modal&&$('#map').hidden){
   let x=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0)+joy.x,z=(keys.has('s')||keys.has('ArrowDown')?1:0)-(keys.has('w')||keys.has('ArrowUp')?1:0)+joy.y;
   let desired=V(0,0,0),manual=Math.hypot(x,z)>.12;if(manual){if(guided.length)stopGuide();desired.set(x*Math.cos(actualBearing)+z*Math.sin(actualBearing),0,-x*Math.sin(actualBearing)+z*Math.cos(actualBearing));if(desired.length()>1)desired.normalize();desired.multiplyScalar(keys.has('Shift')?MOTION_TEMPO.quickWalk:MOTION_TEMPO.walk)}
   else if(guided.length){let dest=guided[0],d=dest.clone().sub(pos);d.y=0;if(d.length()<.25){guided.shift();if(!guided.length){let previous=mode;stopGuide();if(previous==='arrival')transition(1);if(previous==='reception'&&nearTarget())toast('Reception reached. Select Check in to continue.');if(previous==='station'&&nearTarget())toast('Enlace reached. Select Review evidence to continue.')}}else{let distance=d.length();desired.copy(d.normalize()).multiplyScalar(guideApproachSpeed(distance))}}
@@ -276,7 +315,7 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
   // Manual explorers can walk to terminal even if they bypassed reception.
   if(stage===1&&pos.z<-9&&pos.x>3.8){transition(2)}
  }
- const actualSpeed=modal?0:priorPos.distanceTo(pos)/Math.max(dt,.015);walkSpeed=T.MathUtils.lerp(walkSpeed,actualSpeed,1-Math.exp(-dt*13));
+ const actualSpeed=(modal||!$('#map').hidden)?0:priorPos.distanceTo(pos)/Math.max(dt,.015);walkSpeed=T.MathUtils.lerp(walkSpeed,actualSpeed,1-Math.exp(-dt*13));
  doctor.position.copy(pos);
  const turnDelta=Math.atan2(Math.sin(doctor.rotation.y-priorYaw),Math.cos(doctor.rotation.y-priorYaw));animateRig(rig,actualSpeed,dt,turnDelta);
  if(contactShadow){contactShadow.position.set(pos.x,.10,pos.z);contactShadow.scale.setScalar(1+walkSpeed*.035)}if(castShadow){castShadow.visible=pos.z>.6;castShadow.position.set(pos.x+.09,.1005,pos.z+.80);castShadow.rotation.z=-.10;}
@@ -292,8 +331,8 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
  // Only on-screen moving ambient actors require an interactive draw pace.
  // Keep their simulation and scene visibility continuous; no pop-out.
  let ambientActive=false;if(!modal&&!reduced&&npcs.some(n=>n.ambientMoving)){camera.updateMatrixWorld();ambientFrustum.setFromProjectionMatrix(ambientViewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));ambientActive=npcs.some(n=>{if(!n.ambientMoving)return false;ambientSphere.center.copy(n.rig.root.position);ambientSphere.center.y+=1.04;return ambientFrustum.intersectsSphere(ambientSphere)})}
- if(wetCourt){wetCourt.visible=pos.z>-.45;wetCourt.userData.high=quality;wetCourt.userData.moving=guided.length>0||velocity.length()>.07||cameraMoving||drag!==null;}for(const halo of fixtureHalos)halo.visible=quality&&pos.z>-.8;
- let active=guided.length||keys.size||Math.hypot(joy.x,joy.y)>.12||velocity.length()>.07||drag!==null||cameraMoving||ambientActive;
+ if(wetCourt){wetCourt.visible=pos.z>-.45;wetCourt.userData.high=quality;wetCourt.userData.moving=($('#map').hidden&&(guided.length>0||velocity.length()>.07))||cameraMoving||drag!==null;}for(const halo of fixtureHalos)halo.visible=quality&&pos.z>-.8;
+ let active=($('#map').hidden&&(guided.length||keys.size||Math.hypot(joy.x,joy.y)>.12||velocity.length()>.07))||drag!==null||cameraMoving||ambientActive;
  if(!quality&&!mobile){
    if(active||modal){idleSince=0;if(sharpIdle){sharpIdle=false;renderer.setPixelRatio(lowMotionRatio);resize()}}
    else {if(!idleSince)idleSince=now;if(!sharpIdle&&now-idleSince>1100){sharpIdle=true;renderer.setPixelRatio(Math.min(devicePixelRatio,.85));resize()}}
@@ -309,20 +348,43 @@ function applyQuality(high,lowRatio=.70){quality=high;lowMotionRatio=lowRatio;sh
 function setQuality(){if(!ready)return;slowFrames=0;severeFrames=0;if(qualityMode==='auto'){qualityMode='high';applyQuality(true)}else if(qualityMode==='high'){qualityMode='low';applyQuality(false)}else{qualityMode='auto';applyQuality(!mobile)}}
 $('#auto').onclick=()=>{if(guided.length)stopGuide();else if(nearTarget()&&stage!==0)interact();else guide()};$('#action').onclick=interact;$('#reset').onclick=reset;$('#quality').onclick=setQuality;
 $('#motion').onclick=()=>{reduced=!reduced;$('#motion').setAttribute('aria-pressed',String(reduced));$('#motion').textContent=reduced?'Restore motion':'Reduce motion';dirty=true};
-$('#resume').onclick=()=>openPanel('#portfolio');$('#portfolio-close').onclick=()=>closePanels();$('#case-close').onclick=()=>closePanels();$('#open-case').onclick=openCase;$('#skip-load').onclick=()=>openPanel('#portfolio');
-$('#map-toggle').onclick=()=>togglePopover('#map','#map-toggle');$('#map-close').onclick=()=>closePopovers();$('#fast-route').onclick=()=>{closePopovers(false);guide(true);$('#auto').focus({preventScroll:true})};$('#map-resume').onclick=()=>openPanel('#portfolio');
+$('#resume').onclick=()=>openPanel('#portfolio',$('#resume'));$('#portfolio-close').onclick=()=>closePanels();$('#case-close').onclick=()=>closePanels();$('#open-case').onclick=()=>openCase($('#open-case'));$('#skip-load').onclick=()=>openPanel('#portfolio',$('#skip-load'));$('#entry-case').onclick=()=>openCase($('#entry-case'));$('#begin-rounds').onclick=beginRounds;$('#entry-motion').onclick=()=>{reduced=!reduced;$('#entry-motion').setAttribute('aria-pressed',String(reduced));$('#entry-motion').textContent=reduced?'Restore motion':'Reduce motion';$('#motion').setAttribute('aria-pressed',String(reduced));$('#motion').textContent=reduced?'Restore motion':'Reduce motion';entryDirty=true};
+$('#map-toggle').onclick=()=>openMap($('#map-toggle'));$('#entry-directory').onclick=()=>openMap($('#entry-directory'));$('#map-close').onclick=()=>closePopovers();$('#fast-route').onclick=()=>{if(!mapFlow.canGuide||!entry.playing)return;closePopovers(false);guide(true);$('#auto').focus({preventScroll:true})};$('#map-resume').onclick=()=>openPanel('#portfolio',$('#map-resume'));
 $('#settings-toggle').onclick=()=>togglePopover('#settings','#settings-toggle');$('#settings-close').onclick=()=>closePopovers();$('#direction-buttons').onclick=()=>{const show=$('#game').classList.toggle('show-dpad');$('#direction-buttons').setAttribute('aria-pressed',String(show));$('#direction-buttons').textContent=show?'Hide directional buttons':'Show directional buttons'};
+function trapFocus(e,panel){const items=[...panel.querySelectorAll('button:not([disabled]),a[href],[tabindex="0"]')].filter(canFocus);if(!items.length){e.preventDefault();panel.focus();return}const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===panel)){e.preventDefault();first.focus()}}
 window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;
  if(k==='Escape'){if(modal){e.preventDefault();closePanels()}else closePopovers();return}
- if(modal){if(k==='Tab'&&activePanel){const items=[...activePanel.querySelectorAll('button:not([disabled]),a[href],[tabindex="0"]')].filter(canFocus);if(!items.length){e.preventDefault();activePanel.focus();return}const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===activePanel)){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===activePanel)){e.preventDefault();first.focus()}}return}
- if(e.target.closest('#map,#settings'))return;
- if(e.target.closest('button,a')&&(k==='Enter'||k===' '))return;
+ if(modal){if(k==='Tab'&&activePanel)trapFocus(e,activePanel);return}
+ if(mapFlow.active){if(k==='Tab')trapFocus(e,$('#map'));if(k==='m'&&!e.repeat){e.preventDefault();closePopovers()}return}
+ if(!entry.playing){
+  if(!e.repeat&&(k==='m'||(k==='e'&&(e.target===$('#entry-directory')||!e.target.closest?.('button,a'))))){e.preventDefault();openMap($('#entry-directory'));return}
+  if(k==='Enter'&&!e.repeat&&entry.phase==='await-start'&&(e.target===document.body||e.target===document||e.target===document.documentElement)){e.preventDefault();beginRounds()}return;
+ }
+ if(k==='m'&&!e.repeat){e.preventDefault();openMap($('#map-toggle'));return}
+ if(e.target.closest?.('#map,#settings'))return;
+ if(e.target.closest?.('button,a')&&(k==='Enter'||k===' '))return;
  if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift'].includes(k)&&ready){e.preventDefault();keys.add(k)}
  if(k==='e'&&!e.repeat){e.preventDefault();interact()}
 });window.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
 for(let b of document.querySelectorAll('[data-key]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)});for(let name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,()=>keys.delete(b.dataset.key));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();keys.add(b.dataset.key)}});b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();keys.delete(b.dataset.key)}});b.addEventListener('blur',()=>keys.delete(b.dataset.key));}
 const joystick=$('#joystick'),stick=$('#stick');let stickID=null;function joystickMove(e){if(e.pointerId!==stickID)return;let r=joystick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy),max=r.width*.32;let f=len>max?max/len:1;dx*=f;dy*=f;joy.x=dx/max;joy.y=dy/max;stick.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();stickID=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',joystickMove);for(let ev of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(ev,e=>{stickID=null;joy.x=joy.y=0;stick.style.transform='translate(-50%,-50%)'});
-viewport.addEventListener('pointerdown',e=>{if(modal)return;viewport.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX};});viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});for(let ev of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
-async function init(){try{setupRenderer();progress('Loading architecture from Blender…',35);const loader=new GLTFLoader();let [hospital,character,landscape,urban]=await Promise.all([loader.loadAsync('/models/hospital.glb'),loader.loadAsync('/models/doctor.glb'),loader.loadAsync('/models/landscape.glb').catch(error=>{console.warn('Optional exterior detail unavailable',error);return null}),loader.loadAsync('/models/urban-context.glb'),RAPIER.init()]);progress('Preparing the character and collision world…',83);configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);setupPeople(character);setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!modal)$('#route-announcement').textContent='The Rounds is ready. Enter the hospital or open your resume.';progress('Ready to explore',100);$('#loading').hidden=true;if(reduced){$('#motion').textContent='Restore motion';$('#motion').setAttribute('aria-pressed','true')};new ResizeObserver(resize).observe(viewport);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;$('#loading').hidden=false;progress('3D is unavailable on this device. The accessible portfolio and Enlace exercise are still available.',100)});requestAnimationFrame(tick);requestAnimationFrame(()=>{setTimeout(()=>loadOriginalAtlases().then(()=>{dirty=true}),50);setTimeout(loadEveningEnvironment,285);setTimeout(()=>loadCourtIrradiance().then(ok=>{if(ok){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}}),350)})}catch(e){console.error('Scene setup failed',e);progress('3D could not start on this device. You can still open the accessible portfolio.',100)}}
+const kioskRaycaster=new T.Raycaster(),kioskNdc=new T.Vector2();
+viewport.addEventListener('pointerdown',e=>{if(modal||mapFlow.active||!entry.playing)return;viewport.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY,moved:false};});
+viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;drag.moved ||= Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>6;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});
+viewport.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const tap=pointerTap(drag,e);drag=null;if(!tap||modal||mapFlow.active||!entry.playing||!ready||!directoryMesh)return;const r=viewport.getBoundingClientRect();kioskNdc.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);if(directoryPointerHit({player:pos,camera,screen:directoryMesh,scene,ndc:kioskNdc,clearDistance,raycaster:kioskRaycaster})){const trigger=interactionContext()?.kind==='directory'&&canFocus($('#action'))?$('#action'):$('#map-toggle');openMap(trigger)}});
+for(let ev of ['pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
+async function init(){try{
+ setupRenderer();renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failEntry('3D is unavailable. Your résumé and Enlace case are still available.')});entryView=createEntryScene(renderer);$('#loading').classList.add('has-vignette');resize();new ResizeObserver(resize).observe(viewport);requestAnimationFrame(tick);
+ const loader=new GLTFLoader();
+ const task=(id,promise,optional=false)=>promise.then(v=>{completeEntry(id);return v}).catch(error=>{if(!optional)throw error;console.warn('Optional visual detail unavailable',id,error);completeEntry(id);return null});
+ const vignettePromise=task('vignette',loader.loadAsync('/models/b1-arrival.glb'),true).then(asset=>{if(entryView&&asset){entryView.setArt(asset.scene);entryDirty=true}return asset});
+ const characterPromise=task('doctor',loader.loadAsync('/models/doctor.glb')).then(v=>{if(entryView){entryView.setDoctor(v.scene);entryDirty=true}return v});
+ const directoryPromise=task('directory',loader.loadAsync('/models/b1-directory.glb'),true).then(v=>{if(entryView&&v){entryView.setDirectory(v.scene);entryDirty=true}return v});
+ const [hospital,character,landscape,urban,directory]=await Promise.all([task('hospital',loader.loadAsync('/models/hospital.glb')),characterPromise,task('landscape',loader.loadAsync('/models/landscape.glb'),true),task('streetscape',loader.loadAsync('/models/urban-context.glb')),directoryPromise,task('physics',RAPIER.init()),vignettePromise]);
+ if(entry.phase!=='loading')return;
+ configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);installDirectory(directory?.scene);setupPeople(character);setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!entry.ready())throw new Error('Entry preparation is incomplete');progress('Campus ready. Begin when you are.',100);$('#begin-rounds').disabled=false;
+ for(const selector of ['#motion','#entry-motion']){$(selector).setAttribute('aria-pressed',String(reduced));$(selector).textContent=reduced?'Restore motion':'Reduce motion';}
+ requestAnimationFrame(()=>{if(!ready)return;setTimeout(()=>{if(ready)loadOriginalAtlases().then(()=>{if(ready)dirty=true})},50);setTimeout(()=>{if(ready)loadEveningEnvironment()},285);setTimeout(()=>{if(ready)loadCourtIrradiance().then(ok=>{if(ok&&ready){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}})},350)});
+ }catch(e){console.error('Scene setup failed',e);failEntry('3D could not start. Your résumé and Enlace case are still available.')}}
 init();

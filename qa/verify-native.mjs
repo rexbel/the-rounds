@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {assessMotion} from './motion-verdict.mjs';
 const required=['main.js','player-motion.js','npc-behavior.js','facing.js','locomotion.js','public/models/doctor.glb'];
+if(fs.existsSync('entry-experience.js'))required.push('entry-experience.js','campus-map.js','world-interactions.js','index.html','style.css','camera-rig.js','guide-route.js','hud.js','public/models/b1-arrival.glb','public/models/b1-directory.glb');
+if(fs.existsSync('directory-flow.js'))required.push('directory-flow.js');
 const scenarios=['staff-side','player-reversal','guided-entrance','reduced'];
 const failures=[];
 const add=(code,detail,recommendedFix)=>failures.push({code,detail,recommendedFix});
