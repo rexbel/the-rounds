@@ -68,3 +68,7 @@ Open the local URL printed by Vite. No API keys or patient data are needed. The 
 On Rex's physical Mac mini, Apple M4 Pro (16 GPU cores, 48 GB unified memory), the latest tested Chrome WebGL High route held approximately 60 rendered submissions/s with p95 inter-draw intervals of 18.0–20.2 ms at a 2150×1078 render canvas. The lower tier and actual phone performance are not yet validated. The visual target remains aspirational; no numeric similarity claim is made.
 
 Inspired by [Bruno Simon's portfolio](https://github.com/brunosimon/folio-2025) as an architectural reference, not copied art, branding or code. The repo currently has no general project reuse license; see the [asset register](docs/asset-register.md) before redistributing code or material. Third-party packages and CC0 assets retain their respective licenses. No audio or patient data.
+
+## Accepted Phase A3 archive
+
+The [Living Hospital A3 motion baseline](docs/phase-a3-accepted.md) records the rationale, editable assets, native QA evidence, and the separately approved Phase B design plan. This archive branch is not a deployment or change to the stable portfolio.

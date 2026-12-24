@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {Vector3} from 'three';import {MOTION_TEMPO,stepPlanarVelocity,guideApproachSpeed} from './player-motion.js';
+for(const hz of [30,60,120]){const v=new Vector3,d=new Vector3(MOTION_TEMPO.walk,0,0),dt=1/hz;let moved=0;for(let t=0;t<1;t+=dt){stepPlanarVelocity(v,d,dt);moved+=v.x*dt;}assert(Math.abs(v.x-MOTION_TEMPO.walk)<.02);assert(moved>1.1&&moved<1.6);let stop=0,elapsed=0;while(v.length()>.01&&elapsed<1){stepPlanarVelocity(v,new Vector3(),dt);stop+=v.length()*dt;elapsed+=dt;}assert(elapsed<=.45&&stop<.35);assert(v.length()<.01);assert(guideApproachSpeed(.25)<.35);}
+console.log('Gameplay movement acceleration/braking verified at 30/60/120 Hz.');

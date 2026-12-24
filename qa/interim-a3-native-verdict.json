@@ -1,0 +1,393 @@
+{
+  "status": "FAIL",
+  "policy": {
+    "minimumMovingSpeedMps": 0.25,
+    "maxSampleGapS": 0.25,
+    "minCoverageM": 0.65,
+    "minCoverageS": 0.7,
+    "forwardDotTarget": 0.7071067811865476,
+    "minAlignedTravelFraction": 0.92,
+    "backwardDot": -0.2,
+    "backwardRunS": 0.2,
+    "backwardRunM": 0.08,
+    "wrongWaySampleDot": -0.35,
+    "maxPlausibleSpeedMps": 2.8,
+    "stationaryTravelLimitM": 0.15,
+    "maxGapFraction": 0.05
+  },
+  "actors": [
+    {
+      "actor": "player",
+      "travelM": 15.147652977285679,
+      "movingS": 11.352,
+      "alignedM": 15.147652977285679,
+      "backwardM": 0,
+      "sideM": 0,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0,
+      "maxBackwardRunM": 0,
+      "intervals": 642,
+      "allIntervals": 2196,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 1
+    },
+    {
+      "actor": "rounds",
+      "travelM": 13.120025520394476,
+      "movingS": 12.997699999988086,
+      "alignedM": 1.834172590223472,
+      "backwardM": 11.1488288919916,
+      "sideM": 0.13702403817939968,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 5.3995,
+      "maxBackwardRunM": 5.665219993649961,
+      "intervals": 728,
+      "allIntervals": 2196,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 0.1397994681772787
+    },
+    {
+      "actor": "consultant",
+      "travelM": 6.435117743674141,
+      "movingS": 7.89150000011921,
+      "alignedM": 1.212319760060012,
+      "backwardM": 3.848339405872459,
+      "sideM": 1.374458577741684,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 4.5655,
+      "maxBackwardRunM": 3.848339405872459,
+      "intervals": 442,
+      "allIntervals": 2196,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 0.1883912320410529
+    }
+  ],
+  "failures": [
+    {
+      "code": "SUSTAINED_BACKWARD_TRAVEL",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "staff-side",
+        "runs": [
+          {
+            "startS": 3.221300000011921,
+            "endS": 8.62080000001192,
+            "durationS": 5.3995,
+            "distanceM": 5.665219993649961
+          }
+        ],
+        "count": 1
+      },
+      "recommendedFix": "Compare the GLB anatomical face/toe axis to steering yaw. Correct a single model-to-game forward transform; inspect gait sign and camera from front/side/back. Do not merely negate the diagnostic."
+    },
+    {
+      "code": "WRONG_WAY_TRANSLATION",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "staff-side",
+        "samples": [
+          {
+            "t": 3.237599999964237,
+            "speedMps": 0.28241111685871007,
+            "dot": -0.8828061171545811
+          },
+          {
+            "t": 3.254300000011921,
+            "speedMps": 0.3082169878898864,
+            "dot": -0.8856022281841274
+          },
+          {
+            "t": 3.270699999988079,
+            "speedMps": 0.3453077881785581,
+            "dot": -0.8879870939555813
+          },
+          {
+            "t": 3.287399999976158,
+            "speedMps": 0.3676028917946521,
+            "dot": -0.8899288297436588
+          },
+          {
+            "t": 3.304399999976158,
+            "speedMps": 0.3961796288205839,
+            "dot": -0.8915032749989995
+          },
+          {
+            "t": 3.320800000011921,
+            "speedMps": 0.43687251579777103,
+            "dot": -0.8927357474500206
+          },
+          {
+            "t": 3.3373999999761583,
+            "speedMps": 0.4652882249380054,
+            "dot": -0.8936803217457299
+          },
+          {
+            "t": 3.353599999964237,
+            "speedMps": 0.4763772605928105,
+            "dot": -0.8943770420097192
+          }
+        ],
+        "count": 314
+      },
+      "recommendedFix": "Brake before a heading reversal; turn in place until the anatomy faces travel, then accelerate. A state label cannot excuse significant unintended reverse travel."
+    },
+    {
+      "code": "SUSTAINED_BACKWARD_TRAVEL",
+      "actor": "consultant",
+      "detail": {
+        "scenario": "staff-side",
+        "runs": [
+          {
+            "startS": 9.638399999976158,
+            "endS": 14.203899999976159,
+            "durationS": 4.5655,
+            "distanceM": 3.848339405872459
+          }
+        ],
+        "count": 1
+      },
+      "recommendedFix": "Compare the GLB anatomical face/toe axis to steering yaw. Correct a single model-to-game forward transform; inspect gait sign and camera from front/side/back. Do not merely negate the diagnostic."
+    },
+    {
+      "code": "WRONG_WAY_TRANSLATION",
+      "actor": "consultant",
+      "detail": {
+        "scenario": "staff-side",
+        "samples": [
+          {
+            "t": 9.670599999964237,
+            "speedMps": 0.3117725330025109,
+            "dot": -0.45112510921757376
+          },
+          {
+            "t": 9.687300000011922,
+            "speedMps": 0.3374315570846427,
+            "dot": -0.4585556839790897
+          },
+          {
+            "t": 9.706599999964237,
+            "speedMps": 0.31626506337546834,
+            "dot": -0.46307444592349395
+          },
+          {
+            "t": 9.736199999988079,
+            "speedMps": 0.44157820686109023,
+            "dot": -0.469388444676829
+          },
+          {
+            "t": 9.75519999998808,
+            "speedMps": 0.41330192215204015,
+            "dot": -0.4755835950421597
+          },
+          {
+            "t": 9.770899999976159,
+            "speedMps": 0.496473840176104,
+            "dot": -0.479907416560114
+          },
+          {
+            "t": 9.787300000011921,
+            "speedMps": 0.501501046728605,
+            "dot": -0.4840319570042271
+          },
+          {
+            "t": 9.803,
+            "speedMps": 0.51995539856724,
+            "dot": -0.48814347262630914
+          }
+        ],
+        "count": 265
+      },
+      "recommendedFix": "Brake before a heading reversal; turn in place until the anatomy faces travel, then accelerate. A state label cannot excuse significant unintended reverse travel."
+    },
+    {
+      "code": "SUSTAINED_BACKWARD_TRAVEL",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "player-reversal",
+        "runs": [
+          {
+            "startS": 19.720599999964236,
+            "endS": 23.28669999998808,
+            "durationS": 3.5661000000238445,
+            "distanceM": 3.516928383850746
+          }
+        ],
+        "count": 1
+      },
+      "recommendedFix": "Compare the GLB anatomical face/toe axis to steering yaw. Correct a single model-to-game forward transform; inspect gait sign and camera from front/side/back. Do not merely negate the diagnostic."
+    },
+    {
+      "code": "WRONG_WAY_TRANSLATION",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "player-reversal",
+        "samples": [
+          {
+            "t": 19.73719999998808,
+            "speedMps": 0.279176728909885,
+            "dot": -0.9220010552007772
+          },
+          {
+            "t": 19.75309999996424,
+            "speedMps": 0.30267457381104435,
+            "dot": -0.923711002511565
+          },
+          {
+            "t": 19.770599999964237,
+            "speedMps": 0.341053920192203,
+            "dot": -0.9252397497845135
+          },
+          {
+            "t": 19.78730000001192,
+            "speedMps": 0.36997245452102645,
+            "dot": -0.9266053691562467
+          },
+          {
+            "t": 19.80430000001192,
+            "speedMps": 0.393795767011061,
+            "dot": -0.9277948940228108
+          },
+          {
+            "t": 19.820599999964237,
+            "speedMps": 0.4423629504887124,
+            "dot": -0.9288757207538374
+          },
+          {
+            "t": 19.83719999998808,
+            "speedMps": 0.46248176573085237,
+            "dot": -0.9298538410893971
+          },
+          {
+            "t": 19.853899999976157,
+            "speedMps": 0.4933936407837658,
+            "dot": -0.9307788022523957
+          }
+        ],
+        "count": 205
+      },
+      "recommendedFix": "Brake before a heading reversal; turn in place until the anatomy faces travel, then accelerate. A state label cannot excuse significant unintended reverse travel."
+    },
+    {
+      "code": "TELEPORT_OR_SPIKE",
+      "actor": "player",
+      "detail": {
+        "scenario": "guided-entrance",
+        "t": 33.37680000001192,
+        "speedMps": 3.0175438110994106
+      },
+      "recommendedFix": "Inspect discontinuity, collision correction or reset boundary; split intentional teleport into its own scenario."
+    },
+    {
+      "code": "SUSTAINED_BACKWARD_TRAVEL",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "guided-entrance",
+        "runs": [
+          {
+            "startS": 35.020399999976156,
+            "endS": 36.98609999996424,
+            "durationS": 1.9656999999880824,
+            "distanceM": 1.9666805144909005
+          }
+        ],
+        "count": 1
+      },
+      "recommendedFix": "Compare the GLB anatomical face/toe axis to steering yaw. Correct a single model-to-game forward transform; inspect gait sign and camera from front/side/back. Do not merely negate the diagnostic."
+    },
+    {
+      "code": "WRONG_WAY_TRANSLATION",
+      "actor": "rounds",
+      "detail": {
+        "scenario": "guided-entrance",
+        "samples": [
+          {
+            "t": 35.03709999996424,
+            "speedMps": 0.27751296239941703,
+            "dot": -0.9869520580366113
+          },
+          {
+            "t": 35.05380000001192,
+            "speedMps": 0.30839176041454136,
+            "dot": -0.9878191027028768
+          },
+          {
+            "t": 35.07039999997616,
+            "speedMps": 0.3413430461340309,
+            "dot": -0.9885433004408543
+          },
+          {
+            "t": 35.086300000011924,
+            "speedMps": 0.36619062018321763,
+            "dot": -0.9891409813490721
+          },
+          {
+            "t": 35.102699999988076,
+            "speedMps": 0.39887408211465347,
+            "dot": -0.9896487964882732
+          },
+          {
+            "t": 35.11939999997616,
+            "speedMps": 0.43250873321045025,
+            "dot": -0.9901225333281096
+          },
+          {
+            "t": 35.13619999998808,
+            "speedMps": 0.4581006855601022,
+            "dot": -0.9905467293912874
+          },
+          {
+            "t": 35.15369999998808,
+            "speedMps": 0.4932002672893321,
+            "dot": -0.9909426536965462
+          }
+        ],
+        "count": 86
+      },
+      "recommendedFix": "Brake before a heading reversal; turn in place until the anatomy faces travel, then accelerate. A state label cannot excuse significant unintended reverse travel."
+    },
+    {
+      "code": "HEADING_ALIGNMENT",
+      "actor": "rounds",
+      "detail": {
+        "fraction": 0.1397994681772787,
+        "required": 0.92,
+        "backwardTravelM": 11.1488288919916,
+        "sideTravelM": 0.13702403817939968
+      },
+      "recommendedFix": "Check anatomical axis and render transform first. For sideways travel, align movement and pose through turns or use an explicitly authored directional gait; inspect real footage."
+    },
+    {
+      "code": "HEADING_ALIGNMENT",
+      "actor": "consultant",
+      "detail": {
+        "fraction": 0.1883912320410529,
+        "required": 0.92,
+        "backwardTravelM": 3.848339405872459,
+        "sideTravelM": 1.374458577741684
+      },
+      "recommendedFix": "Check anatomical axis and render transform first. For sideways travel, align movement and pose through turns or use an explicitly authored directional gait; inspect real footage."
+    }
+  ],
+  "visualReview": "REQUIRED: assess front/side/back playback for toe roll, knee bend, foot slide, upper body, intersections and motion intent. Numeric PASS is not release approval."
+}

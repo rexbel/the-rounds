@@ -4,9 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs",
+    "test": "npm run test:core && npm run qa:motion",
     "build": "vite build",
-    "dev": "vite --host 0.0.0.0"
+    "dev": "vite --host 0.0.0.0",
+    "qa:motion": "node qa/release-check.mjs",
+    "test:core": "node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs && node test-player-motion.mjs && node test-locomotion.mjs && node test-guided-motion.mjs && node test-npc-behavior.mjs",
+    "qa:live": "node qa/verify-native.mjs"
   },
   "keywords": [],
   "author": "",

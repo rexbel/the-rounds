@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "policy": {
+    "minimumMovingSpeedMps": 0.25,
+    "maxSampleGapS": 0.25,
+    "minCoverageM": 0.65,
+    "minCoverageS": 0.7,
+    "forwardDotTarget": 0.7071067811865476,
+    "minAlignedTravelFraction": 0.92,
+    "backwardDot": -0.2,
+    "backwardRunS": 0.2,
+    "backwardRunM": 0.08,
+    "wrongWaySampleDot": -0.35,
+    "maxPlausibleSpeedMps": 2.8,
+    "stationaryTravelLimitM": 0.15,
+    "maxGapFraction": 0.05
+  },
+  "actors": [
+    {
+      "actor": "player",
+      "travelM": 15.21899669797838,
+      "movingS": 11.349599999964234,
+      "alignedM": 15.21899669797838,
+      "backwardM": 0,
+      "sideM": 0,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0,
+      "maxBackwardRunM": 0,
+      "intervals": 672,
+      "allIntervals": 2252,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 1
+    },
+    {
+      "actor": "rounds",
+      "travelM": 13.064853083062424,
+      "movingS": 12.965599999964237,
+      "alignedM": 13.064853083062424,
+      "backwardM": 0,
+      "sideM": 0,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0,
+      "maxBackwardRunM": 0,
+      "intervals": 766,
+      "allIntervals": 2252,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 1
+    },
+    {
+      "actor": "consultant",
+      "travelM": 6.428134951563754,
+      "movingS": 7.9166000000238395,
+      "alignedM": 6.428134951563754,
+      "backwardM": 0,
+      "sideM": 0,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0,
+      "maxBackwardRunM": 0,
+      "intervals": 467,
+      "allIntervals": 2252,
+      "sampleGaps": 1,
+      "scenarios": [
+        "staff-side",
+        "player-reversal",
+        "guided-entrance",
+        "reduced"
+      ],
+      "alignedTravelFraction": 1
+    }
+  ],
+  "failures": [],
+  "visualReview": "REQUIRED: assess front/side/back playback for toe roll, knee bend, foot slide, upper body, intersections and motion intent. Numeric PASS is not release approval."
+}

@@ -1,0 +1,16 @@
+# Phase A2 — staff behavior and locomotion refinement
+
+This original change replaces the fixed-z min/max patrol with a role-driven action-selection / steering / locomotion separation. Architectural inspiration: [Craig Reynolds, Steering Behaviors for Autonomous Characters](https://www.red3d.com/cwr/steer/gdc99/) and [Unity NavMeshAgent API](https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html), as conceptual reference only. No external code or assets used. This is an interactive fictional portfolio, not a real clinical service.
+
+## Behavior contract
+
+- `npc-behavior.js`: two seeded plaza graphs on opposite sides of the walking spine. Distinct speeds, acceleration, braking, turn rates, starting waits and long location-specific dwell. Destination choice excludes the last two destinations, uses connected routes and blends toward upcoming waypoints at corners. Stops face a context landmark. Role-driven attention briefly acknowledges the nearby visitor; desk staff remain at their functional stations with independent, delayed attention, not a synchronous sinusoid.
+- Main runtime creates real staff KCC capsules in the existing Rapier world. Static buildings/furniture/player/NPCs block their movement; KCC-resolved translation, not desired speed, is passed to the rig. They slow ahead of a visitor, stop with a comfortable gap and continue when clear. Player collider cannot traverse the staff capsule. No NPC teleport or warp. Four staff remain in the world through the entry glass. High renderer runs at normal cadence whenever a frustum-visible outdoor actor actually walks or turns, even while the visitor waits. All actors remain simulated/visible in the scene; opaque modal gates the active-render branch to avoid rendering under the overlay. Reduced motion freezes ambient staff and suppresses attention while keeping existing player route and interaction.
+- `locomotion.js` and its tests are the independent artist gait pass: distance-driven IK preserved, staff-specific upper-body and bounded attention yaw, smoother swing/shoulder/pivot, see `assets/doctor-v5-notes.md`.
+- Existing geometry, clinical evidence exercise, interactions, cameras, source quote rules, and route anchors unchanged. Independent user movement and guides retain authority.
+
+## Reproduce and validate
+
+Apply these ten files over the exact Phase A candidate `The_Rounds_Phase_A_Validated_Candidate.zip` (base public commit `ee7226224a5a51fbb7e68c85780605f4b16559e0`). `npm ci && npm run test && npm run build`. No dependency or model download needed beyond existing npm lockfile.
+
+`test-npc-behavior.mjs` extracts the authored runtime collider setup and movement callback and checks 20 graph segments against actual box footprint, 180 simulated seconds at 30/60/120Hz and variable timestep through both actual KCCs, multi-destination histories, lateral/longitudinal variation, long dwell, no teleport, speed cap, reduced-motion freeze, visitor yield/resume and real collision with avatar. It also runs reception/Enlace, patient doorway and Guide egress with all four staff capsules active. Baseline 4,464 camera and 1,488 structural mesh checks remain unchanged. Tests are engineering checks and do not establish photorealistic motion. Native browser capture, observation and performance verification are separately measured, not embedded in production code.

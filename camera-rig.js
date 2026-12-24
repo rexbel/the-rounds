@@ -1,8 +1,9 @@
 import {Vector3, Box3, Ray} from 'three';
+import {retiredCameraBoxes,interiorCameraBoxes} from './interior-layout.js';
 // Authored opaque architecture and furniture. These are camera blockers, not
 // character colliders: the visible building is taller than its navigation mesh.
 const solids=[];
-const add=(x,y,z,w,h,d)=>solids.push(new Box3(new Vector3(x-w/2,y-h/2,z-d/2),new Vector3(x+w/2,y+h/2,z+d/2)));
+const add=(x,y,z,w,h,d)=>{const tuple=[x,y,z,w,h,d];if(retiredCameraBoxes.some(b=>b.every((v,i)=>Math.abs(v-tuple[i])<1e-5)))return;solids.push(new Box3(new Vector3(x-w/2,y-h/2,z-d/2),new Vector3(x+w/2,y+h/2,z+d/2)));};
 for(const s of [-1,1]){
  add(s*8.1,4.35,-.80,10.7,8.7,2.35); add(s*2.62,3.3,.38,.42,6.6,.76);
  add(s*12.8,3.5,-9.3,.35,7,18.6);add(s*10.4,3.65,-10,4,.34,15.5);
@@ -27,6 +28,7 @@ add(-11.1,.81,4.6,1.94,1.68,4.36);add(4.92,.80,3.42,1.55,1.60,.55);add(-8.74,.58
 // Include each transparent partition's opaque top rail, not the glass itself.
 for(const [x,w] of [[3.8,1.1],[10.1,3.8]])add(x,3.4,-10.25,w,.08,.15);
 add(2.9,3.4,-14.5,.10,.09,8.1);
+for(const [,x,y,z,w,h,d] of interiorCameraBoxes)add(x,y,z,w,h,d);
 export const cameraSolids=solids;
 const pad=.22, padded=solids.map(b=>b.clone().expandByScalar(pad));
 const ray=new Ray(),hit=new Vector3(),dir=new Vector3();

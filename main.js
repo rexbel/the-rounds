@@ -11,16 +11,23 @@ import {enhanceSurface,makeBlueHourEnvironment,makeWetCourtReflection,reflection
 import {loadOriginalAtlases} from './surface-atlas.js';
 import {loadCourtIrradiance,clearArchitecturalGlass} from './court-lighting.js';
 import {extendForegroundCanopy} from './streetscape.js';
+import {createMotionRig,updateMotionRig} from './locomotion.js';
+import {retiredPhysicsBoxes,interiorPhysicsBoxes,interiorRooms} from './interior-layout.js';
+import {stepFacingMotion,guideApproachSpeed,MOTION_TEMPO} from './player-motion.js';
+import {buildGuideRoute} from './guide-route.js';
+import {headingYaw,turnTowards,resolvedForward} from './facing.js';
+import {createNpcBehavior,advanceNpc,createDeskAttention,updateDeskAttention} from './npc-behavior.js';
 const $=s=>document.querySelector(s),viewport=$('#viewport'),V=(x,y,z)=>new T.Vector3(x,y,z);
 let renderer,scene,camera,composer,bloom,world,controller,playerBody,playerCollider,doctor,rig,npcs=[],doors=[],doorCollider,doorOpen=0,ready=false,poor=false,mobile=matchMedia('(max-width:760px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,quality=!mobile,last=0,lastDraw=-1,dirty=true,slowFrames=0,stage=0,mode='none',guided=[],yaw=.26,drag=null,clock=0,weather,stationScreen,marker,markerHalo,markerLight,toastTimer,contactShadow,castShadow,walkSpeed=0,cameraMoving=false,actualBearing=.26;
-let focusReturn=null,activePanel=null,blueHourEnvironment=null,wetCourt=null,qualityMode='auto',severeFrames=0,lowMotionRatio=.70,idleSince=0,sharpIdle=false;
+let focusReturn=null,activePanel=null,blueHourEnvironment=null,wetCourt=null,qualityMode='auto',severeFrames=0,lowMotionRatio=.70,idleSince=0,sharpIdle=false,guideStuckTime=0;
 const fixtureHalos=[],courtGlows=[];
+const ambientFrustum=new T.Frustum(),ambientViewProjection=new T.Matrix4(),ambientSphere=new T.Sphere(V(0,0,0),1.22);
 const arrivalSpawn=V(0,.08,9.8),careWaypoint=V(6.5,.08,-7.4);
 let pos=V(0,0.08,9.8),velocity=V(0,0,0),camGoal=V(0,0,0),look=V(0,1.45,0),keys=new Set,joy={x:0,y:0},modal=false,verified=false,reviewed=false;
 const missionData=[
  {chapter:'ARRIVAL',title:'Welcome to my world.',text:'Walk toward the illuminated hospital entrance. Your first round begins inside.',objective:'Enter the hospital',button:'Guide me to the entrance',target:V(0,.08,-1.2)},
  {chapter:'THE ATRIUM',title:'Start with the human.',text:'Meet the team at reception. Every product begins with understanding the people who use it.',objective:'Check in at reception',button:'Guide me to reception',target:V(-3.45,.08,-3.80)},
- {chapter:'CLINICAL INTELLIGENCE',title:'Make evidence visible.',text:'The Enlace station is in the care wing. Try reviewing an AI extracted fact against the original note.',objective:'Reach the Enlace terminal',button:'Guide me to Enlace',target:V(6.50,.08,-10.82)},
+ {chapter:'CLINICAL INTELLIGENCE',title:'Make evidence visible.',text:'Follow the hospital street to the private Enlace handoff room. Try reviewing an AI extracted fact against the original note.',objective:'Reach the Enlace terminal',button:'Guide me to Enlace',target:V(6.50,.08,-10.82)},
  {chapter:'ROUNDS COMPLETE',title:'Evidence. Judgment. Action.',text:'You checked the evidence and recorded human review. Explore my other projects anytime.',objective:'Case reviewed',button:'Revisit the Enlace station',target:V(6.50,.08,-10.82)}
 ];
 const progress=(text,p)=>{$('#load-text').textContent=text;$('#load-progress').style.width=p+'%'};
@@ -111,8 +118,8 @@ function configureScene(gltf){const hospital=gltf.scene;scene.add(hospital);hosp
  readAnchor('refArrival',arrivalSpawn);readAnchor('refDoor',missionData[0].target);readAnchor('refReception',missionData[1].target);readAnchor('refEnlace',missionData[2].target);missionData[3].target.copy(missionData[2].target);readAnchor('refCareWing',careWaypoint);pos.copy(arrivalSpawn);
  applyWorldMaterials(hospital);
  // Canopy lettering is original modeled brass, not a floating billboard.
- sign('RECEPTION','WELCOME TO THE ROUNDS',2.50,.50,-5.4,1.01,-4.785,{bg:'#193b41',fg:'#e9dbc0'});
- sign('ENLACE','CARE TRANSITIONS · RESEARCH PROTOTYPE',3.85,.90,6.5,3.0,-17.99,{bg:'#193b41',fg:'#e6f1dc'});
+ 
+ 
  let screen=sign('ENLACE','EVIDENCE BEFORE ACTION',1.41,.75,6.5,1.62,-11.875,{bg:'#183d43',fg:'#b9ead8'});
  stationScreen=screen;
  const plinth=m(0x756f64,.67,.05),trim=m(0x9c7750,.30,.54);const signBase=box(1.46,.78,.48,4.92,.49,3.42,plinth);signBase.layers.enable(reflectionLayer);box(1.55,.09,.55,4.92,.90,3.42,trim);box(1.55,.71,.19,4.92,1.22,3.44,m(0x183b40,.32,.25));
@@ -128,12 +135,8 @@ function configureScene(gltf){const hospital=gltf.scene;scene.add(hospital);hosp
  // Architectural atmosphere: light rain outside, slender motion only in high quality.
  let coords=new Float32Array(76*6);for(let i=0;i<76;i++){let x=(Math.random()-.5)*32,y=Math.random()*8,z=Math.random()*18+.5;coords.set([x,y,z,x+.04,y+.24,z+.02],i*6)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(coords,3));weather=new T.LineSegments(geo,new T.LineBasicMaterial({color:0xb9d3e3,transparent:true,opacity:.08,depthWrite:false}));scene.add(weather);
 }
-function rigParts(root){const bones={},rest={};root.traverse(o=>{if(o.isBone){bones[o.name]=o;rest[o.name]=o.quaternion.clone();}if(o.isMesh){o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false}});return{root,bones,rest,phase:0}}
-function animateRig(r,speed,dt){let moving=speed>.10;let amplitude=moving?Math.min(.59,speed*.21):0;r.phase+=dt*(moving?speed*3.1:1.35);let blend=1-Math.exp(-dt*14);
- for(let [idx,s] of ['L','R'].entries()){let wave=Math.sin(r.phase+idx*Math.PI),leg=amplitude*wave;const targets={'Hip_':leg,'Knee_':Math.max(0,-leg)*1.40,'UpperArm_':-leg*.78,'Forearm_':moving?Math.max(.08,leg*.52+.20):.07};for(let [name,a] of Object.entries(targets)){let bone=r.bones[name+s];if(bone){let q=r.rest[name+s].clone().multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),reduced?0:a));bone.quaternion.slerp(q,blend)}}}
- if(r.bones.Spine)r.bones.Spine.quaternion.copy(r.rest.Spine).multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),reduced?0:Math.sin(r.phase)*amplitude*.085+Math.sin(r.phase*.67)*.013));
- if(r.bones.Head)r.bones.Head.quaternion.copy(r.rest.Head).multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),reduced?0:-Math.sin(r.phase)*amplitude*.065));
-}
+function rigParts(root){return createMotionRig(root)}
+function animateRig(rig,speed,dt,turnDelta=0,attentionYaw=0,style='default'){return updateMotionRig(rig,speed,dt,{reduced,turnDelta,groundY:.08,attentionYaw,style})}
 // Inverse depth silhouette: only pixels that are behind opaque scenery show.
 // Draw the normal avatar last so its own geometry never creates the effect.
 function installPlayerVisibility(root){
@@ -144,29 +147,29 @@ function installPlayerVisibility(root){
   const prepare=material=>{const original=material.clone();original.transparent=true;original.depthWrite=true;return original};part.material=Array.isArray(part.material)?part.material.map(prepare):prepare(part.material);part.renderOrder=100;
  }
 }
-function setupPeople(model){doctor=model.scene;scene.add(doctor);doctor.position.copy(pos);doctor.rotation.y=Math.PI;rig=rigParts(doctor);
+function setupPeople(model){doctor=model.scene;scene.add(doctor);doctor.position.copy(pos);doctor.rotation.set(0,headingYaw(0,-1),0);rig=rigParts(doctor);
  doctor.traverse(o=>{if(o.isMesh)o.castShadow=false});
  const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,7,64,64,62);g.addColorStop(0,'rgba(0,0,0,.76)');g.addColorStop(.48,'rgba(0,0,0,.46)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
  contactShadow=new T.Mesh(new T.PlaneGeometry(1.20,.94),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.86,toneMapped:false}));contactShadow.rotation.x=-Math.PI/2;contactShadow.renderOrder=6;scene.add(contactShadow);
  // CPU-friendly soft directional shadow; geometry-visible foot contact stays separate.
  const sc=document.createElement('canvas');sc.width=128;sc.height=256;const sd=sc.getContext('2d');sd.filter='blur(10px)';sd.fillStyle='rgba(9,12,19,.52)';sd.beginPath();sd.moveTo(48,230);sd.lineTo(77,230);sd.lineTo(84,175);sd.lineTo(102,99);sd.lineTo(91,68);sd.lineTo(78,66);sd.ellipse(64,48,15,23,0,0,Math.PI*2);sd.lineTo(43,70);sd.lineTo(29,100);sd.lineTo(44,173);sd.closePath();sd.fill();const st=new T.CanvasTexture(sc);castShadow=new T.Mesh(new T.PlaneGeometry(.95,2.25),new T.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false,opacity:.63}));castShadow.rotation.x=-Math.PI/2;castShadow.renderOrder=5;scene.add(castShadow);
- let npc=clone(doctor);npc.position.set(-5.6,.08,-6.4);npc.scale.multiplyScalar(.965);npc.traverse(o=>{if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x9e725b)}if(o.isMesh&&/white lab/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0xe4d6bb)}});npc.rotation.y=0;scene.add(npc);let r=rigParts(npc);npcs.push({rig:r,base:V(-5.6,.08,-6.4),stationary:true});
- let npc2=clone(doctor);npc2.traverse(o=>{if(o.isMesh&&/white lab|lab coat|coat cotton/i.test(o.material?.name||'')&&!o.material.map){o.material=o.material.clone();o.material.color.set(0x8bb7a9)}if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x7b4938)}});npc2.position.set(2,.08,-6.5);npc2.scale.multiplyScalar(.935);scene.add(npc2);npcs.push({rig:rigParts(npc2),base:V(2,.08,-6.5),stationary:false});
+ let npc=clone(doctor);npc.position.set(-5.6,.08,-6.55);npc.scale.multiplyScalar(.965);npc.traverse(o=>{if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x9e725b)}if(o.isMesh&&/white lab/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0xe4d6bb)}});npc.rotation.set(0,headingYaw(0,1),0);scene.add(npc);let r=rigParts(npc);npcs.push({rig:r,base:V(-5.6,.08,-6.55),stationary:true,staffRole:'reception',attention:createDeskAttention(0x3151)});
+ let npc2=clone(doctor);npc2.traverse(o=>{if(o.isMesh&&/white lab|lab coat|coat cotton/i.test(o.material?.name||'')&&!o.material.map){o.material=o.material.clone();o.material.color.set(0x8bb7a9)}if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x7b4938)}});npc2.position.set(9.8,.08,-7.70);npc2.rotation.set(0,headingYaw(0,1),0);npc2.scale.multiplyScalar(.935);scene.add(npc2);npcs.push({rig:rigParts(npc2),base:V(9.8,.08,-7.70),stationary:true,staffRole:'nurse',attention:createDeskAttention(0x7653)});
  // Outdoor staff remain on the outer plaza lanes, outside all authored
  // landscape proxies and the central player/guide path. Their geometry is
  // shared with the doctor, but materials, height, and silhouettes differ.
- function addOutdoorStaff(x,z,phase,amplitude,palette,scale){
+ function addOutdoorStaff(roleName,palette,scale){
   const staff=clone(doctor);staff.scale.multiplyScalar(scale);
   staff.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let key=o.material?.name||'';let tint=/white lab cotton|coat lining|coat seams/i.test(key)?palette.outer:/forest scrubs/i.test(key)?palette.scrubs:/dark teal trousers/i.test(key)?palette.trousers:/skin warm chestnut/i.test(key)?palette.skin:/skin warm shadow/i.test(key)?palette.shadow:/hair curl highlights|^hair$/i.test(key)?palette.hair:null;if(tint&&!o.material.map){o.material=o.material.clone();o.material.color.set(tint)}});
-  staff.position.set(x,.08,z+Math.sin(phase)*amplitude);staff.rotation.y=Math.cos(phase)>=0?0:Math.PI;scene.add(staff);
+  const behavior=createNpcBehavior(roleName);staff.position.set(behavior.x,.08,behavior.z);staff.rotation.set(0,behavior.yaw,0);scene.add(staff);
   const staffRig=rigParts(staff),shade=new T.Mesh(contactShadow.geometry,contactShadow.material);shade.rotation.x=-Math.PI/2;shade.scale.set(.83,.83,.83);shade.position.set(staff.position.x,.10,staff.position.z);scene.add(shade);
-  npcs.push({rig:staffRig,outdoor:true,x,z,phase,amplitude,shade});
+  npcs.push({rig:staffRig,outdoor:true,shade,behavior});
  }
- addOutdoorStaff(-4.60,3.80,.60,1.35,{outer:0x314f66,scrubs:0x496a7e,trousers:0x253c57,skin:0xb68368,shadow:0x895740,hair:0x2a2728},.94);
- addOutdoorStaff(4.82,6.40,-.76,1.28,{outer:0xcac0b0,scrubs:0x7b6358,trousers:0x263b49,skin:0x83513a,shadow:0x5f3326,hair:0x352927},.98);
+ addOutdoorStaff('rounds',{outer:0x314f66,scrubs:0x496a7e,trousers:0x253c57,skin:0xb68368,shadow:0x895740,hair:0x2a2728},.94);
+ addOutdoorStaff('consultant',{outer:0xcac0b0,scrubs:0x7b6358,trousers:0x263b49,skin:0x83513a,shadow:0x5f3326,hair:0x352927},.98);
  installPlayerVisibility(doctor);
 }
-function collider(x,y,z,w,h,d){return world.createCollider(RAPIER.ColliderDesc.cuboid(w/2,h/2,d/2).setTranslation(x,y,z))}
+function collider(x,y,z,w,h,d){const tuple=[x,y,z,w,h,d];if(retiredPhysicsBoxes.some(b=>b.every((v,i)=>Math.abs(v-tuple[i])<1e-5)))return null;return world.createCollider(RAPIER.ColliderDesc.cuboid(w/2,h/2,d/2).setTranslation(x,y,z))}
 function setupPhysics(){world=new RAPIER.World({x:0,y:-9.81,z:0});playerBody=world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(pos.x,.94,pos.z));playerCollider=world.createCollider(RAPIER.ColliderDesc.capsule(.56,.31),playerBody);controller=world.createCharacterController(.035);controller.setApplyImpulsesToDynamicBodies(false);
  collider(-8.1,1.6,-.58,10.5,3.2,1.4);collider(8.1,1.6,-.58,10.5,3.2,1.4);for(let x of [-5.50,5.50])collider(x,1.60,.36,.81,3.20,.69);for(let x of [-2.3,2.3])collider(x,1.7,0,.78,3.4,.12);
  doorCollider=collider(0,1.65,.10,3.70,3.3,.10);
@@ -183,13 +186,17 @@ function setupPhysics(){world=new RAPIER.World({x:0,y:-9.81,z:0});playerBody=wor
  for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])collider(x,.45,z,.38,.90,.38);
  collider(-11.1,.75,4.6,1.86,1.5,4.3);collider(4.92,.80,3.42,1.55,1.60,.55);collider(-8.74,.58,7.05,1.0,1.16,1.65);
  collider(3.8,1.7,-10.25,1.1,3.4,.18);collider(10.1,1.7,-10.25,3.8,3.4,.18);collider(2.9,1.7,-14.5,.12,3.4,8.1);
- collider(6.5,.6,-14.8,1.6,1.2,2.8);collider(6.5,1,-12,1.6,2,.64);collider(9,.6,-15,1.1,1.2,.83);world.step();
+ collider(6.5,.6,-14.8,1.6,1.2,2.8);collider(6.5,1,-12,1.6,2,.64);collider(9,.6,-15,1.1,1.2,.83);for(const [,x,y,z,w,h,d] of interiorPhysicsBoxes)collider(x,y,z,w,h,d);world.step();
 }
-function move(desired,dt){if(!world)return;controller.computeColliderMovement(playerCollider,{x:desired.x*dt,y:0,z:desired.z*dt});let delta=controller.computedMovement(),p=playerBody.translation();playerBody.setNextKinematicTranslation({x:p.x+delta.x,y:.94,z:p.z+delta.z});world.step();let t=playerBody.translation();pos.set(t.x,.08,t.z)}
+// Each staff member has a small collision capsule. The player KCC and staff
+// KCC share the same actual world; no new per-frame physics step is needed.
+function setupNpcPhysics(){for(const n of npcs){const a=n.rig.root;n.body=world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(a.position.x,.94,a.position.z));n.collider=world.createCollider(RAPIER.ColliderDesc.capsule(.49,.25),n.body);if(n.outdoor){n.controller=world.createCharacterController(.035);n.controller.setApplyImpulsesToDynamicBodies(false)}}world.propagateModifiedBodyPositionsToColliders()}
+function moveNpc(n,dx,dz){const a=n.rig.root;n.controller.computeColliderMovement(n.collider,{x:dx,y:0,z:dz});const v=n.controller.computedMovement(),p=n.body.translation();if(!resolvedForward(a.rotation.y,v.x,v.z,.70))return 0;n.body.setTranslation({x:p.x+v.x,y:.94,z:p.z+v.z},true);world.propagateModifiedBodyPositionsToColliders();const t=n.body.translation();const actual=Math.hypot(t.x-a.position.x,t.z-a.position.z);a.position.set(t.x,.08,t.z);return actual}
+function move(desired,dt){if(!world)return;controller.computeColliderMovement(playerCollider,{x:desired.x*dt,y:0,z:desired.z*dt});let delta=controller.computedMovement(),p=playerBody.translation();if(!resolvedForward(doctor.rotation.y,delta.x,delta.z,.45)){velocity.set(0,0,0);delta={x:0,z:0};}else if(Math.hypot(delta.x,delta.z)>.002){const actual=headingYaw(delta.x,delta.z);doctor.rotation.y=reduced?actual:turnTowards(doctor.rotation.y,actual,dt*8.5);}playerBody.setNextKinematicTranslation({x:p.x+delta.x,y:.94,z:p.z+delta.z});world.step();let t=playerBody.translation();pos.set(t.x,.08,t.z)}
 function transition(n){if(n===stage)return;dirty=true;stage=n;let d=missionData[stage];setRouteMission(d,stage);setGuideLabel(guided.length>0,false);marker?.position.set(d.target.x,.105,d.target.z);markerHalo?.position.copy(marker.position);markerLight?.position.set(d.target.x,.6,d.target.z)}
-function reset(){if(!ready)return;dirty=true;closePanels(false);closePopovers(false);clearInput();guided=[];mode='none';verified=false;reviewed=false;updateCase();transition(0);pos.copy(arrivalSpawn);velocity.set(0,0,0);playerBody.setTranslation({x:pos.x,y:.94,z:pos.z},true);playerBody.setNextKinematicTranslation({x:pos.x,y:.94,z:pos.z});world.step();doctor.position.copy(pos);doctor.rotation.y=Math.PI;yaw=mobile?.13:.26;actualBearing=yaw;walkSpeed=0;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);setGuideLabel(false,false);toast('Back at the entrance.')}
-function guide(toStation=false){if(!ready)return;dirty=true;if(modal)closePanels(false);closePopovers(false);if(stage===0&&!toStation){guided=[V(0,.08,4),missionData[0].target.clone()];mode='arrival'}else if(stage===1&&!toStation){guided=[V(0,.08,-2.0),V(-1.8,.08,-2.6),missionData[1].target.clone()];mode='reception'}else{if(pos.z>0){guided=[V(0,.08,4),V(0,.08,-1.3),V(0,.08,-5),careWaypoint.clone(),missionData[2].target.clone()]}else if(pos.z>-9){guided=[V(0,.08,-4.2),careWaypoint.clone(),missionData[2].target.clone()]}else{guided=[V(6.5,.08,-9.25),missionData[2].target.clone()]}mode='station';if(stage>0&&stage<2)transition(2)}setGuideLabel(true,false);}
-function stopGuide(){guided=[];mode='none';velocity.set(0,0,0);dirty=true;setGuideLabel(false,nearTarget()&&stage!==0)}
+function reset(){if(!ready)return;dirty=true;closePanels(false);closePopovers(false);clearInput();guided=[];mode='none';verified=false;reviewed=false;updateCase();transition(0);pos.copy(arrivalSpawn);velocity.set(0,0,0);playerBody.setTranslation({x:pos.x,y:.94,z:pos.z},true);playerBody.setNextKinematicTranslation({x:pos.x,y:.94,z:pos.z});world.step();doctor.position.copy(pos);doctor.rotation.set(0,headingYaw(0,-1),0);rig.initialized=false;yaw=mobile?.13:.26;actualBearing=yaw;walkSpeed=0;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);setGuideLabel(false,false);toast('Back at the entrance.')}
+function guide(toStation=false){if(!ready)return;dirty=true;if(modal)closePanels(false);closePopovers(false);const route=buildGuideRoute(pos,stage,toStation);guided=route.points.map(([x,z])=>V(x,.08,z));mode=route.mode;guideStuckTime=0;if(mode==='station'&&stage>0&&stage<2)transition(2);setGuideLabel(true,false);}
+function stopGuide(){guided=[];mode='none';guideStuckTime=0;dirty=true;setGuideLabel(false,nearTarget()&&stage!==0)}
 function toast(text){let t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2500)}
 function nearTarget(){let target=missionData[stage].target;return Math.hypot(pos.x-target.x,pos.z-target.z)<(stage===1?1.50:1.35)}
 function interactionContext(){
@@ -246,7 +253,7 @@ function cameraStep(dt){
  look.copy(aim);camera.lookAt(look);
  cameraMoving=old.distanceTo(next)>.008;
 }
-function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return;let elapsed=(now-last)/1000||.016;let dt=Math.min(.35,elapsed);last=now;clock+=dt;
+function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return;let elapsed=(now-last)/1000||.016;let dt=Math.min(.105,elapsed);last=now;clock+=dt;
  if(elapsed>.16&&clock>1)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);
  if(qualityMode==='auto'&&quality&&slowFrames>4){applyQuality(false,.60);slowFrames=0}
  // A deliberately selected high tier stays selected despite ordinary slow
@@ -254,39 +261,39 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
  if(qualityMode==='high'&&elapsed>1.4&&clock>2)severeFrames++;else severeFrames=Math.max(0,severeFrames-1);
  if(qualityMode==='high'&&severeFrames>=9){qualityMode='auto';applyQuality(false,.60);slowFrames=0;severeFrames=0;toast('High quality paused to preserve controls.')}
  
- let priorPos=pos.clone();
+ let priorPos=pos.clone(),priorYaw=doctor.rotation.y;
  if(!modal){
   let x=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0)+joy.x,z=(keys.has('s')||keys.has('ArrowDown')?1:0)-(keys.has('w')||keys.has('ArrowUp')?1:0)+joy.y;
-  let desired=V(0,0,0),manual=Math.hypot(x,z)>.12;if(manual){if(guided.length)stopGuide();desired.set(x*Math.cos(actualBearing)+z*Math.sin(actualBearing),0,-x*Math.sin(actualBearing)+z*Math.cos(actualBearing));if(desired.length()>1)desired.normalize();desired.multiplyScalar(keys.has('Shift')?3.75:2.6)}
-  else if(guided.length){let dest=guided[0],d=dest.clone().sub(pos);d.y=0;if(d.length()<.33){guided.shift();if(!guided.length){let previous=mode;stopGuide();if(previous==='arrival')transition(1);if(previous==='reception'&&nearTarget())toast('Reception reached. Select Check in to continue.');if(previous==='station'&&nearTarget())toast('Enlace reached. Select Review evidence to continue.')}}else{let distance=d.length();desired.copy(d.normalize()).multiplyScalar(Math.min(2.85,distance/Math.max(dt,.015)))}}
-  if(guided.length&&!manual)velocity.copy(desired);else velocity.lerp(desired,1-Math.exp(-dt*(manual?11:8)));if(velocity.length()<.035)velocity.set(0,0,0);
+  let desired=V(0,0,0),manual=Math.hypot(x,z)>.12;if(manual){if(guided.length)stopGuide();desired.set(x*Math.cos(actualBearing)+z*Math.sin(actualBearing),0,-x*Math.sin(actualBearing)+z*Math.cos(actualBearing));if(desired.length()>1)desired.normalize();desired.multiplyScalar(keys.has('Shift')?MOTION_TEMPO.quickWalk:MOTION_TEMPO.walk)}
+  else if(guided.length){let dest=guided[0],d=dest.clone().sub(pos);d.y=0;if(d.length()<.25){guided.shift();if(!guided.length){let previous=mode;stopGuide();if(previous==='arrival')transition(1);if(previous==='reception'&&nearTarget())toast('Reception reached. Select Check in to continue.');if(previous==='station'&&nearTarget())toast('Enlace reached. Select Review evidence to continue.')}}else{let distance=d.length();desired.copy(d.normalize()).multiplyScalar(guideApproachSpeed(distance))}}
+  stepFacingMotion(doctor,velocity,desired,dt,reduced);if(velocity.length()<.035)velocity.set(0,0,0);
   // Doors slide apart as you approach. Rapier collider disabled only on proximity.
   let nearDoor=Math.abs(pos.x)<2.45&&Math.abs(pos.z)<3.2;doorOpen=T.MathUtils.lerp(doorOpen,nearDoor?1:0,reduced?1:1-Math.exp(-dt*7));doorCollider.setEnabled(!nearDoor&&doorOpen<.65);for(let d of doors)d.group.position.x=d.side*(.96+doorOpen*1.63);
-  if(velocity.length()>.02){let before=pos.clone();for(let k=0,n=Math.max(1,Math.ceil(dt/.055));k<n;k++)move(velocity,dt/n);let delta=pos.clone().sub(before);let face=Math.atan2(delta.x,delta.z);if(delta.length()>.002){let diff=Math.atan2(Math.sin(face-doctor.rotation.y),Math.cos(face-doctor.rotation.y));doctor.rotation.y+=diff*(reduced?1:1-Math.exp(-dt*12))}}
+  if(velocity.length()>.02){for(let k=0,n=Math.max(1,Math.ceil(dt/.055));k<n;k++)move(velocity,dt/n)}
   else{world.step()}
+  if(guided.length){const advance=priorPos.distanceTo(pos);guideStuckTime=advance<.002?guideStuckTime+dt:Math.max(0,guideStuckTime-dt*3);if(guideStuckTime>2.5){stopGuide();toast('Guide path blocked. Move to the open hospital street, or use Resume.');}}
   if(stage===0&&pos.z<-.75){transition(1);if(mode==='arrival'){stopGuide()}else if(mode==='station'){transition(2)}}
   // Manual explorers can walk to terminal even if they bypassed reception.
   if(stage===1&&pos.z<-9&&pos.x>3.8){transition(2)}
  }
- walkSpeed=T.MathUtils.lerp(walkSpeed,modal?0:priorPos.distanceTo(pos)/Math.max(dt,.015),1-Math.exp(-dt*13));
- doctor.position.copy(pos);if(!reduced&&!modal)doctor.position.y+=Math.min(.035,walkSpeed*.010)*Math.abs(Math.sin(rig.phase));
- animateRig(rig,walkSpeed,dt);
+ const actualSpeed=modal?0:priorPos.distanceTo(pos)/Math.max(dt,.015);walkSpeed=T.MathUtils.lerp(walkSpeed,actualSpeed,1-Math.exp(-dt*13));
+ doctor.position.copy(pos);
+ const turnDelta=Math.atan2(Math.sin(doctor.rotation.y-priorYaw),Math.cos(doctor.rotation.y-priorYaw));animateRig(rig,actualSpeed,dt,turnDelta);
  if(contactShadow){contactShadow.position.set(pos.x,.10,pos.z);contactShadow.scale.setScalar(1+walkSpeed*.035)}if(castShadow){castShadow.visible=pos.z>.6;castShadow.position.set(pos.x+.09,.1005,pos.z+.80);castShadow.rotation.z=-.10;}
- // Ambient hallway movement, independent of visitor.
- for(let n of npcs){if(n.outdoor){
-   const visible=pos.z>-.8;n.rig.root.visible=visible;n.shade.visible=visible;if(!visible)continue;
-   const t=n.phase+(reduced?0:clock*.48),speed=reduced?0:Math.abs(Math.cos(t)*n.amplitude*.48),target=Math.cos(t)>0?0:Math.PI;
-   n.rig.root.position.set(n.x,.08,n.z+Math.sin(t)*n.amplitude);
-   let delta=Math.atan2(Math.sin(target-n.rig.root.rotation.y),Math.cos(target-n.rig.root.rotation.y));
-   n.rig.root.rotation.y+=delta*(reduced?1:1-Math.exp(-dt*5));animateRig(n.rig,speed,dt);
-   n.shade.position.set(n.rig.root.position.x,.10,n.rig.root.position.z);
- }else if(n.stationary){animateRig(n.rig,0,dt);if(!reduced&&n.rig.bones.Head)n.rig.bones.Head.quaternion.copy(n.rig.rest.Head).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.sin(clock*.7)*.045))}
- else{let t=reduced?0:clock*.30;n.rig.root.position.set(2.7+Math.sin(t)*1.9,.08,-6.5+Math.cos(t)*1.1);n.rig.root.rotation.y=Math.atan2(Math.cos(t)*1.9,-Math.sin(t)*1.1);animateRig(n.rig,reduced?0:Math.hypot(Math.cos(t)*1.9,Math.sin(t)*1.1)*.30,dt)}}
+ // Staff remain in the same world, including through the entry glass. No
+ // hard z-triggered disappearance; measured KCC delta drives foot contact.
+ for(let n of npcs){const a=n.rig.root,beforeYaw=a.rotation.y;
+   if(n.outdoor){const result=advanceNpc(a,n.behavior,dt,{visitor:pos,reduced,move:(dx,dz)=>moveNpc(n,dx,dz)});const turn=Math.atan2(Math.sin(a.rotation.y-beforeYaw),Math.cos(a.rotation.y-beforeYaw));animateRig(n.rig,result.speed,dt,turn,result.attentionYaw,'staff');n.ambientMoving=!reduced&&(result.speed>.025||Math.abs(turn)>.0009);n.shade.position.set(a.position.x,.10,a.position.z);}
+   else if(n.stationary){const attention=updateDeskAttention(n.attention,a,pos,dt,reduced);animateRig(n.rig,0,dt,0,attention,'staff');}
+ }
  if(weather){weather.visible=quality&&!reduced&&pos.z>-.6;if(weather.visible){const a=weather.geometry.attributes.position.array;for(let i=0;i<a.length;i+=6){a[i+1]-=dt*7;a[i+4]-=dt*7;if(a[i+1]<.0){a[i+1]=8;a[i+4]=8.24}}weather.geometry.attributes.position.needsUpdate=true}}
  if(marker){marker.visible=!modal;markerHalo.visible=!modal;marker.material.opacity=reduced?.95:.83+.12*Math.sin(clock*3);markerHalo.material.opacity=reduced?.12:.10+.04*Math.sin(clock*3)}
  cameraStep(dt);
+ // Only on-screen moving ambient actors require an interactive draw pace.
+ // Keep their simulation and scene visibility continuous; no pop-out.
+ let ambientActive=false;if(!modal&&!reduced&&npcs.some(n=>n.ambientMoving)){camera.updateMatrixWorld();ambientFrustum.setFromProjectionMatrix(ambientViewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));ambientActive=npcs.some(n=>{if(!n.ambientMoving)return false;ambientSphere.center.copy(n.rig.root.position);ambientSphere.center.y+=1.04;return ambientFrustum.intersectsSphere(ambientSphere)})}
  if(wetCourt){wetCourt.visible=pos.z>-.45;wetCourt.userData.high=quality;wetCourt.userData.moving=guided.length>0||velocity.length()>.07||cameraMoving||drag!==null;}for(const halo of fixtureHalos)halo.visible=quality&&pos.z>-.8;
- let active=guided.length||keys.size||Math.hypot(joy.x,joy.y)>.12||velocity.length()>.07||drag!==null||cameraMoving;
+ let active=guided.length||keys.size||Math.hypot(joy.x,joy.y)>.12||velocity.length()>.07||drag!==null||cameraMoving||ambientActive;
  if(!quality&&!mobile){
    if(active||modal){idleSince=0;if(sharpIdle){sharpIdle=false;renderer.setPixelRatio(lowMotionRatio);resize()}}
    else {if(!idleSince)idleSince=now;if(!sharpIdle&&now-idleSince>1100){sharpIdle=true;renderer.setPixelRatio(Math.min(devicePixelRatio,.85));resize()}}
@@ -295,7 +302,7 @@ function tick(now){requestAnimationFrame(tick);if(!ready||document.hidden)return
  // main thread time for input, and while moving bound submissions. The high
  // tier retains its usual cinematic ambient animation.
  const renderInterval=modal?4000:reduced?2400:quality?110:2400;
- if(dirty||(active&&(quality||now-lastDraw>105))||(!modal&&now-lastDraw>renderInterval)){updateHUD();renderer.render(scene,camera);lastDraw=now;dirty=false}
+ if(dirty||(!modal&&active&&(quality||now-lastDraw>105))||(!modal&&now-lastDraw>renderInterval)){updateHUD();renderer.render(scene,camera);lastDraw=now;dirty=false}
 }
 function updateQualityLabel(){const label=qualityMode==='auto'?`Quality: auto (${quality?'high':'low'})`:`Quality: ${qualityMode} (manual)`;$('#quality').textContent=label;}
 function applyQuality(high,lowRatio=.70){quality=high;lowMotionRatio=lowRatio;sharpIdle=false;idleSince=0;renderer.shadowMap.enabled=high;renderer.shadowMap.needsUpdate=high;renderer.setPixelRatio(high?Math.min(devicePixelRatio,1.12):lowRatio);updateQualityLabel();resize()}
@@ -317,5 +324,5 @@ for(let b of document.querySelectorAll('[data-key]')){b.addEventListener('pointe
 const joystick=$('#joystick'),stick=$('#stick');let stickID=null;function joystickMove(e){if(e.pointerId!==stickID)return;let r=joystick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy),max=r.width*.32;let f=len>max?max/len:1;dx*=f;dy*=f;joy.x=dx/max;joy.y=dy/max;stick.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();stickID=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',joystickMove);for(let ev of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(ev,e=>{stickID=null;joy.x=joy.y=0;stick.style.transform='translate(-50%,-50%)'});
 viewport.addEventListener('pointerdown',e=>{if(modal)return;viewport.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX};});viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});for(let ev of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
-async function init(){try{setupRenderer();progress('Loading architecture from Blender…',35);const loader=new GLTFLoader();let [hospital,character,landscape,urban]=await Promise.all([loader.loadAsync('/models/hospital.glb'),loader.loadAsync('/models/doctor.glb'),loader.loadAsync('/models/landscape.glb').catch(error=>{console.warn('Optional exterior detail unavailable',error);return null}),loader.loadAsync('/models/urban-context.glb'),RAPIER.init()]);progress('Preparing the character and collision world…',83);configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);setupPeople(character);setupPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!modal)$('#route-announcement').textContent='The Rounds is ready. Enter the hospital or open your resume.';progress('Ready to explore',100);$('#loading').hidden=true;if(reduced){$('#motion').textContent='Restore motion';$('#motion').setAttribute('aria-pressed','true')};new ResizeObserver(resize).observe(viewport);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;$('#loading').hidden=false;progress('3D is unavailable on this device. The accessible portfolio and Enlace exercise are still available.',100)});requestAnimationFrame(tick);requestAnimationFrame(()=>{setTimeout(()=>loadOriginalAtlases().then(()=>{dirty=true}),50);setTimeout(loadEveningEnvironment,285);setTimeout(()=>loadCourtIrradiance().then(ok=>{if(ok){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}}),350)})}catch(e){console.error('Scene setup failed',e);progress('3D could not start on this device. You can still open the accessible portfolio.',100)}}
+async function init(){try{setupRenderer();progress('Loading architecture from Blender…',35);const loader=new GLTFLoader();let [hospital,character,landscape,urban]=await Promise.all([loader.loadAsync('/models/hospital.glb'),loader.loadAsync('/models/doctor.glb'),loader.loadAsync('/models/landscape.glb').catch(error=>{console.warn('Optional exterior detail unavailable',error);return null}),loader.loadAsync('/models/urban-context.glb'),RAPIER.init()]);progress('Preparing the character and collision world…',83);configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);setupPeople(character);setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!modal)$('#route-announcement').textContent='The Rounds is ready. Enter the hospital or open your resume.';progress('Ready to explore',100);$('#loading').hidden=true;if(reduced){$('#motion').textContent='Restore motion';$('#motion').setAttribute('aria-pressed','true')};new ResizeObserver(resize).observe(viewport);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('#auto').disabled=true;$('#fast-route').disabled=true;$('#quality').disabled=true;$('#loading').hidden=false;progress('3D is unavailable on this device. The accessible portfolio and Enlace exercise are still available.',100)});requestAnimationFrame(tick);requestAnimationFrame(()=>{setTimeout(()=>loadOriginalAtlases().then(()=>{dirty=true}),50);setTimeout(loadEveningEnvironment,285);setTimeout(()=>loadCourtIrradiance().then(ok=>{if(ok){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}}),350)})}catch(e){console.error('Scene setup failed',e);progress('3D could not start on this device. You can still open the accessible portfolio.',100)}}
 init();

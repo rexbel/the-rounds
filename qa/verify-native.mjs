@@ -1,0 +1,19 @@
+/** Verify exact native browser telemetry against this clean source checkout.
+ * Usage: npm run qa:live -- /path/to/native-motion-telemetry.json
+ * Must be collected from the separately instrumented test copy, not shipped app.
+ */
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {assessMotion} from './motion-verdict.mjs';
+const required=['main.js','player-motion.js','npc-behavior.js','facing.js','locomotion.js','public/models/doctor.glb'];
+const scenarios=['staff-side','player-reversal','guided-entrance','reduced'];
+const failures=[];
+const add=(code,detail,recommendedFix)=>failures.push({code,detail,recommendedFix});
+try{
+ const path=process.argv[2];if(!path)throw Error('Supply exact native telemetry JSON.');
+ const input=JSON.parse(fs.readFileSync(path,'utf8'));
+ for(const f of required){const expected=crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),observed=input.metadata?.[f];if(observed!==expected)add('BUILD_FINGERPRINT_MISMATCH',{file:f,expected,observed},'Re-capture on an instrumented copy of this exact clean source; never reuse another build trace.');}
+ for(const s of scenarios)if(!input.samples?.some(x=>x.scenario===s))add('MISSING_SCENARIO',s,'Capture real native courtyard travel, rapid player reversals, guided entry and reduced-motion segment.');
+ const scored=assessMotion(input);const result={status:failures.length||scored.status!=='PASS'?'FAIL':'PASS',identityAndCoverageFailures:failures,semantic:scored,stillRequired:'Independent native visual playback, camera and actual device performance; owner approval before stable release.'};
+ console.log(JSON.stringify(result,null,2));process.exitCode=result.status==='PASS'?0:1;
+}catch(e){console.error(JSON.stringify({status:'FAIL',code:'CAPTURE_INVALID',detail:e.message,recommendedFix:'Obtain actual native telemetry with source fingerprints from the test-only collector; do not mark release ready.'},null,2));process.exitCode=1;}
