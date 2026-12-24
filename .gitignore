@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.openai/
+*.blend1
+__pycache__/
+.env
+.env.*
+.DS_Store

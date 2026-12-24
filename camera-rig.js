@@ -1,0 +1,57 @@
+import {Vector3, Box3, Ray} from 'three';
+// Authored opaque architecture and furniture. These are camera blockers, not
+// character colliders: the visible building is taller than its navigation mesh.
+const solids=[];
+const add=(x,y,z,w,h,d)=>solids.push(new Box3(new Vector3(x-w/2,y-h/2,z-d/2),new Vector3(x+w/2,y+h/2,z+d/2)));
+for(const s of [-1,1]){
+ add(s*8.1,4.35,-.80,10.7,8.7,2.35); add(s*2.62,3.3,.38,.42,6.6,.76);
+ add(s*12.8,3.5,-9.3,.35,7,18.6);add(s*10.4,3.65,-10,4,.34,15.5);
+ add(s*4.55,2.3,4.05,.24,4.6,.24);
+ // Nearest brownstones flank the walkable courtyard.
+ add(s*18.5,4.25,-2.12,6.8,8.8,8.4);add(s*25.3,5.25,-2.12,6.8,10.8,8.4);
+ for(const z of [-3,-9,-15])add(s*7.8,3.2,z,.42,6.4,.42);
+ for(const z of [-3.3,-7.4,-14.4])add(s*10.8,.68,z,1.05,1.36,2.8);
+ add(s*10.2,.46,-10.6,1.2,.12,2);
+}
+add(0,5.55,.27,5.7,1.5,.6);add(0,4.82,2,10.2,.27,4.4);add(0,3.5,0,5.05,.16,.25);add(0,3.5,-18.5,25.8,7,.35);
+add(-5.4,.69,-5.45,4.77,1.38,1.27);for(const x of [-6.15,-4.65])add(x,1.72,-5.45,.88,.58,.15);
+add(6.5,.65,-11.9,1.17,1.24,.64);add(6.5,1.62,-12,1.6,.95,.13);add(6.5,.75,-14.8,1.75,1.5,2.95);add(9,.55,-15,1.1,1.06,.83);
+for(const [x,z] of [[-7.5,-2.6],[7.1,-2.4],[-4,-10],[1.9,-9.8],[-3.3,-16],[3.2,-16.7],[-5.7,5.9],[5.7,5.9],[-10,8],[10,8]])add(x,.42,z,.94,.84,.94);
+for(const x of [-11,-6,6,11])add(x,1.95,10.4,.22,3.9,.22);
+for(const [x,z] of [[-12,5],[12,5],[-8,11.5],[8,11.5]]){add(x,.17,z,1.8,.34,1.8);add(x,1.65,z,.23,2.75,.23);add(x,3.05,z,2.1,1.7,2.1)}
+// Include each transparent partition's opaque top rail, not the glass itself.
+for(const [x,w] of [[3.8,1.1],[10.1,3.8]])add(x,3.4,-10.25,w,.08,.15);
+add(2.9,3.4,-14.5,.10,.09,8.1);
+export const cameraSolids=solids;
+const pad=.22, padded=solids.map(b=>b.clone().expandByScalar(pad));
+const ray=new Ray(),hit=new Vector3(),dir=new Vector3();
+export function clearDistance(origin,end,radius=true){
+ const length=dir.subVectors(end,origin).length();if(length<1e-6)return 0;dir.divideScalar(length);ray.set(origin,dir);
+ let max=length;
+ for(const box of radius?padded:solids){
+  if(box.containsPoint(origin)){
+   // The shoulder can be near a wall: allow outward movement only when
+   // the ray exits the padded skin immediately, never through its thickness.
+   if(ray.intersectBox(box,hit)&&origin.distanceTo(hit)<(radius?.25:.05))continue;
+   max=0;break;
+  }
+  if(ray.intersectBox(box,hit)){const d=origin.distanceTo(hit);if(d<max)max=Math.max(0,d-.10)}
+ }
+ return max;
+}
+export function cameraCandidate(pos,yaw,indoor,mobile){
+ const pivot=pos.clone().add(new Vector3(0,1.36,0));
+ const dist=indoor?4.65:6.4, rise=indoor?2.03:3.08;
+ let best=null;
+ // Prefer requested bearing. Only choose an alternative when the primary
+ // would put the camera so close that the player is cropped.
+ for(const offset of [0,.52,-.52,1.05,-1.05,1.57,-1.57,2.36,-2.36,Math.PI]){
+  const a=yaw+offset, full=pivot.clone().add(new Vector3(Math.sin(a)*dist,rise+(mobile?.08:0),Math.cos(a)*dist));
+  const len=pivot.distanceTo(full), open=clearDistance(pivot,full);
+  const score=Math.min(open,3.65)-Math.abs(offset)*.36;
+  if(best===null||score>best.score)best={pivot,position:pivot.clone().lerp(full,open/len),distance:open,score,angle:a};
+  if(offset===0&&open>=3.45)break;
+ }
+ return best;
+}
+export function keepCameraClear(pivot,point){const length=pivot.distanceTo(point);if(length<1e-6)return point.clone();return pivot.clone().lerp(point,clearDistance(pivot,point)/length)}

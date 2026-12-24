@@ -1,0 +1,21 @@
+{
+  "name": "rounds-after-hours",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
