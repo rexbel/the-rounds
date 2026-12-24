@@ -1,11 +1,12 @@
 {
-  "name": "rounds-after-hours",
-  "version": "1.0.0",
+  "name": "the-rounds",
+  "version": "3.0.0-preview.1",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs",
-    "build": "vite build"
+    "test": "node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs",
+    "build": "vite build",
+    "dev": "vite --host 0.0.0.0"
   },
   "keywords": [],
   "author": "",

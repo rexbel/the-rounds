@@ -41,7 +41,7 @@ export function clearDistance(origin,end,radius=true){
 }
 export function cameraCandidate(pos,yaw,indoor,mobile){
  const pivot=pos.clone().add(new Vector3(0,1.36,0));
- const dist=indoor?4.65:6.4, rise=indoor?2.03:3.08;
+ const dist=indoor?4.65:7.25, rise=indoor?2.03:1.75;
  let best=null;
  // Prefer requested bearing. Only choose an alternative when the primary
  // would put the camera so close that the player is cropped.
