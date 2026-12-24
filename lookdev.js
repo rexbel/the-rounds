@@ -125,10 +125,11 @@ export function enhanceSurface(material,skyEnvironment){
       courtField=mix(vec3(.12,1.,1.),courtField,edge);
       // Darker, cool blue-hour stone with actual geometry occlusion. Direct
       // and diffuse illumination remain rendered; this field supplies bounce.
-      diffuseColor.rgb*=vec3(.57,.63,.72)*mix(.45,1.,courtField.g);
+      float stonePlate=roundsHash(floor(vec2(roundsWorld.x/.98,roundsWorld.z/.63)));
+      diffuseColor.rgb*=vec3(.64,.72,.83)*mix(.45,1.,courtField.g)*mix(.83,1.12,stonePlate);
     }`:''}
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=clamp(${wet?'mix(.20,.33,texture2D(roundsSurfaceMap,surfaceUV*.12).b)':'roughnessFactor+(surfaceSample.b-.53)*.29'},.10,.98);
+    roughnessFactor=clamp(${wet?'mix(.12,.43,smoothstep(.22,.77,texture2D(roundsSurfaceMap,surfaceUV*.22).b))':'roughnessFactor+(surfaceSample.b-.53)*.29'},.10,.98);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     normal=roundsPerturb(normal,surfaceBump,${strength.toFixed(3)});
   `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
@@ -147,9 +148,9 @@ export function enhanceSurface(material,skyEnvironment){
         // Spatially varying bounce off actual fixtures and the lobby, with
         // soft shadows from real exported architecture and landscape. This
         // never substitutes for the real planar specular reflection.
-        totalEmissiveRadiance += vec3(.43,.21,.075)*pow(courtField.r,.88)*(.57+.48*surfaceSample.r)*mix(.45,1.,courtField.g) +
+        totalEmissiveRadiance += vec3(.50,.23,.079)*pow(courtField.r,1.43)*(.55+.53*surfaceSample.r)*mix(.45,1.,courtField.g) +
           diffuseColor.rgb*vec3(.19,.29,.49)*courtField.b*.07;
-        totalEmissiveRadiance += vec3(1.0,.46,.13)*(entrance*mullions*.45+lanterns*.30+street*.10)*wetness*(.35+.65*fresnel)*(.55+.55*surfaceSample.r);
+        totalEmissiveRadiance += vec3(1.0,.46,.13)*(entrance*mullions*.48+lanterns*.30+street*.12)*wetness*(.35+.65*fresnel)*(.55+.55*surfaceSample.r);
       }else{
         totalEmissiveRadiance+=vec3(1.0,.50,.15)*(entrance*mullions*.66+lanterns*.35+street*.17)*wetness*(.35+.65*fresnel)*(.62+.55*surfaceSample.r);
       }
@@ -164,7 +165,7 @@ export function enhanceSurface(material,skyEnvironment){
     `:''}
   `);
  };
- material.customProgramCacheKey=()=>`rounds-blue-hour-v4-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>`rounds-blue-hour-v5-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
 }
 
 /** Original equirectangular dusk gradient, used in rough wet-surface reflections. */
@@ -188,32 +189,34 @@ export const reflectionLayer=REFLECTION_LAYER;
 export function reflectionCandidate(material){return /Amber interior glow|Ceiling light|Ivory limestone|Powder coated metal|Brownstone|Brushed brass|American walnut|Atrium Glass|Dim warm window|Timber highlight|Facade tinted glass|Marquee|Tree bark|Bollard warm light lens/i.test(material?.name||'');}
 export function makeWetCourtReflection(renderer){
  if(!renderer.extensions.has('EXT_color_buffer_float'))return null;
- const shader={name:'RoundsWetCourt',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},reflectStrength:{value:0}},vertexShader:`
+ const shader={name:'RoundsWetCourt',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},reflectStrength:{value:0},reflectTexel:{value:new T.Vector2(1/272,1/160)}},vertexShader:`
  uniform mat4 textureMatrix;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;
  void main(){vReflect=textureMatrix*vec4(position,1.);vGround=uv;vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
- uniform sampler2D tDiffuse;uniform float reflectStrength;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;
+ uniform sampler2D tDiffuse;uniform float reflectStrength;uniform vec2 reflectTexel;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;
  void main(){
    if(vReflect.w<=0.)discard;
    vec2 u=vReflect.xy/vReflect.w;
    if(any(lessThan(u,vec2(.0)))||any(greaterThan(u,vec2(1.0))))discard;
    float grain=sin(vWorld.x*63.+12.*sin(vWorld.z*18.))*sin(vWorld.z*41.+3.*sin(vWorld.x*11.));
    u+=vec2(grain*.0012,grain*.0009);
-   vec2 delta=vec2(.006,.009);
+   vec2 delta=reflectTexel*vec2(1.1,1.25);
    vec3 color=texture2D(tDiffuse,u).rgb*.36;
    color+=(texture2D(tDiffuse,u+vec2(delta.x,0.)).rgb+texture2D(tDiffuse,u-vec2(delta.x,0.)).rgb+texture2D(tDiffuse,u+vec2(0.,delta.y)).rgb+texture2D(tDiffuse,u-vec2(0.,delta.y)).rgb)*.16;
    float glancing=pow(1.-clamp(normalize(cameraPosition-vWorld).y,0.,1.),1.5);
    float edge=smoothstep(.00,.07,min(min(vGround.x,1.-vGround.x),min(vGround.y,1.-vGround.y)));
-   float pooling=.78+.22*sin(vWorld.x*2.5+sin(vWorld.z*.8))*sin(vWorld.z*3.7);
+   float plate=fract(sin(dot(floor(vWorld.xz*vec2(.87,1.54)),vec2(127.1,311.7)))*43758.54);
+   float surfaceWave=.5+.5*sin(vWorld.x*3.7+sin(vWorld.z*1.1))*sin(vWorld.z*2.8+sin(vWorld.x*.7));
+   float pooling=mix(.35,1.0,smoothstep(.10,.88,surfaceWave*.66+plate*.34));
    float luminance=dot(color,vec3(.2126,.7152,.0722));
-   float opacity=reflectStrength*edge*pooling*(.18+.53*glancing)*smoothstep(.09,.70,luminance+.20);
+   float opacity=reflectStrength*edge*pooling*(.23+.56*glancing)*smoothstep(.09,.70,luminance+.20);
    gl_FragColor=vec4(color,opacity);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`};
  const floor=new Reflector(new T.PlaneGeometry(27,14),{textureWidth:272,textureHeight:160,multisample:0,clipBias:.002,shader});
  floor.name='Blue Hour wet court reflection';floor.position.set(0,.074,7);floor.rotation.x=-Math.PI/2;floor.material.transparent=true;floor.material.depthWrite=false;floor.material.side=T.FrontSide;floor.renderOrder=1;floor.camera.layers.set(REFLECTION_LAYER);floor.visible=false;
- const update=floor.onBeforeRender;let last=-Infinity,haveReflection=false,lastPosition=new T.Vector3(),lastRotation=new T.Quaternion();
+ const update=floor.onBeforeRender;let last=-Infinity,haveReflection=false,lastHigh=null,lastPosition=new T.Vector3(),lastRotation=new T.Quaternion();
  floor.userData.refresh=true;
  floor.onBeforeRender=function(r,s,c,...args){const now=performance.now(),high=!!floor.userData.high,moving=!!floor.userData.moving,delta=haveReflection?lastPosition.distanceTo(c.position):99,rot=haveReflection?1-Math.abs(lastRotation.dot(c.quaternion)):1;
  const changed=delta>.10||rot>.003||floor.userData.refresh||!haveReflection;
@@ -221,7 +224,7 @@ export function makeWetCourtReflection(renderer){
  // projections during motion rather than sacrificing responsiveness. High
  // quality refreshes more often but never on every single animation frame.
  const refresh=changed&&(high?now-last>240:(!moving||!haveReflection)&&now-last>1000);
- if(refresh){last=now;lastPosition.copy(c.position);lastRotation.copy(c.quaternion);floor.userData.refresh=false;update.call(this,r,s,c,...args);haveReflection=true;}
+ if(refresh){if(lastHigh!==high){const w=high?544:272,h=high?320:160;floor.getRenderTarget().setSize(w,h);floor.material.uniforms.reflectTexel.value.set(1/w,1/h);lastHigh=high;}last=now;lastPosition.copy(c.position);lastRotation.copy(c.quaternion);floor.userData.refresh=false;update.call(this,r,s,c,...args);haveReflection=true;}
  const stability=haveReflection?Math.max(0,1-delta*.62-rot*8):0;
  floor.material.uniforms.reflectStrength.value=(high?1.0:.78)*(refresh?1:stability);
  };
