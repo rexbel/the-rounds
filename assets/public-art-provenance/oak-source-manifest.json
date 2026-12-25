@@ -1,0 +1,56 @@
+{
+  "attribution": "\u201cOak trees pack (17var, LODs, seasons, gameready)\u201d (https://skfb.ly/pNwKz) by LOLIPOP is licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "source": "Official creator asset; original source digests retained for provenance.",
+  "files": [
+    {
+      "path": "Oak pack.fbx",
+      "bytes": 20157980,
+      "sha256": "dab0a11ee6ade237bfa5b0a55f38b04a142a12c6afce5491a2056fe62f64eed5"
+    },
+    {
+      "path": "textures/Oak_bark_tex_AO.png",
+      "bytes": 3396522,
+      "sha256": "0868bb4d022a88a8388c8a5728c5c3fb3a68dc8dbfd84491ed297b637b1173e9"
+    },
+    {
+      "path": "textures/Oak_bark_tex_Basecolor.png",
+      "bytes": 4900912,
+      "sha256": "3fca22f55b2b9de1fb0b9983edab688a047601a904b7bbe60d3b9fca70a1469e"
+    },
+    {
+      "path": "textures/Oak_bark_tex_Normal.png",
+      "bytes": 5050818,
+      "sha256": "6903a2a9b8bfcf3500f5d4f0c51fdc3b47b24e319f82413bda109833ca421816"
+    },
+    {
+      "path": "textures/Oak_bark_tex_roughness.png",
+      "bytes": 881030,
+      "sha256": "6ab46f1e1fee3737fc88742a17cde1889b511ef49c83c184196ebd3b02973e2f"
+    },
+    {
+      "path": "textures/Oak_cluster_summer_AO.png",
+      "bytes": 4205238,
+      "sha256": "638b6468d6b1179093ad0487aa5437706b7082e815999516be98ca8cffa949c9"
+    },
+    {
+      "path": "textures/Oak_cluster_summer_Normal.png",
+      "bytes": 8801930,
+      "sha256": "b187a3a0be36049d6e37831b835a044ec048a6da12343849a0fa39a805229c7d"
+    },
+    {
+      "path": "textures/Oak_cluster_summer_RGBA.png",
+      "bytes": 11508572,
+      "sha256": "724a9613bcf3b9a169bb474c4027e3b16d363e8b935155e8a7eb9ec416a244a8"
+    },
+    {
+      "path": "textures/Oak_cluster_summer_Roughness.png",
+      "bytes": 3210621,
+      "sha256": "82a93f34f77c1162bd99863ecc145e5807b1952ab6038670898929ef8d41f13c"
+    },
+    {
+      "path": "textures/Oak_cluster_summer_SubsurfaceAmount.png",
+      "bytes": 681806,
+      "sha256": "ea00dbd9338d6e6a356b26540c93da2745152719defdd2a241059cac087c8dcd"
+    }
+  ]
+}

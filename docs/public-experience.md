@@ -1,0 +1,30 @@
+# Public edition — implementation and verification boundary
+
+This source branch is reconstructed on verified public D2 commit `5b38b1a2f28724e85d4e1aac57c01bfd51aadf70`, rather than exporting a separate owner-only experience or source history. The purpose is an independently runnable, privacy-safe portfolio whose mechanisms can be inspected, with synthetic examples and appropriately licensed original/derived art.
+
+## Changed components
+
+- `door-motion.js`: moving entrance panels use synchronized visual and Rapier collision transforms; a capsule cannot walk through a visually closed leaf. Eased duration, obstruction guard, reduced motion, and covered single-commit transfer primitives are independently testable.
+- `npc-station.js`: reception and nurse stations have distinct bounded task poses, dwell, turn and short KCC-resolved movement, with independent anatomy and contact validation. Outdoor staff keep their previously verified shared-world motion authority.
+- `explore-games.js` and `handoff-exercise.js`: fictional Crowd Dx collaborative clue pattern, an illustrative editorial improvement exercise with protected approval, fictional LandingPad constraint-sensitive recovery, and evidence-linked handoff review that never asserts unconfirmed coverage. No actual care decision, project deployment, provider request or booking. Exercise receipts cannot grant physical discovery; restart clears local state.
+- `lazy-floor.js`: opt-in level loader lifecycle with a single in-flight promise, cancellation generation guard, validation, fallback/retry, and no late mount. It is a generic mechanism; only routes implemented in the public edition are exposed as physical destinations.
+- `oak-pair.js`, `planter-oak.js`, and `reception-seating.js`: optional derived authored runtime assets verify every original targeted mesh/index signature and intentionally preserve existing collision footprints. The original landscape and furniture remain fallback. [Source/license details](../assets/public-art-provenance/README.md).
+
+## Reproduce
+
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+The original public D2 native reports still qualify that earlier exact source, available from [D2 release](https://github.com/rexbel/the-rounds/tree/release/d2-paving). They are historical evidence and not claimed for this changed public runtime. Public visual evidence must come from a fresh capture of this exact source, not the owner-only preview or externally supplied concept. Independent CPU tests cover current geometry, route/rig/collision and local UI mechanisms; a native-browser run and screenshots are a distinct release check.
+
+The public edition does not include private records, personal notes, private project source, third-party fan assets, models with insufficient redistribution rights, or any user account data. All applications are local illustrative demonstrations and use only fictional content.
+
+## Original arrival and shared map
+
+The procedural control room is authored in public-control-room.js: 264 simple geometric meshes with generic window silhouettes, cyan tile accents, glass and a lighted presentation deck. It uses no remote imagery, imported control machine or external textures. entry-experience.js mounts the public kiosk and clinician with independent stage lifetime. The adjacent compact start rail has direct directory, résumé, evidence and Begin rounds. The stage map face and rail button open the same DirectoryFlow instance; the map contains only the current real public floorplan and validated destinations. The current route guidance remains separate from reading or playing offline demonstrations. Mobile retains a scrollable directory content area plus sticky close and action controls.
+
+test-public-control-room.mjs checks stage ownership and disposal, seven desktop and mobile projections, one canonical map, and clickable directory placement outside the intended navigation overlay. It is not a browser screenshot or visual acceptance test. Fresh public edition screenshots and native workflow QA must be captured on the exact standalone source before release.

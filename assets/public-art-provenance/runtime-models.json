@@ -1,0 +1,17 @@
+[
+  {
+    "path": "public/models/d3d-planter-oak.glb",
+    "sha256": "ab4171610e9f3f0c74ba246ee59a227377af2f73d232be63525b3b8f58b9af6a",
+    "bytes": 2415184
+  },
+  {
+    "path": "public/models/d3e-courtyard-oaks.glb",
+    "sha256": "f5575dea9c5b3a0bb7599b8e8c78815581be2a61d9d17f5fa733e41cecb6beb0",
+    "bytes": 3906892
+  },
+  {
+    "path": "public/models/d4-reception-seating.glb",
+    "sha256": "d11159a3f8c01372eda75c342cf4338be0fc5530716077c923fff6dadb36fffb",
+    "bytes": 2698528
+  }
+]

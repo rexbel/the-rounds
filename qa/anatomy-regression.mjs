@@ -17,6 +17,8 @@ const {makeActor,freshSelected,measureIdentity,actualAnatomy,updatePose:updateMo
 const {stepPlanarVelocity,stepFacingMotion}=await M('player-motion.js');
 const {resolvedForward,headingYaw}=stepFacingMotion?await M('facing.js'):{};
 const {createNpcBehavior,advanceNpc,STAFF_ROLES,createDeskAttention}=await M('npc-behavior.js');
+// Bind the actual production station constructor in the independent fixture.
+const {createStationRoutine,advanceStation,applyStationPose}=await M('npc-station.js');
 const RAPIER=(await M('node_modules/@dimforge/rapier3d-compat/rapier.mjs')).default;
 globalThis.self=globalThis;globalThis.createImageBitmap??=async()=>({width:64,height:64,close(){}});
 globalThis.ProgressEvent??=class ProgressEvent{};

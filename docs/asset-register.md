@@ -42,3 +42,7 @@ Original teaching ward and ops/lab furniture, project plaques, and collision-com
 ## D2 scanned exterior slate
 
 Original derived RGBA data atlas from the [Poly Haven slate_floor](https://polyhaven.com/a/slate_floor) CC0 diffuse, OpenGL normal and roughness scans. All three official 2K files were independently re-fetched and exactly SHA-256/byte-count verified against [source download manifest](../assets/d2/slate-source-download-manifest.json), and [CC0 license](https://polyhaven.com/license) checked. [Atlas source/rebuild](../assets/d2/README.md) documents the six derived seam-free scan patches and channel semantics. Existing physical slab/grout geometry, prior foliage, and materials outside scoped D2 roles remain unchanged.
+
+## Public edition derived model provenance
+
+See [the authored conventional display asset register](../assets/public-art-provenance/README.md) for LOLIPOP oak CC BY 4.0 attribution, adaptations and the Poly Haven Vibrant Nordic chair CC0 source records. Only the three embedded runtime GLBs with exact checksums are retained in this public-safe iteration.

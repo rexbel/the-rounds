@@ -1,0 +1,216 @@
+{
+  "status": "PASS: all geometry/accessors/transforms byte exact; right foliage only. Early autumn authored alpha preserved by texture preparation, no alpha cutoff change.",
+  "results": [
+    {
+      "role": "pair",
+      "sourceSha": "d113e598849b8337cb480a8b9e01cd2ac9729635e2f3c9b5fec72f5b0f7ae417",
+      "outputSha": "f5575dea9c5b3a0bb7599b8e8c78815581be2a61d9d17f5fa733e41cecb6beb0",
+      "bytes": 3906892,
+      "materials": [
+        "D3e LOLIPOP Oak authored bark",
+        "D3e LOLIPOP Oak summer authored foliage",
+        "D3e LOLIPOP Oak early autumn red foliage"
+      ],
+      "imageCount": 9,
+      "geometryViews": [
+        {
+          "bufferView": 0,
+          "sha": "cc9b310da45a4d7eb71a9ea55b4eefa181b9dc26fd3bc7e69defe9a4dd135c70",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 1,
+          "sha": "9828b2f31acb356d574de1dd4768943bf4a4d2ef0f3b40ac7dc592ef30f4cf40",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 2,
+          "sha": "ac39f1c0229d6f5b0c74c768a566cbb4ab5c911f540b9698075ea8b8bd47345f",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 3,
+          "sha": "a0c13860825c58d7b3028fa37ec8b0685e3441f8a59a416377ab5bacfa8d2ff4",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 4,
+          "sha": "4630fded957e8cc113067197a76163e345885eb1023257891875d9a5c0302f63",
+          "bytes": 3276
+        },
+        {
+          "bufferView": 8,
+          "sha": "d53bb224d169afa63f4d31a3dad4b99e4659239e0da69ce290d2431edf511ffb",
+          "bytes": 8328
+        },
+        {
+          "bufferView": 9,
+          "sha": "c27da11f206f92fc08f73c3a801363fb068a05368a1bc45b398e2ecb47a68197",
+          "bytes": 12492
+        },
+        {
+          "bufferView": 10,
+          "sha": "71198d743d35e2eeb55f4fb5f237981777d76997099f6d9e7699ad51b417435d",
+          "bytes": 12492
+        },
+        {
+          "bufferView": 11,
+          "sha": "babfb6273ea779eca9e965fe5fa16ccc826efcf57fcb7b87e979b78c86d5e7d5",
+          "bytes": 8328
+        },
+        {
+          "bufferView": 12,
+          "sha": "04bb39bd1fa157ef300e8cb3370fcd9b40462bb1808b0bb2d80dca9c5424c7ec",
+          "bytes": 4026
+        },
+        {
+          "bufferView": 16,
+          "sha": "a1089bd823e11fc94a7e9ce4c0b152ec244c6b583c6534d83ea72dfd030dfe6e",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 17,
+          "sha": "ba50be3b1cac2740c9662b80877a573a2a226041c2ae0ac0694c2cc510ad75f0",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 18,
+          "sha": "f206d5e261592ea1b0f9491acd53ea9a381a026a431eab6f69ef4c94a05e58b1",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 19,
+          "sha": "f7a57af29debe5ee24e213d57634f334260c8529c41b4c24e67bf3b7a95fd8da",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 20,
+          "sha": "370dc253633b01a260477549278dbf7cb2145dc7ad66c1a8f9649a4ba7621ed7",
+          "bytes": 3276
+        },
+        {
+          "bufferView": 21,
+          "sha": "ce3c31c3b9e2b6b37077c45c4b37e70ed744b61e7c162b4182d72d2ef9dc147b",
+          "bytes": 9720
+        },
+        {
+          "bufferView": 22,
+          "sha": "2074266549a9074db206ad5a2813914fddcd1fa3ad5e50e0267bad1f866f0501",
+          "bytes": 14580
+        },
+        {
+          "bufferView": 23,
+          "sha": "8b9d8c85ca0bc41289b23053350fc65356ff6d359d5e3bcfb7db4ab3a7b5bc65",
+          "bytes": 14580
+        },
+        {
+          "bufferView": 24,
+          "sha": "9e3d3675b648cadccf8d4dc1991405de89722514d0a9bfdb444f7e4b2431bf35",
+          "bytes": 9720
+        },
+        {
+          "bufferView": 25,
+          "sha": "66270d0aeadb52bc4f23e802752d81cb0d5c660cdbccdd55855bbbf4043b1c3c",
+          "bytes": 4722
+        }
+      ],
+      "geometryAggregateSha": "75c489e011d01ffb6c8516bda68f98a35e36c6bae3e5eccf536ab1782ce58364",
+      "autumnMapSha": [
+        {
+          "role": "normal",
+          "sha": "1bbdb9a473e5e9429a160e6fdd3a73a455a76a71a4e0ca386021d69c81adc36e"
+        },
+        {
+          "role": "base",
+          "sha": "05b55a70836bc988f384aad30889a0e06fc4e5b3cdf8284d471498be5f89e958"
+        },
+        {
+          "role": "rough",
+          "sha": "82e882a5d3e0b1d4feb82d54a6c37413a445c88a5d5408673d4f681ca930db05"
+        }
+      ],
+      "westMaterialAndAllOriginalBufferViewsByteExact": true,
+      "sourceAlphaCutoffUnchanged": 0.44999998807907104
+    },
+    {
+      "role": "outer",
+      "sourceSha": "702ebd280de457792381ff6c1ae98b57bd4d972faa64ab1ff4ce0d4b562a0a66",
+      "outputSha": "ab4171610e9f3f0c74ba246ee59a227377af2f73d232be63525b3b8f58b9af6a",
+      "bytes": 2415184,
+      "materials": [
+        "D3d LOLIPOP Oak authored bark",
+        "D3d LOLIPOP Oak early autumn red foliage"
+      ],
+      "imageCount": 6,
+      "geometryViews": [
+        {
+          "bufferView": 0,
+          "sha": "ce473d604896739e884802571dcac8a229abdce21dba14d464790c13d1b00175",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 1,
+          "sha": "57d448b8b0a2b1fbcb976620ba1c50dce74d3105389fe992d83ba7815a25650b",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 2,
+          "sha": "ce5d16c00e5fb3ee456720717239307ff137b9da6a8e88ff84652bf074bb2888",
+          "bytes": 3996
+        },
+        {
+          "bufferView": 3,
+          "sha": "1e4780811776383f7827bbc3065d253a7d2a3f0cbbd21d1724f5570d27126e66",
+          "bytes": 2664
+        },
+        {
+          "bufferView": 4,
+          "sha": "370dc253633b01a260477549278dbf7cb2145dc7ad66c1a8f9649a4ba7621ed7",
+          "bytes": 3276
+        },
+        {
+          "bufferView": 8,
+          "sha": "bd68787a8533115f55933f7a9f30a8643fca19f1eca251fb9615d20d2cdd8623",
+          "bytes": 9024
+        },
+        {
+          "bufferView": 9,
+          "sha": "fc2ae972f620cc944c845e52efcf25676ae8248bb0fdf45be6b3a783167167ec",
+          "bytes": 13536
+        },
+        {
+          "bufferView": 10,
+          "sha": "904088591705f292696d086ca20c429423ba09ac1da91cb75e8ce0349ce7f61b",
+          "bytes": 13536
+        },
+        {
+          "bufferView": 11,
+          "sha": "78116647c0eb401ae878aec909d6793ae19dfee8675272c3ce65120a1472de1f",
+          "bytes": 9024
+        },
+        {
+          "bufferView": 12,
+          "sha": "0bf9e9d0bd18d1fc472ee39cbf5564454dad0791a449e67da6d8ddb45087da77",
+          "bytes": 4374
+        }
+      ],
+      "geometryAggregateSha": "491367fbaaaefeaa32e27291c6c423b586ad9a42ea0db59887bd3876f012cb73",
+      "autumnMapSha": [
+        {
+          "role": "normal",
+          "sha": "1bbdb9a473e5e9429a160e6fdd3a73a455a76a71a4e0ca386021d69c81adc36e"
+        },
+        {
+          "role": "base",
+          "sha": "05b55a70836bc988f384aad30889a0e06fc4e5b3cdf8284d471498be5f89e958"
+        },
+        {
+          "role": "rough",
+          "sha": "82e882a5d3e0b1d4feb82d54a6c37413a445c88a5d5408673d4f681ca930db05"
+        }
+      ],
+      "westMaterialAndAllOriginalBufferViewsByteExact": false,
+      "sourceAlphaCutoffUnchanged": 0.44999998807907104
+    }
+  ]
+}
