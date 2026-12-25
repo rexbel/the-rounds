@@ -1,25 +1,25 @@
 # The Rounds · After Hours
 
-**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the standalone public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
+**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the reproducible original-art public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-![Actual current desktop public campus and clinician](docs/screenshots/phase-public-mobile-campus-desktop.png)
+![Actual archived original-edition desktop campus and clinician](docs/screenshots/phase-public-mobile-campus-desktop.png)
 
-*Actual current 1440 × 810 native WebGL campus canvas. The navigation HTML is not included in this capture. [Historical desktop campus capture](docs/screenshots/phase-public-experience-campus.png).*
+*Actual archived original-edition 1440 × 810 native WebGL campus canvas. The navigation HTML is not included in this capture. [Historical desktop campus capture](docs/screenshots/phase-public-experience-campus.png).*
 
 [Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
 ## Public experience
 
-**Live public portfolio:** [The Rounds · After Hours](https://the-rounds-portfolio.rexbelgarde.chatgpt.site). No account required. This is the independent public edition, not the owner-only exhibition.
+**Live public portfolio:** [The Rounds · After Hours](https://the-rounds-portfolio.rexbelgarde.chatgpt.site). No account required. The hosted visual parity release preserves the richer 3D campus, actual basement and rooftop routes, avatars, loading and mobile behavior with fictional public content. [Release narrative, 52 exact asset checks and reproduction boundary](docs/public-visual-parity.md). This Git archive preserves the earlier independently reproducible original-art edition rather than redistributing the additional artwork or separate source history.
 
-[Mobile public edition: budgets, provenance, security and verification](docs/public-mobile-release.md). B1 Learning Lab and Rooftop Ideas Terrace are original direct room views, not physical campus routes. Department signals are collected only through explicit physical exhibit interaction.
+[Original-edition mobile release: budgets, provenance, security and verification](docs/public-mobile-release.md). In this archived source, B1 Learning Lab and Rooftop Ideas Terrace are original direct room views rather than physical campus routes. Department signals are collected only through explicit physical exhibit interaction.
 
 
-The public edition deliberately uses an original unbranded illuminated circular stage, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
+This archived original-art edition deliberately uses an original unbranded illuminated circular stage, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
 
 [Public implementation, provenance and verification](docs/public-experience.md)
 
-### Current mobile artwork
+### Archived original-edition mobile artwork
 
 | Arrival stage | Hospital campus |
 | --- | --- |
