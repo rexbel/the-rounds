@@ -2,13 +2,15 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the standalone public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-![Actual public campus and authored clinician](docs/screenshots/phase-public-experience-campus.png)
+![Actual current desktop public campus and clinician](docs/screenshots/phase-public-mobile-campus-desktop.png)
 
-*Historical actual 1440 × 810 native WebGL canvas capture of the preceding public desktop edition, with the campus directory and autumn oak canopy. The navigation HTML is not included in this canvas capture.*
+*Actual current 1440 × 810 native WebGL campus canvas. The navigation HTML is not included in this capture. [Historical desktop campus capture](docs/screenshots/phase-public-experience-campus.png).*
 
 [Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
 ## Public experience
+
+**Live public portfolio:** [The Rounds · After Hours](https://the-rounds-portfolio.rexbelgarde.chatgpt.site). No account required. This is the independent public edition, not the owner-only exhibition.
 
 [Mobile public edition: budgets, provenance, security and verification](docs/public-mobile-release.md). B1 Learning Lab and Rooftop Ideas Terrace are original direct room views, not physical campus routes. Department signals are collected only through explicit physical exhibit interaction.
 
@@ -16,6 +18,20 @@
 The public edition deliberately uses an original unbranded illuminated circular stage, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
 
 [Public implementation, provenance and verification](docs/public-experience.md)
+
+### Current mobile artwork
+
+| Arrival stage | Hospital campus |
+| --- | --- |
+| ![Actual mobile arrival canvas](docs/screenshots/phase-public-mobile-entry-portrait.png) | ![Actual mobile campus canvas](docs/screenshots/phase-public-mobile-campus-portrait.png) |
+
+*Native Chrome, 375 × 667 CSS viewport, actual 262 × 466 canvas at Low rendering budget. The scrollable HTML navigation was verified independently; these files are canvas-only, not full-page screenshots. The desktop arrival canvas reproduced the existing turntable image byte for byte.*
+
+| B1 Learning Lab (direct view) | Rooftop Ideas Terrace (direct view) |
+| --- | --- |
+| ![Original public Learning Lab](docs/screenshots/phase-public-mobile-learning-lab.png) | ![Original public Ideas Terrace](docs/screenshots/phase-public-mobile-ideas-studio.png) |
+
+*Actual procedural public exhibit canvases, not physical hospital routes. The local exercises do not increment a physical visit or department signal.*
 
 ## Why
 
