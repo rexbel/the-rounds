@@ -19,13 +19,14 @@ const specs=[
  {name:'negative control: deliberately inverted visual asset (must fail)',args:['qa/anatomy-regression.mjs',root,'--invert-visual'],expectFailure:true,recommend:'If this inverted actor passes, the test oracle is circular or broken. Inspect independent facial/sole landmarks and alignment thresholds.'},
 ];
 if(fs.existsSync(path.join(root,'rounds-staff.js')))specs.push({name:'negative control: deliberately inverted actual standalone rounds visual (must fail only rounds)',args:['qa/anatomy-regression.mjs',root,'--invert-rounds-visual'],expectFailure:true,roundsOnly:true,recommend:'The new mesh must fail its own anatomical oracle without causing the hero or legacy consultant to fail. Inspect actual geometry and model selection.'});
+if(fs.existsSync(path.join(root,'playable-doctor.js')))specs.push({name:'negative control: deliberately inverted actual playable hero (must fail only player)',args:['qa/anatomy-regression.mjs',root,'--invert-player-visual'],expectFailure:true,playerOnly:true,recommend:'Verify the actual mounted hero anatomy independent of the declared heading and preserve NPC identity.'});
 if(fs.existsSync(path.join(root,'entry-experience.js')))specs.push({name:'independent B1 entry, map and kiosk mutation controls',args:['qa/b1-independent.mjs',root],recommend:'Check real resource readiness, canonical landmarks and orientation data, visible front-side line of sight, exact GLB face and four-side collision recovery; fix source rather than suppressing failing mutation.'});
 const results=[];
 try{
  for(const s of specs){
   const r=spawnSync(process.execPath,s.args,{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});
   let ok=s.expectFailure?r.status===1:r.status===0;
-  if(s.expectFailure&&ok){try{const first=r.stdout.indexOf('{');const report=JSON.parse(r.stdout.slice(first));ok=Array.isArray(report.report)&&report.report.length>0&&(s.roundsOnly?report.report.some(x=>x.label==='staff rounds'&&x.pass===false)&&report.report.filter(x=>x.label!=='staff rounds').every(x=>x.pass===true):report.report.every(x=>x.pass===false));}catch{ok=false;}}
+  if(s.expectFailure&&ok){try{const first=r.stdout.indexOf('{');const report=JSON.parse(r.stdout.slice(first));ok=Array.isArray(report.report)&&report.report.length>0&&(s.roundsOnly?report.report.some(x=>x.label==='staff rounds'&&x.pass===false)&&report.report.filter(x=>x.label!=='staff rounds').every(x=>x.pass===true):s.playerOnly?report.report.some(x=>x.label.startsWith('player ')&&x.pass===false)&&report.report.filter(x=>x.label.startsWith('player ')).every(x=>x.pass===false)&&report.report.filter(x=>!x.label.startsWith('player ')).every(x=>x.pass===true):report.report.every(x=>x.pass===false));}catch{ok=false;}}
   console.log('\n=== '+s.name+' '+(ok?'PASS':'FAIL')+' ===');
   if(r.stdout)console.log(r.stdout.trim());
   if(r.stderr)console.error(r.stderr.trim());

@@ -3,7 +3,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
   [ 0.0665547915268298, 0, 0.9977827718119914 ]
 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>",
   "invertVisual": true,
   "report": [
     {

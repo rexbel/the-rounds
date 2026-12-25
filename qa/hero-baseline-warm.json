@@ -1,0 +1,946 @@
+{
+  "tag": "warm",
+  "hashes": {
+    "main.js": "7dafef45274aaec27b5d78dce2d245760559891c2b439eaa3490ea3fb16aee88",
+    "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+    "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+    "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+    "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+    "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+    "entry-experience.js": "b435737f1417405907f51f955986360fae95382b0b68d0c826bf3f04fc693119",
+    "campus-map.js": "8f11e596fa3f7e489069ed87ffe06183487a0c2961bdd19e45abf580fab7bdf2",
+    "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+    "index.html": "522839b814d5fb708cdbe67a0a8dacbf9ed482e159e2cd098193e23fc25ca1d5",
+    "style.css": "6b7320992c75a0a2c109a6a65488d8b3c18647d2f3a2697c810d7578ad8dec22",
+    "camera-rig.js": "7b09655f2c4c539e6bd1c4c9b3c9fa46c862ddf9175a29bf8aff856366677d3a",
+    "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+    "hud.js": "4ad6ff33c1e2e58928a9fbd7a3d12a878579a6d80ac7fdc7f73e869f32de2f2c",
+    "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+    "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+    "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+    "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+    "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+    "lookdev.js": "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+    "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+    "court-lighting.js": "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+    "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+    "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+    "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+    "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+    "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+    "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+    "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+    "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+    "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+    "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+    "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+    "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+  },
+  "viewport": [
+    1920,
+    907
+  ],
+  "framebuffer": [
+    2150,
+    1015
+  ],
+  "camera": [
+    0.62,
+    1.76,
+    -2.6132137060165403
+  ],
+  "quaternion": [
+    -0.0030337142866766046,
+    0.9861104614486758,
+    0.01812294774134103,
+    0.16507123663519108
+  ],
+  "projection": [
+    1.7311969896610804,
+    0,
+    0,
+    0,
+    0,
+    3.0776835371752536,
+    0,
+    0,
+    0,
+    0,
+    -1.0010005002501252,
+    -1,
+    0,
+    0,
+    -0.16008004002001003,
+    0
+  ],
+  "exposure": 1,
+  "fov": 36,
+  "actor": {
+    "vertices": 26147,
+    "materials": [
+      "Badge brass",
+      "Badge teal",
+      "Brushed instrument steel",
+      "Coat lining",
+      "Coat seams",
+      "Dark teal trousers",
+      "Eye whites",
+      "Eyes",
+      "Forest scrubs",
+      "Hair",
+      "Hair curl highlights",
+      "Leather shoes",
+      "Lips",
+      "Shoe sole",
+      "Skin warm chestnut",
+      "Skin warm shadow",
+      "White lab cotton"
+    ],
+    "meshes": [
+      {
+        "mesh": "Badge_brass_skinned",
+        "vertices": 192,
+        "materials": [
+          "Badge brass"
+        ]
+      },
+      {
+        "mesh": "Badge_teal_skinned",
+        "vertices": 1096,
+        "materials": [
+          "Badge teal"
+        ]
+      },
+      {
+        "mesh": "Brushed_instrument_steel_skinned",
+        "vertices": 348,
+        "materials": [
+          "Brushed instrument steel"
+        ]
+      },
+      {
+        "mesh": "Coat_lining_skinned",
+        "vertices": 732,
+        "materials": [
+          "Coat lining"
+        ]
+      },
+      {
+        "mesh": "Coat_seams_skinned",
+        "vertices": 1786,
+        "materials": [
+          "Coat seams"
+        ]
+      },
+      {
+        "mesh": "Dark_teal_trousers_skinned",
+        "vertices": 2495,
+        "materials": [
+          "Dark teal trousers"
+        ]
+      },
+      {
+        "mesh": "Eye_whites_skinned",
+        "vertices": 256,
+        "materials": [
+          "Eye whites"
+        ]
+      },
+      {
+        "mesh": "Eyes_skinned",
+        "vertices": 724,
+        "materials": [
+          "Eyes"
+        ]
+      },
+      {
+        "mesh": "Forest_scrubs_skinned",
+        "vertices": 375,
+        "materials": [
+          "Forest scrubs"
+        ]
+      },
+      {
+        "mesh": "Hair_curl_highlights_skinned",
+        "vertices": 1218,
+        "materials": [
+          "Hair curl highlights"
+        ]
+      },
+      {
+        "mesh": "Hair_skinned",
+        "vertices": 6300,
+        "materials": [
+          "Hair"
+        ]
+      },
+      {
+        "mesh": "Leather_shoes_skinned",
+        "vertices": 448,
+        "materials": [
+          "Leather shoes"
+        ]
+      },
+      {
+        "mesh": "Lips_skinned",
+        "vertices": 284,
+        "materials": [
+          "Lips"
+        ]
+      },
+      {
+        "mesh": "Shoe_sole_skinned",
+        "vertices": 456,
+        "materials": [
+          "Shoe sole"
+        ]
+      },
+      {
+        "mesh": "Skin_warm_chestnut_skinned",
+        "vertices": 2376,
+        "materials": [
+          "Skin warm chestnut"
+        ]
+      },
+      {
+        "mesh": "Skin_warm_shadow_skinned",
+        "vertices": 450,
+        "materials": [
+          "Skin warm shadow"
+        ]
+      },
+      {
+        "mesh": "White_lab_cotton_skinned",
+        "vertices": 6611,
+        "materials": [
+          "White lab cotton"
+        ]
+      }
+    ],
+    "position": [
+      0,
+      0.08,
+      -0.8132137060165405
+    ],
+    "rotation": [
+      0,
+      3.141592653589793,
+      0
+    ]
+  },
+  "actualGold": [
+    {
+      "material": "Golden bough bark",
+      "triangles": 1308
+    },
+    {
+      "material": "Golden canopy broadleaf",
+      "triangles": 11776
+    },
+    {
+      "material": "Golden understory leaf",
+      "triangles": 2112
+    },
+    {
+      "material": "Golden natural stem",
+      "triangles": 640
+    },
+    {
+      "material": "Golden hydrangea bloom",
+      "triangles": 7200
+    },
+    {
+      "material": "Golden hydrangea pollen",
+      "triangles": 1500
+    },
+    {
+      "material": "Golden entrance glazing dark gasket",
+      "triangles": 96
+    },
+    {
+      "material": "Golden entrance bronze detail",
+      "triangles": 684
+    },
+    {
+      "material": "Golden entrance warm cove",
+      "triangles": 538
+    }
+  ],
+  "actualNPcs": {
+    "reception": {
+      "vertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "meshes": [
+        {
+          "mesh": "Badge_brass_skinned",
+          "vertices": 192,
+          "materials": [
+            "Badge brass"
+          ]
+        },
+        {
+          "mesh": "Badge_teal_skinned",
+          "vertices": 1096,
+          "materials": [
+            "Badge teal"
+          ]
+        },
+        {
+          "mesh": "Brushed_instrument_steel_skinned",
+          "vertices": 348,
+          "materials": [
+            "Brushed instrument steel"
+          ]
+        },
+        {
+          "mesh": "Coat_lining_skinned",
+          "vertices": 732,
+          "materials": [
+            "Coat lining"
+          ]
+        },
+        {
+          "mesh": "Coat_seams_skinned",
+          "vertices": 1786,
+          "materials": [
+            "Coat seams"
+          ]
+        },
+        {
+          "mesh": "Dark_teal_trousers_skinned",
+          "vertices": 2495,
+          "materials": [
+            "Dark teal trousers"
+          ]
+        },
+        {
+          "mesh": "Eye_whites_skinned",
+          "vertices": 256,
+          "materials": [
+            "Eye whites"
+          ]
+        },
+        {
+          "mesh": "Eyes_skinned",
+          "vertices": 724,
+          "materials": [
+            "Eyes"
+          ]
+        },
+        {
+          "mesh": "Forest_scrubs_skinned",
+          "vertices": 375,
+          "materials": [
+            "Forest scrubs"
+          ]
+        },
+        {
+          "mesh": "Hair_curl_highlights_skinned",
+          "vertices": 1218,
+          "materials": [
+            "Hair curl highlights"
+          ]
+        },
+        {
+          "mesh": "Hair_skinned",
+          "vertices": 6300,
+          "materials": [
+            "Hair"
+          ]
+        },
+        {
+          "mesh": "Leather_shoes_skinned",
+          "vertices": 448,
+          "materials": [
+            "Leather shoes"
+          ]
+        },
+        {
+          "mesh": "Lips_skinned",
+          "vertices": 284,
+          "materials": [
+            "Lips"
+          ]
+        },
+        {
+          "mesh": "Shoe_sole_skinned",
+          "vertices": 456,
+          "materials": [
+            "Shoe sole"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_chestnut_skinned",
+          "vertices": 2376,
+          "materials": [
+            "Skin warm chestnut"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_shadow_skinned",
+          "vertices": 450,
+          "materials": [
+            "Skin warm shadow"
+          ]
+        },
+        {
+          "mesh": "White_lab_cotton_skinned",
+          "vertices": 6611,
+          "materials": [
+            "White lab cotton"
+          ]
+        }
+      ],
+      "position": [
+        -5.6,
+        0.08,
+        -6.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "nurse": {
+      "vertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "meshes": [
+        {
+          "mesh": "Badge_brass_skinned",
+          "vertices": 192,
+          "materials": [
+            "Badge brass"
+          ]
+        },
+        {
+          "mesh": "Badge_teal_skinned",
+          "vertices": 1096,
+          "materials": [
+            "Badge teal"
+          ]
+        },
+        {
+          "mesh": "Brushed_instrument_steel_skinned",
+          "vertices": 348,
+          "materials": [
+            "Brushed instrument steel"
+          ]
+        },
+        {
+          "mesh": "Coat_lining_skinned",
+          "vertices": 732,
+          "materials": [
+            "Coat lining"
+          ]
+        },
+        {
+          "mesh": "Coat_seams_skinned",
+          "vertices": 1786,
+          "materials": [
+            "Coat seams"
+          ]
+        },
+        {
+          "mesh": "Dark_teal_trousers_skinned",
+          "vertices": 2495,
+          "materials": [
+            "Dark teal trousers"
+          ]
+        },
+        {
+          "mesh": "Eye_whites_skinned",
+          "vertices": 256,
+          "materials": [
+            "Eye whites"
+          ]
+        },
+        {
+          "mesh": "Eyes_skinned",
+          "vertices": 724,
+          "materials": [
+            "Eyes"
+          ]
+        },
+        {
+          "mesh": "Forest_scrubs_skinned",
+          "vertices": 375,
+          "materials": [
+            "Forest scrubs"
+          ]
+        },
+        {
+          "mesh": "Hair_curl_highlights_skinned",
+          "vertices": 1218,
+          "materials": [
+            "Hair curl highlights"
+          ]
+        },
+        {
+          "mesh": "Hair_skinned",
+          "vertices": 6300,
+          "materials": [
+            "Hair"
+          ]
+        },
+        {
+          "mesh": "Leather_shoes_skinned",
+          "vertices": 448,
+          "materials": [
+            "Leather shoes"
+          ]
+        },
+        {
+          "mesh": "Lips_skinned",
+          "vertices": 284,
+          "materials": [
+            "Lips"
+          ]
+        },
+        {
+          "mesh": "Shoe_sole_skinned",
+          "vertices": 456,
+          "materials": [
+            "Shoe sole"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_chestnut_skinned",
+          "vertices": 2376,
+          "materials": [
+            "Skin warm chestnut"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_shadow_skinned",
+          "vertices": 450,
+          "materials": [
+            "Skin warm shadow"
+          ]
+        },
+        {
+          "mesh": "White_lab_cotton_skinned",
+          "vertices": 6611,
+          "materials": [
+            "White lab cotton"
+          ]
+        }
+      ],
+      "position": [
+        9.8,
+        0.08,
+        -7.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rounds": {
+      "vertices": 22936,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Eye whites",
+        "Eyes",
+        "Leather shoes",
+        "Rounds badge ink",
+        "Rounds badge portrait",
+        "Rounds brows",
+        "Rounds eye pupil",
+        "Rounds graphite trousers",
+        "Rounds groom dark crop",
+        "Rounds groom subtle highlights",
+        "Rounds navy clinic cotton",
+        "Rounds navy garment lining",
+        "Rounds sewn jacket trim",
+        "Rounds skin PBR",
+        "Rounds soft blue scrub",
+        "Shoe sole"
+      ],
+      "meshes": [
+        {
+          "mesh": "Badge_brass_skinned",
+          "vertices": 192,
+          "materials": [
+            "Badge brass"
+          ]
+        },
+        {
+          "mesh": "Badge_teal_skinned",
+          "vertices": 1096,
+          "materials": [
+            "Badge teal"
+          ]
+        },
+        {
+          "mesh": "Brushed_instrument_steel_skinned",
+          "vertices": 348,
+          "materials": [
+            "Brushed instrument steel"
+          ]
+        },
+        {
+          "mesh": "Eye_whites_skinned",
+          "vertices": 370,
+          "materials": [
+            "Eye whites"
+          ]
+        },
+        {
+          "mesh": "Eyes_skinned",
+          "vertices": 178,
+          "materials": [
+            "Eyes"
+          ]
+        },
+        {
+          "mesh": "Leather_shoes_skinned",
+          "vertices": 448,
+          "materials": [
+            "Leather shoes"
+          ]
+        },
+        {
+          "mesh": "Rounds_badge_ink_skinned",
+          "vertices": 524,
+          "materials": [
+            "Rounds badge ink"
+          ]
+        },
+        {
+          "mesh": "Rounds_badge_portrait_skinned",
+          "vertices": 52,
+          "materials": [
+            "Rounds badge portrait"
+          ]
+        },
+        {
+          "mesh": "Rounds_brows_skinned",
+          "vertices": 280,
+          "materials": [
+            "Rounds brows"
+          ]
+        },
+        {
+          "mesh": "Rounds_eye_pupil_skinned",
+          "vertices": 150,
+          "materials": [
+            "Rounds eye pupil"
+          ]
+        },
+        {
+          "mesh": "Rounds_graphite_trousers_skinned",
+          "vertices": 2082,
+          "materials": [
+            "Rounds graphite trousers"
+          ]
+        },
+        {
+          "mesh": "Rounds_groom_dark_crop_skinned",
+          "vertices": 974,
+          "materials": [
+            "Rounds groom dark crop"
+          ]
+        },
+        {
+          "mesh": "Rounds_groom_subtle_highlights_skinned",
+          "vertices": 1127,
+          "materials": [
+            "Rounds groom subtle highlights"
+          ]
+        },
+        {
+          "mesh": "Rounds_navy_clinic_cotton_skinned",
+          "vertices": 5064,
+          "materials": [
+            "Rounds navy clinic cotton"
+          ]
+        },
+        {
+          "mesh": "Rounds_navy_garment_lining_skinned",
+          "vertices": 732,
+          "materials": [
+            "Rounds navy garment lining"
+          ]
+        },
+        {
+          "mesh": "Rounds_sewn_jacket_trim_skinned",
+          "vertices": 1435,
+          "materials": [
+            "Rounds sewn jacket trim"
+          ]
+        },
+        {
+          "mesh": "Rounds_skin_PBR_skinned",
+          "vertices": 7103,
+          "materials": [
+            "Rounds skin PBR"
+          ]
+        },
+        {
+          "mesh": "Rounds_soft_blue_scrub_skinned",
+          "vertices": 325,
+          "materials": [
+            "Rounds soft blue scrub"
+          ]
+        },
+        {
+          "mesh": "Shoe_sole_skinned",
+          "vertices": 456,
+          "materials": [
+            "Shoe sole"
+          ]
+        }
+      ],
+      "position": [
+        -7.065178394317627,
+        0.08,
+        8.719453811645508
+      ],
+      "rotation": [
+        0,
+        -2.0396280028349736,
+        0
+      ]
+    },
+    "consultant": {
+      "vertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "meshes": [
+        {
+          "mesh": "Badge_brass_skinned",
+          "vertices": 192,
+          "materials": [
+            "Badge brass"
+          ]
+        },
+        {
+          "mesh": "Badge_teal_skinned",
+          "vertices": 1096,
+          "materials": [
+            "Badge teal"
+          ]
+        },
+        {
+          "mesh": "Brushed_instrument_steel_skinned",
+          "vertices": 348,
+          "materials": [
+            "Brushed instrument steel"
+          ]
+        },
+        {
+          "mesh": "Coat_lining_skinned",
+          "vertices": 732,
+          "materials": [
+            "Coat lining"
+          ]
+        },
+        {
+          "mesh": "Coat_seams_skinned",
+          "vertices": 1786,
+          "materials": [
+            "Coat seams"
+          ]
+        },
+        {
+          "mesh": "Dark_teal_trousers_skinned",
+          "vertices": 2495,
+          "materials": [
+            "Dark teal trousers"
+          ]
+        },
+        {
+          "mesh": "Eye_whites_skinned",
+          "vertices": 256,
+          "materials": [
+            "Eye whites"
+          ]
+        },
+        {
+          "mesh": "Eyes_skinned",
+          "vertices": 724,
+          "materials": [
+            "Eyes"
+          ]
+        },
+        {
+          "mesh": "Forest_scrubs_skinned",
+          "vertices": 375,
+          "materials": [
+            "Forest scrubs"
+          ]
+        },
+        {
+          "mesh": "Hair_curl_highlights_skinned",
+          "vertices": 1218,
+          "materials": [
+            "Hair curl highlights"
+          ]
+        },
+        {
+          "mesh": "Hair_skinned",
+          "vertices": 6300,
+          "materials": [
+            "Hair"
+          ]
+        },
+        {
+          "mesh": "Leather_shoes_skinned",
+          "vertices": 448,
+          "materials": [
+            "Leather shoes"
+          ]
+        },
+        {
+          "mesh": "Lips_skinned",
+          "vertices": 284,
+          "materials": [
+            "Lips"
+          ]
+        },
+        {
+          "mesh": "Shoe_sole_skinned",
+          "vertices": 456,
+          "materials": [
+            "Shoe sole"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_chestnut_skinned",
+          "vertices": 2376,
+          "materials": [
+            "Skin warm chestnut"
+          ]
+        },
+        {
+          "mesh": "Skin_warm_shadow_skinned",
+          "vertices": 450,
+          "materials": [
+            "Skin warm shadow"
+          ]
+        },
+        {
+          "mesh": "White_lab_cotton_skinned",
+          "vertices": 6611,
+          "materials": [
+            "White lab cotton"
+          ]
+        }
+      ],
+      "position": [
+        4.8400068283081055,
+        0.08,
+        6.019412994384766
+      ],
+      "rotation": [
+        0,
+        -0.0733330313207882,
+        0
+      ]
+    }
+  },
+  "textureFlags": {
+    "material": 1,
+    "window": 1,
+    "slateAlbedo": 1,
+    "slateDetail": 1,
+    "court": 1,
+    "HDRI": true
+  },
+  "textures": {
+    "slateAlbedo": {
+      "ready": true,
+      "name": "Original Golden Entrance slate albedo",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "srgb"
+    },
+    "slateDetail": {
+      "ready": true,
+      "name": "Golden slate original tone height wet roughness",
+      "width": 512,
+      "height": 512,
+      "colorSpace": ""
+    },
+    "window": {
+      "ready": true,
+      "name": "Original Blue Hour four window interiors",
+      "width": 1024,
+      "height": 1024,
+      "colorSpace": "srgb"
+    },
+    "court": {
+      "ready": true,
+      "name": "Baked original world-space court irradiance",
+      "width": 512,
+      "height": 288,
+      "colorSpace": ""
+    },
+    "environment": {
+      "ready": true,
+      "name": "PMREM.cubeUv",
+      "width": 768,
+      "height": 1024,
+      "colorSpace": "srgb-linear"
+    }
+  },
+  "clock": 11.347599999964245,
+  "quality": "high"
+}

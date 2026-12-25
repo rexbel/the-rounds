@@ -1,5 +1,5 @@
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>",
   "reports": [
     {
       "speed": 0.35,

@@ -12,7 +12,7 @@ AssertionError [ERR_ASSERTION]: Unmatched visual condition: position
     13.75
   ]
 
-    at file://<local-checkout>:10:165
+    at <checkout>/qa/verify-golden-visual.mjs:10:165
     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
     at async node:internal/modules/esm/loader:647:26
     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {

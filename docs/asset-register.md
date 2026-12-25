@@ -30,3 +30,7 @@ The fitted head and hand subset uses the explicitly CC0 [pinned MakeHuman MPFB c
 ## Golden Entrance visual overlay
 
 Original additive meshes, seeded slate textures and geometry-derived court light field use `assets/build_golden_entrance.py`, `assets/build_golden_surface.py`, `assets/bake_golden_court.py`, and the packed editable `assets/golden-entrance-details.blend`. See [asset provenance and reconstruction](../assets/golden-entrance-notes.md). No new third-party asset or reference pixels; eight embedded geometry GLBs.
+
+## Authored clinician (Rocketbox)
+
+The donor medical geometry, selected embedded texture maps and 80-joint rig derive from [Microsoft Rocketbox, pinned commit](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9). The original [MIT License notice](../assets/rocketbox/LICENSE.md), Copyright (c) 2020 Microsoft, was independently matched byte-for-byte with the pinned upstream notice. The [source manifest, modifications, and reproducible rebuild](../assets/rocketbox/README.md) record exact source checksums and adapted art; the prior CC0/custom face and groom are retained, with generic badge and no donor portrait. The original project assets are not otherwise relicensed. Benchmark scripts and actual render results are described in [local production workflow](local-art-pipeline.md). No proprietary/paid raw stock model, external runtime asset URI, or patient data.

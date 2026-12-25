@@ -1,0 +1,137 @@
+{
+  "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "files": [
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Export/Medical_Male_03.fbx",
+      "git_blob_sha1": "c2033a653554dcf2b35c5d2bdcd14fa61f005968",
+      "sha256": "097cc7866954595ad3243d7ff060e7a4b68ac0f91232a4f19ad3b9e0041f2d17",
+      "bytes": 573120
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Medical_Male_03.png",
+      "git_blob_sha1": "a2ef05b1d133a9c79eb63a331f564ff591b662fe",
+      "sha256": "d3b8329338c2da8bf6d5c3c0779bd42e6313f6e0259221cf00691c62eaf41ddb",
+      "bytes": 392458
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_color.tga",
+      "git_blob_sha1": "2159913d68a2feadef620ab9bfab838cc7b909b2",
+      "sha256": "0684fadbe2eae7f98a2dae333b495cc3321174c0c1e618523eef071b24efeb44",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_normal.tga",
+      "git_blob_sha1": "002a3b3dbcc3fdd0372f705a066963069c4ed4f6",
+      "sha256": "a3918f4caa63dbedd604a93226a6744e1add5122b2b5e8ec0139b401e128da94",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_specular.tga",
+      "git_blob_sha1": "24fabf437552e8f3d6782303a615716bcf8dfacc",
+      "sha256": "1fb8daf505c1a6524e13f7511e2126237ecdf0f4dfd199512eb0082e767e999d",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_color.tga",
+      "git_blob_sha1": "1e5156289e3e51e9d38bbb3fbd55f2b631ce2f26",
+      "sha256": "5fef414d2953b8b696fe065364089c695d8a3ef3ae2b55edd29afbc7992b4ce3",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_normal.tga",
+      "git_blob_sha1": "5944774e0e744c13e78be60e75c5d1951c016d1d",
+      "sha256": "26ec888ce56d5581666d94bd38d9d9cd138445a29f8e9073fcd7b697d25f5c96",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_specular.tga",
+      "git_blob_sha1": "3e701238d9b4830c139e75ddb5f1d40c5239d49c",
+      "sha256": "8f3a598f97f9e0f23d3c8600a46525df7ebb7a14234f4ceca0e51fc9222ed3f3",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_stetoskop_color.tga",
+      "git_blob_sha1": "9e5a7f7d898bdf8a1ec046dce5591664966ee0d9",
+      "sha256": "d480d0e5da84ee1a2f5824d74078011eac9feaf37621cacf8e77f9631e1c63e7",
+      "bytes": 786476
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_stetoskop_normal.tga",
+      "git_blob_sha1": "9aa25950dab804901f2440ef453b9fe52470169d",
+      "sha256": "739723dc4e05b104f7adaa1f3a989b2951e01dfa3976296857e1d80aac10a899",
+      "bytes": 786476
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Export/Medical_Male_04.fbx",
+      "git_blob_sha1": "3917f4052beeb59df0de3a40b90af92e9d2670b1",
+      "sha256": "5f7cd19833e24039bdf313d3534579b366b5ad5e7288627ebf579edf953a0a85",
+      "bytes": 580928
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Medical_Male_04.png",
+      "git_blob_sha1": "08c043b2197be9ee70adfb502245694269c213c9",
+      "sha256": "3e5b6a69419aef8293a258e84ada891c9bee7fe57dc6d05ae7657c38b8461ee1",
+      "bytes": 452171
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_color.tga",
+      "git_blob_sha1": "18f7b6bde75d89befb56160b676552e30afb4f31",
+      "sha256": "e4c94f19f7f9ca05485f1786c92871e4eddb30633ab01c38b282194dd435572c",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_normal.tga",
+      "git_blob_sha1": "73d511454ba0d7e67c076b78976348608c745fbc",
+      "sha256": "cf5890f9fc4cb7bb95bdb2c22e7312ca367bd8c17a18534e74a2257a2f6421c8",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_specular.tga",
+      "git_blob_sha1": "26b509429d89547c05d00fe2d80e213c7b4a5bd5",
+      "sha256": "6b37530030e5b79e11a03f9e58e5c490a18b3fb7f046c54ba9eb84d63f99a245",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_color.tga",
+      "git_blob_sha1": "02f877e92d9f698a7bc63e0faae263edffe24142",
+      "sha256": "35f616c20e0b809605c9d63457e60af25e60e901bc19f2326d21cbc74d04904a",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_normal.tga",
+      "git_blob_sha1": "e55f53d155adc6170c7d209ca4e1fdd3960ad386",
+      "sha256": "e0f640971e4e54a571535996f5da16adf40fad4acc17254999298f9d6a0b8965",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_specular.tga",
+      "git_blob_sha1": "8c1334d7217dd71d53d4fbde9e8ef2abbe203e85",
+      "sha256": "8b8070dac01aff20280e90d53a4bd64332aee1c850f98bbe47d73dbf3ac07cfb",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_color.tga",
+      "git_blob_sha1": "e2ee1f8759cdccf551827f7e971e7ef7f6e8adb7",
+      "sha256": "32590d1f0de6155e936b189fd3ade5daa8cb1cdec8f9e5bb0f2be10222d1e1ba",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_normal.tga",
+      "git_blob_sha1": "93e48ab1e03764d7943640a72241c9f5df27d5ae",
+      "sha256": "9329cab99e3419181b38bd3ed0cb6ac5f9a5e99f568d80e8ad1dc99167c6cef0",
+      "bytes": 12582956
+    },
+    {
+      "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_specular.tga",
+      "git_blob_sha1": "6ae2bf31c33d91b0a100ec09b8807fd7a4b816ea",
+      "sha256": "dfa4bd9a0810f2599a411c4d5a1b5aa82baba4c66e68359e74ee93979a5c54e6",
+      "bytes": 12582956
+    },
+    {
+      "path": "LICENSE.md",
+      "git_blob_sha1": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+      "bytes": 1066
+    }
+  ]
+}

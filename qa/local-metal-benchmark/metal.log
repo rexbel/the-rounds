@@ -1,0 +1,277 @@
+BENCHMARK_DEVICES [{"name": "Apple M4 Pro", "type": "CPU", "id": "CPU"}, {"name": "Apple M4 Pro (GPU - 16 cores)", "type": "METAL", "id": "METAL_Apple M4 Pro (GPU - 16 cores)"}] ACTIVE [('Apple M4 Pro', 'CPU', False), ('Apple M4 Pro (GPU - 16 cores)', 'METAL', True)] SCENE_DEVICE GPU
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:31:14)
+Read blend: "<checkout>/assets/playable-doctor.blend"
+Fra:1 Mem:21.50M (Peak 21.50M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Scrub undershirt
+Fra:1 Mem:21.50M (Peak 21.50M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Turned hem stitch.001
+Fra:1 Mem:21.57M (Peak 21.57M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Waist belt sewn button.001
+Fra:1 Mem:21.66M (Peak 21.66M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rolled coat collar left
+Fra:1 Mem:21.84M (Peak 21.84M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rolled coat collar right
+Fra:1 Mem:22.05M (Peak 22.05M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Notched coat lapel
+Fra:1 Mem:22.07M (Peak 22.07M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Patch pocket shaped fabric
+Fra:1 Mem:22.15M (Peak 22.15M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Patch pocket upper welt
+Fra:1 Mem:22.16M (Peak 22.16M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Waist rear dart
+Fra:1 Mem:22.17M (Peak 22.17M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Notched coat lapel.001
+Fra:1 Mem:22.19M (Peak 22.19M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Lapel stitched edge.001
+Fra:1 Mem:22.22M (Peak 22.22M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Patch pocket shaped fabric.001
+Fra:1 Mem:22.50M (Peak 22.50M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Patch pocket upper welt.001
+Fra:1 Mem:22.51M (Peak 22.51M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Waist rear dart.001
+Fra:1 Mem:22.53M (Peak 22.53M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Coat shell button.001
+Fra:1 Mem:22.53M (Peak 22.53M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Coat shell button.002
+Fra:1 Mem:22.55M (Peak 22.55M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Tailored long sleeve L
+Fra:1 Mem:22.55M (Peak 22.55M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Tailored long sleeve R
+Fra:1 Mem:22.56M (Peak 22.56M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Double cuff seam R
+Fra:1 Mem:22.56M (Peak 22.56M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Cool fill
+Fra:1 Mem:22.56M (Peak 22.56M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Continuous scrub trouser leg L
+Fra:1 Mem:22.64M (Peak 22.64M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Leather clinic shoe L
+Fra:1 Mem:22.69M (Peak 22.69M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Leather sole L
+Fra:1 Mem:22.74M (Peak 22.74M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Heel counter welt L
+Fra:1 Mem:22.74M (Peak 22.74M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace
+Fra:1 Mem:22.77M (Peak 22.77M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace.001
+Fra:1 Mem:22.76M (Peak 22.77M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace.003
+Fra:1 Mem:22.82M (Peak 22.82M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Warm key
+Fra:1 Mem:22.82M (Peak 22.82M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:22.83M (Peak 22.83M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Original fitted cropped groom
+Fra:1 Mem:22.85M (Peak 22.85M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Leather clinic shoe R
+Fra:1 Mem:22.90M (Peak 22.90M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Heel counter welt R
+Fra:1 Mem:22.93M (Peak 22.93M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace.004
+Fra:1 Mem:22.96M (Peak 22.96M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace.005
+Fra:1 Mem:22.97M (Peak 22.97M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shoe lace.006
+Fra:1 Mem:23.02M (Peak 23.02M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Scrub V-neck edging
+Fra:1 Mem:23.03M (Peak 23.03M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope rubber tube
+Fra:1 Mem:23.11M (Peak 23.11M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope bifurcation left
+Fra:1 Mem:23.36M (Peak 23.36M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope earpiece left
+Fra:1 Mem:23.47M (Peak 23.47M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope earpiece right
+Fra:1 Mem:23.62M (Peak 23.62M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope diaphragm rim
+Fra:1 Mem:23.61M (Peak 23.62M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Stethoscope diaphragm
+Fra:1 Mem:23.73M (Peak 23.73M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Hospital ID cream badge
+Fra:1 Mem:23.76M (Peak 23.76M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | ID photo field
+Fra:1 Mem:23.79M (Peak 23.79M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | ID generic portrait head
+Fra:1 Mem:23.80M (Peak 23.80M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | ID graphic data stripe
+Fra:1 Mem:23.85M (Peak 23.85M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | ID graphic data stripe.003
+Fra:1 Mem:23.90M (Peak 23.90M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Brass ID clip
+Fra:1 Mem:23.99M (Peak 23.99M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Asymmetric rear stethoscope drape
+Fra:1 Mem:24.18M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear stethoscope retaining clasp
+Fra:1 Mem:24.14M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear card teal header
+Fra:1 Mem:24.16M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear generic photo field
+Fra:1 Mem:24.17M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear card abstract line
+Fra:1 Mem:24.17M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear card abstract line.001
+Fra:1 Mem:24.17M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Rear lanyard clip
+Fra:1 Mem:24.18M (Peak 24.18M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Coat back neck label
+Fra:1 Mem:24.19M (Peak 24.19M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | CC0 continuous head and fitted neck
+Fra:1 Mem:24.20M (Peak 24.20M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | CC0 continuous anatomically fitted hand L
+Fra:1 Mem:24.30M (Peak 24.30M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shaped eyebrow.002
+Fra:1 Mem:24.35M (Peak 24.35M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | CC0 continuous anatomically fitted hand R
+Fra:1 Mem:24.37M (Peak 24.37M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shaped eyebrow.001
+Fra:1 Mem:24.40M (Peak 24.40M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Shaped eyebrow
+Fra:1 Mem:24.40M (Peak 24.40M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Fitted sclera
+Fra:1 Mem:24.41M (Peak 24.41M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Fitted pupil.001
+Fra:1 Mem:24.51M (Peak 24.51M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Fitted sclera.001
+Fra:1 Mem:24.61M (Peak 24.61M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Synchronizing object | Fitted umber iris.001
+Fra:1 Mem:25.80M (Peak 26.00M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Initializing
+Fra:1 Mem:23.27M (Peak 26.00M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Images | Loading Original hero curled hair normal
+Fra:1 Mem:23.27M (Peak 26.00M) | Time:00:00.00 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Images | Loading Original hero skin pores normal
+Fra:1 Mem:20.34M (Peak 26.00M) | Time:00:00.01 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:20.34M (Peak 26.00M) | Time:00:00.01 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:20.34M (Peak 26.00M) | Time:00:00.01 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:20.34M (Peak 26.00M) | Time:00:00.01 | Mem:0.35M, Peak:0.35M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.37M, Peak:0.37M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.40M, Peak:0.40M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.40M, Peak:0.40M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:20.42M (Peak 26.00M) | Time:00:00.03 | Mem:0.40M, Peak:0.40M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.04 | Mem:0.40M, Peak:0.40M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.04 | Mem:0.40M, Peak:0.40M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:25.43M (Peak 26.00M) | Time:00:00.04 | Mem:0.41M, Peak:0.41M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH light 96/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rim 95/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Turned hem stitch 5/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Tailored long welded coat and split vent 4/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Tailored long welded coat and split vent 4/95 | Building mesh BLAS |     176 tris | Turned hem stitch
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Tailored long welded coat and split vent 4/95 | Building mesh BLAS |     342 tris | Front coat facing seam.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Warm key 93/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Warm key 93/95 | Building mesh BLAS |      16 tris | Rear waist tailoring belt
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Warm key 93/95 | Building mesh BLAS |     100 tris | Waist belt sewn button
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Waist belt sewn button.001 12/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Waist belt sewn button.001 12/95 | Building mesh BLAS |     246 tris | Back coat seam
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Waist belt sewn button.001 12/95 | Building mesh BLAS |     100 tris | Waist belt sewn button.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building mesh BLAS |     342 tris | Front coat facing seam
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building mesh BLAS |       2 tris | Plane
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building mesh BLAS |     572 tris | Scrub undershirt
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building mesh BLAS |     188 tris | Scrub waist and pelvis
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.09 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Plane 92/95 | Building mesh BLAS |    7128 tris | Tailored long welded coat and split vent
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rolled coat collar right 14/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Notched coat lapel 15/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket shaped fabric 17/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building mesh BLAS |      80 tris | Patch pocket upper welt
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building mesh BLAS |      56 tris | Lapel stitched edge.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building mesh BLAS |      44 tris | Waist rear dart
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building mesh BLAS |      56 tris | Lapel stitched edge
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Lapel stitched edge.001 22/95 | Building mesh BLAS |      72 tris | Patch pocket shaped fabric
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket shaped fabric.001 23/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket shaped fabric.001 23/95 | Building mesh BLAS |      32 tris | Notched coat lapel.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket upper welt.001 24/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket upper welt.001 24/95 | Building mesh BLAS |      80 tris | Patch pocket upper welt.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Patch pocket stitch.001 25/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Waist rear dart.001 26/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Waist rear dart.001 26/95 | Building mesh BLAS |     160 tris | Patch pocket stitch.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat shell button 27/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat shell button.002 29/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat shell button.002 29/95 | Building mesh BLAS |     100 tris | Coat shell button.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat shell button.002 29/95 | Building mesh BLAS |     100 tris | Coat shell button.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Tailored long sleeve L 30/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam L 31/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Tailored long sleeve R 32/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam R 33/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam R 33/95 | Building mesh BLAS |     140 tris | Double cuff seam L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam R 33/95 | Building mesh BLAS |    1300 tris | Tailored long sleeve R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam R 33/95 | Building mesh BLAS |     140 tris | Double cuff seam R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Double cuff seam R 33/95 | Building mesh BLAS |     100 tris | Coat shell button
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Continuous scrub trouser leg L 34/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Continuous scrub trouser leg L 34/95 | Building mesh BLAS |    1830 tris | Continuous scrub trouser leg L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather clinic shoe L 35/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather sole L 36/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather sole L 36/95 | Building mesh BLAS |     444 tris | Leather clinic shoe L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather sole L 36/95 | Building mesh BLAS |     164 tris | Leather sole L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Heel counter welt L 37/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace 38/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace 38/95 | Building mesh BLAS |     164 tris | Heel counter welt L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.001 39/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.001 39/95 | Building mesh BLAS |      26 tris | Shoe lace
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.001 39/95 | Building mesh BLAS |      26 tris | Shoe lace.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.002 40/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.002 40/95 | Building mesh BLAS |      26 tris | Shoe lace.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.003 41/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Continuous scrub trouser leg R 42/95 | Building mesh BLAS |      26 tris | Shoe lace.003
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather clinic shoe R 43/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather clinic shoe R 43/95 | Building mesh BLAS |     444 tris | Leather clinic shoe R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Leather sole R 44/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Heel counter welt R 45/95 | Building mesh BLAS |     164 tris | Leather sole R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Heel counter welt R 45/95 | Building mesh BLAS |    1830 tris | Continuous scrub trouser leg R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Heel counter welt R 45/95 | Building mesh BLAS |     164 tris | Heel counter welt R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.004 46/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.004 46/95 | Building mesh BLAS |      26 tris | Shoe lace.004
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.005 47/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.005 47/95 | Building mesh BLAS |      26 tris | Shoe lace.005
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.006 48/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.006 48/95 | Building mesh BLAS |      26 tris | Shoe lace.006
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.007 49/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shoe lace.007 49/95 | Building mesh BLAS |      26 tris | Shoe lace.007
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Scrub V-neck edging 50/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Scrub V-neck edging 50/95 | Building mesh BLAS |      76 tris | Scrub V-neck edging
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope rubber tube 51/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope rubber tube 51/95 | Building mesh BLAS |     276 tris | Stethoscope rubber tube
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope bifurcation left 52/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope bifurcation left 52/95 | Building mesh BLAS |      76 tris | Stethoscope bifurcation left
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope bifurcation right 53/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope earpiece left 54/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope earpiece left 54/95 | Building mesh BLAS |      76 tris | Stethoscope bifurcation right
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope earpiece left 54/95 | Building mesh BLAS |     168 tris | Stethoscope earpiece left
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope earpiece right 55/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope earpiece right 55/95 | Building mesh BLAS |     168 tris | Stethoscope earpiece right
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope diaphragm rim 56/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope diaphragm rim 56/95 | Building mesh BLAS |     360 tris | Stethoscope diaphragm rim
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Stethoscope diaphragm 57/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Hospital ID cream badge 58/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID teal header 59/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID teal header 59/95 | Building mesh BLAS |      60 tris | Hospital ID cream badge
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID photo field 60/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID generic portrait head 61/95 | Building mesh BLAS |      60 tris | ID teal header
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID generic portrait head 61/95 | Building mesh BLAS |      60 tris | ID photo field
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID generic portrait head 61/95 | Building mesh BLAS |     100 tris | ID generic portrait head
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID generic portrait jacket 62/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe 63/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe 63/95 | Building mesh BLAS |     100 tris | ID generic portrait jacket
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe 63/95 | Building mesh BLAS |      60 tris | ID graphic data stripe
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe.001 64/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe.001 64/95 | Building mesh BLAS |      60 tris | ID graphic data stripe.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe.002 65/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe.002 65/95 | Building mesh BLAS |      60 tris | ID graphic data stripe.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH ID graphic data stripe.003 66/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow.003 90/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Brass ID clip 67/95 | Building mesh BLAS |      60 tris | ID graphic data stripe.003
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Asymmetric rear stethoscope drape 68/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear stethoscope retaining clasp 69/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear stethoscope retaining clasp 69/95 | Building mesh BLAS |      60 tris | Brass ID clip
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear clipped staff card cream 70/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear generic photo field 72/95 | Building mesh BLAS |     136 tris | Asymmetric rear stethoscope drape
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear generic photo field 72/95 | Building mesh BLAS |      60 tris | Rear clipped staff card cream
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line 73/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line.001 74/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line.001 74/95 | Building mesh BLAS |      60 tris | Rear card abstract line
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line.001 74/95 | Building mesh BLAS |      60 tris | Rear card teal header
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line.001 74/95 | Building mesh BLAS |      60 tris | Rear generic photo field
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear card abstract line.002 75/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear lanyard clip 76/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Rear lanyard clip 76/95 | Building mesh BLAS |      60 tris | Rear card abstract line.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow.002 89/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat back neck label 77/95 | Building mesh BLAS |      60 tris | Rear lanyard clip
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat back neck label 77/95 | Building mesh BLAS |     108 tris | Shaped eyebrow.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Coat back neck label 77/95 | Building mesh BLAS |      60 tris | Coat back neck label
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous head and fitted neck 78/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous anatomically fitted hand L 79/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous anatomically fitted hand L 79/95 | Building mesh BLAS |    8608 tris | CC0 continuous head and fitted neck
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous anatomically fitted hand R 80/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous anatomically fitted hand R 80/95 | Building mesh BLAS |    2224 tris | CC0 continuous anatomically fitted hand L
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH CC0 continuous anatomically fitted hand R 80/95 | Building mesh BLAS |    2224 tris | CC0 continuous anatomically fitted hand R
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere 81/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere 81/95 | Building mesh BLAS |     288 tris | Sphere
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.001 82/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.001 82/95 | Building mesh BLAS |     120 tris | Sphere.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.002 83/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.002 83/95 | Building mesh BLAS |     100 tris | Sphere.002
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.003 84/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.003 84/95 | Building mesh BLAS |     288 tris | Sphere.003
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.004 85/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.004 85/95 | Building mesh BLAS |     120 tris | Sphere.004
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.005 86/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow 87/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow.001 88/95 | Building BVH
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow.001 88/95 | Building mesh BLAS |     108 tris | Shaped eyebrow
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.10 | Mem:3.34M, Peak:3.34M | Scene, ViewLayer | Updating Geometry BVH Shaped eyebrow.001 88/95 | Building mesh BLAS |     108 tris | Shaped eyebrow.001
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.11 | Mem:3.42M, Peak:3.42M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:22.51M (Peak 26.00M) | Time:00:00.13 | Mem:5.71M, Peak:5.71M | Scene, ViewLayer | Updating Scene BVH | Building TLAS      |      95 instances
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:5.74M, Peak:5.74M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:5.74M, Peak:5.74M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:23.66M (Peak 26.00M) | Time:00:00.13 | Mem:5.74M, Peak:5.74M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:6.92M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:6.92M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:6.92M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:6.92M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:6.92M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.52M (Peak 26.00M) | Time:00:00.13 | Mem:6.92M, Peak:7.01M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.43M (Peak 26.00M) | Time:00:00.13 | Mem:7.01M, Peak:7.01M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:00.15 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 3 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:04.85 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 5 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:09.34 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 16 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:09.55 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 27 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:09.75 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 40 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:09.95 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 57 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:10.16 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 58 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:11.99 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 59 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:13.22 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 60 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:13.84 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 61 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:16.90 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 62 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:18.93 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 63 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:25.24 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 64 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:27.07 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | 65 / 66 render kernels loaded (may take a few minutes the first time)
+Fra:1 Mem:22.44M (Peak 54.44M) | Time:00:29.52 | Mem:2727.03M, Peak:2727.03M | Scene, ViewLayer | Sample 0/32 (Using optimized kernels)
+Fra:1 Mem:22.43M (Peak 54.44M) | Time:00:29.63 | Remaining:00:03.63 | Mem:2730.57M, Peak:2730.57M | Scene, ViewLayer | Sample 1/32 (Using optimized kernels)
+Fra:1 Mem:25.94M (Peak 54.44M) | Time:00:29.75 | Mem:2730.58M, Peak:2730.58M | Scene, ViewLayer | Sample 32/32 (Using optimized kernels)
+Fra:1 Mem:25.94M (Peak 54.44M) | Time:00:29.75 | Mem:2730.58M, Peak:2730.58M | Scene, ViewLayer | Finished
+Saved: '<benchmark-output>/metal.png'
+Time: 00:29.81 (Saving: 00:00.04)
+
+BENCHMARK_RESULT {"mode": "metal", "blender": "4.5.18 LTS", "scene_device": "GPU", "devices": [{"name": "Apple M4 Pro", "type": "CPU", "id": "CPU"}, {"name": "Apple M4 Pro (GPU - 16 cores)", "type": "METAL", "id": "METAL_Apple M4 Pro (GPU - 16 cores)"}], "active": [{"name": "Apple M4 Pro (GPU - 16 cores)", "type": "METAL"}], "elapsed_seconds": 29.818363375030458, "resolution": [640, 360], "samples": 32, "seed": 42, "adaptive": false, "denoise": false, "source": "approved playable-doctor.blend f098219a97776e418f7842fc6c6b5301a288d71c4caa2fb567357adb55e113ca", "camera": [3.2, -5, 2.3], "lens": 50}
+
+Blender quit

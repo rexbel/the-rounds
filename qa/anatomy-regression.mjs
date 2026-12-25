@@ -12,23 +12,30 @@ const T=await M('node_modules/three/build/three.module.js');
 const {Vector3}=T;
 const {GLTFLoader}=await M('node_modules/three/examples/jsm/loaders/GLTFLoader.js');
 const {clone}=await M('node_modules/three/examples/jsm/utils/SkeletonUtils.js');
-const {createMotionRig,updateMotionRig}=await M('locomotion.js');
+const {createMotionRig}=await M('locomotion.js');
+const {makeActor,freshSelected,measureIdentity,actualAnatomy,updatePose:updateMotionRig}=await M('qa/actual-player-fixture.mjs');
 const {stepPlanarVelocity,stepFacingMotion}=await M('player-motion.js');
 const {resolvedForward,headingYaw}=stepFacingMotion?await M('facing.js'):{};
-const {createNpcBehavior,advanceNpc,STAFF_ROLES}=await M('npc-behavior.js');
+const {createNpcBehavior,advanceNpc,STAFF_ROLES,createDeskAttention}=await M('npc-behavior.js');
 const RAPIER=(await M('node_modules/@dimforge/rapier3d-compat/rapier.mjs')).default;
 globalThis.self=globalThis;globalThis.createImageBitmap??=async()=>({width:64,height:64,close(){}});
 globalThis.ProgressEvent??=class ProgressEvent{};
 const asset=fs.readFileSync(path.join(root,'public/models/doctor.glb'));
 const gltf=await new GLTFLoader().parseAsync(asset.buffer.slice(asset.byteOffset,asset.byteOffset+asset.byteLength),'');
 const source=fs.readFileSync(path.join(root,'main.js'),'utf8');
+const heroEnabled=true;
+const playable=freshSelected(gltf);
+assert(source.includes('selectRocketboxHero(legacy,hero,rocketbox,')&&source.includes('entryView.setDoctor(selected.root)')&&source.includes('setupPeople(characters[0][0],characters[0][1],characters[1])'),'production hero/intro wiring changed; reconnect test');
+assert(measureIdentity(playable.root).coatVertices>500);
+
 const rotate=source.match(/let face=Math\.atan2\(delta\.x,delta\.z\);if\(delta\.length\(\)>.002\)\{([^}]+)\}/);
 if(!rotate&&!stepFacingMotion)throw Error('Production facing logic changed; reconnect this test to runtime facing helper, do not silently simulate a different implementation');
 const faceMove=rotate?new Function('doctor','delta','dt','reduced','let face=Math.atan2(delta.x,delta.z);if(delta.length()>.002){'+rotate[1]+'}'):null;
-function actor(scale=1){const a=clone(gltf.scene);a.scale.setScalar(scale);a.position.y=.08;return {root:a,rig:createMotionRig(a)};}
+function actor(scale=1){return makeActor(scale);}
 const mean=(mesh,filter=()=>true)=>{const v=new Vector3(),sum=new Vector3();let n=0;mesh.skeleton.update();for(let i=0;i<mesh.geometry.attributes.position.count;i++){if(!filter(i))continue;mesh.getVertexPosition(i,v);mesh.localToWorld(v);sum.add(v);n++;}assert(n>0);return sum.divideScalar(n);};
 const flatten=v=>v.setY(0).normalize();
 function anatomy(a){
+ if(a.rig.kind==='rocketbox')return actualAnatomy(a);
  const eyes=[],soles=[];a.root.updateMatrixWorld(true);
  a.root.traverse(o=>{if(o.isSkinnedMesh&&o.material.name==='Eye whites')eyes.push(o);if(o.isSkinnedMesh&&o.material.name==='Shoe sole')soles.push(o);});
  assert(eyes.length===1&&soles.length===1,'anatomical material markers missing; update fixture against audited new asset');
@@ -39,9 +46,9 @@ function anatomy(a){
 }
 const bind=anatomy(actor());console.log('Bind anatomical directions',bind.face.toArray(),bind.toes.map(v=>v.toArray()));
 assert(bind.toes.every(v=>v.dot(bind.face)>.85),'GLB anatomical foot and face disagree');
-const invert=process.argv.includes('--invert-visual'),invertRounds=process.argv.includes('--invert-rounds-visual');
+const invert=process.argv.includes('--invert-visual'),invertRounds=process.argv.includes('--invert-rounds-visual'),invertPlayer=process.argv.includes('--invert-player-visual');
 function measure(a,delta){
- const invertThis=invert||(invertRounds&&a.role==='rounds');
+ const invertThis=invert||(invertRounds&&a.role==='rounds')||(invertPlayer&&a.role==='player');
  if(invertThis){a.root.rotation.y+=Math.PI;a.root.updateMatrixWorld(true);}
  const d=anatomy(a),v=flatten(delta.clone()),values={face:d.face.dot(v),feet:d.toes.map(q=>q.dot(v))};
  if(invertThis){a.root.rotation.y-=Math.PI;a.root.updateMatrixWorld(true);}
@@ -75,10 +82,56 @@ const {interiorPhysicsBoxes,retiredPhysicsBoxes}=await M('interior-layout.js');
 const DIRECTORY=fs.existsSync(path.join(root,'campus-map.js'))?(await M('campus-map.js')).DIRECTORY:undefined;
 let world,controller,playerBody,playerCollider,doorCollider,pos={x:0,y:.08,z:9.8},npcs=[];
 const setup=source.slice(source.indexOf('function collider('),source.indexOf('function move(desired'));
+let doctor;
+if(heroEnabled){
+ // The actual full constructor uses the selected hero for the player and
+ // neutral legacy reference for the other roles. Mock only Canvas/shadow
+ // raster context and the render-only visibility installation, not rig,
+ // actor selection, spawn, materials, or movement.
+ const scene=new T.Scene(),rigParts=createMotionRig,V=(...p)=>new Vector3(...p);
+ const context=new Proxy({createRadialGradient:()=>({addColorStop(){}})},{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>(t[k]=v,true)});
+ const document={createElement:()=>({width:128,height:128,getContext:()=>context})};
+ let contactShadow,castShadow,rig;
+ const installPlayerVisibility=()=>{};
+ const {validateRoundsStaff,disposeUnusedRounds}=await M('rounds-staff.js');
+ const bytes=fs.readFileSync(path.join(root,'public/models/rounds-staff.glb'));
+ const roundsAsset=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const from=source.indexOf('function setupPeople(legacyModel,playable,'),to=source.indexOf('function collider(',from);
+ assert(from>=0&&to>from,'production actor construction changed; reconnect fixture');
+ eval(source.slice(from,to)+'\nsetupPeople(gltf,playable,roundsAsset);');
+ assert.equal(doctor,playable.root,'actual runtime must mount selected playable root');
+ assert.equal(rig.root,doctor,'actual rig must use selected playable root');
+ assert.equal(npcs.length,4,'all four original NPC roles required');
+ const mats=x=>{let names=new Set();x.traverse(o=>{if(o.isSkinnedMesh)names.add(o.material.name)});return names};
+ const actual=measureIdentity(doctor);assert(actual.joints===80&&actual.vertices===13031&&actual.coatVertices>500,'actual Rocketbox hero mounted');
+ for(const [name,deskX,deskZ] of [['reception',-5.4,-5.45],['nurse',9.8,-6.73]]){
+   const n=npcs.find(x=>x.staffRole===name);assert(n?.stationary,'missing legacy desk '+name);
+   const staff=n.rig.root,names=mats(staff);assert(names.has('White lab cotton')&&!names.has('Hero white tailored cotton')&&!names.has('Rounds navy clinic cotton'),'actual legacy desk identity '+name);
+   const a={root:staff,rig:n.rig,role:name};
+   if(process.argv.includes('--normalize-clone'))staff.rotation.set(0,0,0);
+   if(invert)staff.rotation.y+=Math.PI;
+   updateMotionRig(a.rig,0,1/60,{style:'staff'});
+   const h=anatomy(a),target=new Vector3(deskX-staff.position.x,0,deskZ-staff.position.z).normalize(),dot=h.face.dot(target);
+   report.push({label:'desk '+name,samples:1,faceToPhysicalWorktop:dot,pass:dot>.8});
+ }
+ npcs=npcs.filter(n=>n.outdoor);
+ assert.equal(npcs.length,2,'both outdoor roles required');
+ for(const n of npcs){
+  const role=n.behavior.role,staff=n.rig.root,expected=role==='rounds'?'rounds-staff':'legacy-doctor',names=mats(staff);
+  assert.equal(n.modelVariant,expected,'actual outdoor selection must not silently fall back');
+  assert.equal(names.has('Rounds navy clinic cotton'),role==='rounds');
+  assert.equal(names.has('White lab cotton'),role!=='rounds');
+  assert(!names.has('Hero white tailored cotton'),'hero must not leak into NPC');
+  assert(Math.abs(staff.scale.x-(role==='rounds'?.94:.98))<1e-6);
+  if(process.argv.includes('--normalize-clone'))staff.rotation.set(0,n.behavior.yaw,0);
+  n.a={root:staff,rig:n.rig,role};n.frames=[];
+  console.log('Runtime model',role,n.modelVariant,staff.rotation.toArray(),anatomy(n.a).face.toArray());
+ }
+}else{
 // Match actual setupPeople ordering: the *same already-rotated player*
 // is cloned, not a neutral GLB actor. Three quaternion→Euler decomposition
 // can represent pi yaw as simultaneous pi X/Z; assigning only .y is unsafe.
-const doctor=gltf.scene;doctor.position.set(0,.08,9.8);
+doctor=gltf.scene;doctor.position.set(0,.08,9.8);
 const doctorPose=source.match(/doctor\.position\.copy\(pos\);([^;]+);(?:rig=rigParts\(doctor\))/);
 if(!doctorPose)throw Error('Runtime player setup changed; update independent fixture explicitly');
 eval(doctorPose[1]);createMotionRig(doctor);
@@ -144,6 +197,7 @@ for(const role of Object.keys(STAFF_ROLES)){
  npcs.push({outdoor:true,behavior,rig:a.rig,a,frames:[]});
 }
 }
+}
 eval(setup+'\nsetupPhysics(); setupNpcPhysics();');const moveNpc=eval(setup+'\nmoveNpc');
 const dt=1/60;
 for(let i=0;i<180*60;i++){
@@ -154,5 +208,5 @@ for(let i=0;i<180*60;i++){
  }
 }
 for(const n of npcs)record('staff '+n.behavior.role,n.frames);
-console.log(JSON.stringify({root,invertVisual:invert,invertRoundsVisual:invertRounds,report},null,2));
+console.log(JSON.stringify({root,invertVisual:invert,invertRoundsVisual:invertRounds,invertPlayerVisual:invertPlayer,report},null,2));
 if(report.some(r=>!r.pass))process.exitCode=1;

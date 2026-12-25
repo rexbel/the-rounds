@@ -929,9 +929,9 @@ visible projections 12
   "fieldSHA": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8"
 }
 Optional Golden Entrance art unavailable Error: expected optional missing
-    at Object.loadAsync (file://<local-checkout>:6:65)
-    at loadGoldenDetails (file://<local-checkout>:11:206)
-    at file://<local-checkout>:6:20
+    at Object.loadAsync (<checkout>/test-golden-lighting.mjs:6:65)
+    at loadGoldenDetails (<checkout>/golden-lighting.js:11:206)
+    at <checkout>/test-golden-lighting.mjs:6:20
 Unexpected Golden Entrance visual; original canopy retained
 Golden Entrance optional-art success/missing/deadline/disposal passed
 Actual Golden Entrance mesh passes runtime role/bounds/material guard
@@ -952,7 +952,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
 Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>",
   "invertVisual": false,
   "invertRoundsVisual": false,
   "report": [
@@ -1153,7 +1153,7 @@ using deprecated parameters for the initialization function; pass a single objec
 
 === actual skinned feet / acceleration transitions PASS ===
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>",
   "reports": [
     {
       "speed": 0.35,
@@ -1286,7 +1286,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
 Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>",
   "invertVisual": true,
   "invertRoundsVisual": false,
   "report": [
@@ -1434,7 +1434,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
 Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>",
   "invertVisual": false,
   "invertRoundsVisual": true,
   "report": [
@@ -1576,7 +1576,7 @@ using deprecated parameters for the initialization function; pass a single objec
 
 === independent B1 entry, map and kiosk mutation controls PASS ===
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>",
   "reports": [
     {
       "name": "Entry fail-closed missing resource and unknown ID",

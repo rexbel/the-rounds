@@ -43,7 +43,7 @@ The [MIT source license](https://github.com/brunosimon/folio-2025/blob/70764a947
 
 ## 4. Acceptance criteria and evidence
 
-A3 is the reference: [private preview]((owner-only preview omitted)), tested 34.7m no backward movement, all 14 anatomical scenarios and 13 native workflows, approximately 60 renderer submissions/s on Mac mini High. Do **not** trade this for prettier assets.
+A3 is the reference: the owner-only preview, tested 34.7m no backward movement, all 14 anatomical scenarios and 13 native workflows, approximately 60 renderer submissions/s on Mac mini High. Do **not** trade this for prettier assets.
 
 1. **Visual design gate:** first review a proposed arrival three-quarter composition, physical directory and representative room/character silhouettes; after implementation capture same framing, compare agreed visual references, inspect near and far camera angles, desktop and 390px mobile. No arbitrary fidelity percentage. Actual recipient should recognize entrance and next action without instructions.
 2. **Interaction:** Start/click/keyboard/touch/reduced/skip; truthful loading and error fallback; explicit accessible direct résumé; no forced cinematic; map has live location/heading, one contextual prompt, sensible focus restoration, legible 390px, touch and screen-reader alternatives. Kiosk does not obstruct gameplay or hide the avatar.

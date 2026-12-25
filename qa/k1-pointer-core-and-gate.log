@@ -636,7 +636,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime clone rounds [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8604271971637045, 0, -0.5095733886115048 ]
 Runtime clone consultant [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>/.sites-checkout",
   "invertVisual": false,
   "report": [
     {
@@ -836,7 +836,7 @@ using deprecated parameters for the initialization function; pass a single objec
 
 === actual skinned feet / acceleration transitions PASS ===
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>/.sites-checkout",
   "reports": [
     {
       "speed": 0.35,
@@ -969,7 +969,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime clone rounds [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8604271971637045, 0, -0.5095733886115048 ]
 Runtime clone consultant [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>/.sites-checkout",
   "invertVisual": true,
   "report": [
     {
@@ -1110,7 +1110,7 @@ using deprecated parameters for the initialization function; pass a single objec
 
 === independent B1 entry, map and kiosk mutation controls PASS ===
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>/.sites-checkout",
   "reports": [
     {
       "name": "Entry fail-closed missing resource and unknown ID",

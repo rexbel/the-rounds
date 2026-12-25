@@ -124,3 +124,24 @@ The original concept remains the visual target. This isolated stage adds origina
 The human art-direction rubric moved from 49 to 60 points. This is a subjective directional comparison, not percent similarity or the original 90% target. The existing playable hero is unchanged. Rebuild using `npm ci && npm test && npm run build`; replay the complete positive gate with `gzip -dc qa/evidence/native-golden-final.json.gz >/tmp/golden-motion.json` and `npm run qa:golden-release -- /tmp/golden-motion.json`. The same-hash actual fallback `npm run qa:golden-release -- /tmp/golden-motion.json qa/golden-native-fallback-identity.json` must fail.
 
 No production release, hosting or merge is implied by this source archive.
+
+## Authored clinician · Accepted Rocketbox source archive
+
+![Actual native clinician matched body comparison](docs/screenshots/rocketbox-matched-body.png)
+
+![Actual native Rocketbox courtyard](docs/screenshots/rocketbox-game.png)
+
+### Historical playable-doctor prerequisite / fallback
+
+The improved anatomy is now applied specifically to the white coat avatar and introduction, not the navy rounds clinician's face. Original legacy source remains neutral for all other staff; all Golden Entrance art and gameplay remain intact. [Warm actual comparison](docs/screenshots/hero-compare-warm.png) · [Actual matched intro and game views](docs/screenshots/hero-compare-intro-game-back.png) · [Runtime and native validation](docs/playable-doctor-runtime.md) · [Editable anatomy and art provenance](assets/playable-doctor-notes.md). Reproduce with npm test/build and the current `qa:hero-release` gate; older Golden and B2 recorded proofs are historical, not current release authorization.
+### Authored clinician (Rocketbox)
+
+This isolated visual iteration adopts Microsoft Rocketbox's professionally authored medical geometry (MIT, pinned upstream commit) rather than trying to refine primitive body lofts. The white coat, more natural arms and legs, and actual V-neck scrub chest are combined with the approved original face/groom and generic badge. Existing playable doctor remains a same-journey fallback; legacy desk and consultant, navy rounds clinician, architecture, kiosk and Golden Entrance assets are retained. The full 80-joint rig is animated by a specific skin-contact-aware adapter. It is not the legacy 13-joint rig.
+
+[Source and editable model/rebuild](assets/rocketbox/README.md) · [Runtime integration](docs/rocketbox-hero-runtime.md) · [Release evidence](docs/rocketbox-release.md). The combined gate `npm run qa:rocketbox-release -- <native-trace.json>` requires real mounted new identity in both views, source-bound physical motion, and all 48 workflow checks. Historical `qa:hero-release` remains documentation for the previous iteration, not a release authorization for this one.
+
+[Local Blender / Metal art production workflow and actual benchmark](docs/local-art-pipeline.md): how the model and environment asset strategy changed, what failed, and how to recreate the verified 4.79× warm fixed-scene rendering comparison.
+
+Fresh checkout: `npm ci && npm test && npm run build`. Verify the actual accepted native telemetry with `gzip -dc qa/evidence/rocketbox-native-motion-telemetry.json.gz > /tmp/rocketbox-native-motion.json` and `npm run qa:rocketbox-release -- /tmp/rocketbox-native-motion.json`. Prior premium playable model is included for explicit fallback and historical reproducibility, not as a separate accepted release. This source archive is not a deployment or stable promotion.
+
+Public archive editable Blender filepath metadata was neutralized without altering geometry, rig, packed textures, GLBs or runtime. See [native Blender semantic verification](qa/archive-blender-verification/README.md).

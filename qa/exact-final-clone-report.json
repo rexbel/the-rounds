@@ -5,7 +5,7 @@ Bind anatomical directions [ 0, 0, 1 ] [
 Runtime clone rounds [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8604271971637045, 0, -0.5095733886115048 ]
 Runtime clone consultant [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
 {
-  "root": "<local-checkout>",
+  "root": "<checkout>",
   "invertVisual": false,
   "report": [
     {

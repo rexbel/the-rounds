@@ -1,5 +1,5 @@
 {
-  "dir": "<local-checkout>",
+  "dir": "<checkout>",
   "reports": [
     {
       "name": "Entry fail-closed missing resource and unknown ID",
