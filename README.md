@@ -4,7 +4,7 @@
 
 ![Actual public campus and authored clinician](docs/screenshots/phase-public-experience-campus.png)
 
-*Actual 1440 × 810 native WebGL canvas capture of this public edition, with the campus directory and autumn oak canopy. The navigation HTML is not included in this canvas capture.*
+*Historical actual 1440 × 810 native WebGL canvas capture of the preceding public desktop edition, with the campus directory and autumn oak canopy. The navigation HTML is not included in this canvas capture.*
 
 [Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
