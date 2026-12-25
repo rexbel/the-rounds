@@ -8,7 +8,7 @@
     "build": "vite build",
     "dev": "vite --host 0.0.0.0",
     "qa:motion": "node qa/release-check.mjs",
-    "test:core": "node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs && node test-player-motion.mjs && node test-locomotion.mjs && node test-guided-motion.mjs && node test-npc-behavior.mjs && node test-b1.mjs && node test-b1-assets.mjs && node test-k1-directory.mjs && node test-k1-pointer.mjs",
+    "test:core": "node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs && node test-player-motion.mjs && node test-locomotion.mjs && node test-guided-motion.mjs && node test-npc-behavior.mjs && node test-b1.mjs && node test-b1-assets.mjs && node test-k1-directory.mjs && node test-k1-pointer.mjs && node test-b21-assets.mjs && node test-rounds-staff.mjs --require-asset",
     "qa:live": "node qa/verify-native.mjs"
   },
   "keywords": [],

@@ -8,7 +8,8 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const root=path.resolve(process.argv.slice(2).find(a=>a.startsWith('/'))||'../rounds-phase-a2-candidate');
 const M=p=>import(pathToFileURL(path.join(root,p)).href);
-const {Vector3}=await M('node_modules/three/build/three.module.js');
+const T=await M('node_modules/three/build/three.module.js');
+const {Vector3}=T;
 const {GLTFLoader}=await M('node_modules/three/examples/jsm/loaders/GLTFLoader.js');
 const {clone}=await M('node_modules/three/examples/jsm/utils/SkeletonUtils.js');
 const {createMotionRig,updateMotionRig}=await M('locomotion.js');
@@ -38,11 +39,12 @@ function anatomy(a){
 }
 const bind=anatomy(actor());console.log('Bind anatomical directions',bind.face.toArray(),bind.toes.map(v=>v.toArray()));
 assert(bind.toes.every(v=>v.dot(bind.face)>.85),'GLB anatomical foot and face disagree');
-const invert=process.argv.includes('--invert-visual');
+const invert=process.argv.includes('--invert-visual'),invertRounds=process.argv.includes('--invert-rounds-visual');
 function measure(a,delta){
- if(invert){a.root.rotation.y+=Math.PI;a.root.updateMatrixWorld(true);}
+ const invertThis=invert||(invertRounds&&a.role==='rounds');
+ if(invertThis){a.root.rotation.y+=Math.PI;a.root.updateMatrixWorld(true);}
  const d=anatomy(a),v=flatten(delta.clone()),values={face:d.face.dot(v),feet:d.toes.map(q=>q.dot(v))};
- if(invert){a.root.rotation.y-=Math.PI;a.root.updateMatrixWorld(true);}
+ if(invertThis){a.root.rotation.y-=Math.PI;a.root.updateMatrixWorld(true);}
  return values;
 }
 const report=[];
@@ -99,6 +101,35 @@ for(const [name,variable,deskX,deskZ] of [['reception','npc',-5.4,-5.45],['nurse
  const h=anatomy(a),target=new Vector3(deskX-staff.position.x,0,deskZ-staff.position.z).normalize(),dot=h.face.dot(target);
  report.push({label:'desk '+name,samples:1,faceToPhysicalWorktop:dot,pass:dot>.8});
 }
+// Execute the production outdoor actor construction (not a neutral substitute
+// clone). In B2 the optional GLB must be the actual validated model, not the
+// fallback. The only stubs are a local scene and a harmless shadow geometry.
+if(fs.existsSync(path.join(root,'rounds-staff.js'))){
+ const {validateRoundsStaff,disposeUnusedRounds}=await M('rounds-staff.js');
+ const bytes=fs.readFileSync(path.join(root,'public/models/rounds-staff.glb'));
+ const roundsAsset=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const heroNeutral=await new GLTFLoader().parseAsync(asset.buffer.slice(asset.byteOffset,asset.byteOffset+asset.byteLength),'');
+ const valid=validateRoundsStaff(roundsAsset.scene,heroNeutral.scene);assert(valid.ok,'actual new rounds asset failed runtime validation: '+valid.reason);
+ let roundsCandidate=roundsAsset.scene;
+ const scene=new T.Scene(),contactShadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial()),rigParts=createMotionRig;
+ const from=source.indexOf('function addOutdoorStaff('),to=source.indexOf('installPlayerVisibility(doctor);',from);
+ assert(from>=0&&to>from,'Runtime NPC initialization changed; reconnect fixture to actual construction');
+ const outdoor=source.slice(from,to);
+ assert(outdoor.includes("addOutdoorStaff('rounds'")&&outdoor.includes("addOutdoorStaff('consultant'"),'Missing actual role construction');
+ eval(outdoor);
+ assert(npcs.length===2,'expected exactly two outdoor roles');
+ for(const n of npcs){
+  const role=n.behavior.role,staff=n.rig.root,expected=role==='rounds'?'rounds-staff':'legacy-doctor';
+  assert.equal(n.modelVariant,expected,'model variant must not silently fall back');
+  const names=new Set();staff.traverse(o=>{if(o.isSkinnedMesh)names.add(o.material.name);});
+  assert.equal(names.has('Rounds navy clinic cotton'),role==='rounds','verify actual distinctive skinned jacket, not variant label alone');
+  assert.equal(names.has('White lab cotton'),role!=='rounds','verify retained actual consultant');
+  assert(Math.abs(staff.scale.x-(role==='rounds'?.94:.98))<1e-6,'actual production actor scale changed');
+  if(process.argv.includes('--normalize-clone'))staff.rotation.set(0,n.behavior.yaw,0);
+  n.a={root:staff,rig:n.rig,role};n.frames=[];
+  console.log('Runtime model',role,n.modelVariant,staff.rotation.toArray(),anatomy(n.a).face.toArray());
+ }
+}else{
 const buildStaff=source.match(/const staff=clone\(doctor\);staff\.scale\.multiplyScalar\(scale\);/);
 const orientStaff=source.match(/staff\.position\.set\(behavior\.x,\.08,behavior\.z\);([^;]+);scene\.add\(staff\);/);
 if(!buildStaff||!orientStaff)throw Error('Runtime NPC initialization changed; update independent fixture explicitly');
@@ -112,6 +143,7 @@ for(const role of Object.keys(STAFF_ROLES)){
  console.log('Runtime clone',role,staff.rotation.toArray(),anatomy(a).face.toArray());
  npcs.push({outdoor:true,behavior,rig:a.rig,a,frames:[]});
 }
+}
 eval(setup+'\nsetupPhysics(); setupNpcPhysics();');const moveNpc=eval(setup+'\nmoveNpc');
 const dt=1/60;
 for(let i=0;i<180*60;i++){
@@ -122,5 +154,5 @@ for(let i=0;i<180*60;i++){
  }
 }
 for(const n of npcs)record('staff '+n.behavior.role,n.frames);
-console.log(JSON.stringify({root,invertVisual:invert,report},null,2));
+console.log(JSON.stringify({root,invertVisual:invert,invertRoundsVisual:invertRounds,report},null,2));
 if(report.some(r=>!r.pass))process.exitCode=1;

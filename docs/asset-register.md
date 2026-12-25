@@ -22,3 +22,7 @@ Before adding any motion data, capture, texture, artwork, or model, record its s
 ## B1/K1 modular additions
 
 Original authored bluestone platform, bronze directory, lamp, bench and planter geometry are retained in `assets/b1-arrival.blend`, `assets/b1-directory.blend` and `assets/build_b1_arrival.py`. See [the B1 asset notes](../assets/b1-arrival-notes.md) for the exact regeneration commands, marker transforms, and unchanged reused directory mesh identity. The runtime map graphics and lettering are original; screenshot evidence uses this projects synthetic scene, not third-party art. No new outside asset or reuse license is introduced.
+
+## B2.1 clinician asset
+
+The fitted head and hand subset uses the explicitly CC0 [pinned MakeHuman MPFB core OBJ](https://raw.githubusercontent.com/makehumancommunity/mpfb2/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data/3dobjs/base.obj), SHA256 `8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c`, reverified against the upstream asset license header. Original authored clothing, rig, packed textures and shoes remain project assets. See [B2.1 asset provenance and rebuild](../assets/rounds-staff-notes.md); no MPFB application source, real person likeness or 3D.sk assets included.

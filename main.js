@@ -6,6 +6,7 @@ import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import RAPIER from '@dimforge/rapier3d-compat';
 import {cameraCandidate,keepCameraClear,clearDistance} from './camera-rig.js';
+import {loadOptionalRoundsStaff,validateRoundsStaff,disposeUnusedRounds} from './rounds-staff.js';
 import {DirectoryFlow} from './directory-flow.js';
 import {EntryState,createEntryScene} from './entry-experience.js';
 import {DIRECTORY,createDirectoryCanvas,drawDirectory} from './campus-map.js';
@@ -157,7 +158,7 @@ function installPlayerVisibility(root){
   const prepare=material=>{const original=material.clone();original.transparent=true;original.depthWrite=true;return original};part.material=Array.isArray(part.material)?part.material.map(prepare):prepare(part.material);part.renderOrder=100;
  }
 }
-function setupPeople(model){doctor=model.scene;scene.add(doctor);doctor.position.copy(pos);doctor.rotation.set(0,headingYaw(0,-1),0);rig=rigParts(doctor);
+function setupPeople(model,roundsAsset=null){const validation=validateRoundsStaff(roundsAsset?.scene,model.scene);let roundsCandidate=validation.ok?roundsAsset.scene:null;if(roundsAsset&&!roundsCandidate){console.warn('Optional rounds model rejected; using existing character',validation.reason);disposeUnusedRounds(roundsAsset)}doctor=model.scene;scene.add(doctor);doctor.position.copy(pos);doctor.rotation.set(0,headingYaw(0,-1),0);rig=rigParts(doctor);
  doctor.traverse(o=>{if(o.isMesh)o.castShadow=false});
  const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,7,64,64,62);g.addColorStop(0,'rgba(0,0,0,.76)');g.addColorStop(.48,'rgba(0,0,0,.46)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
  contactShadow=new T.Mesh(new T.PlaneGeometry(1.20,.94),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.86,toneMapped:false}));contactShadow.rotation.x=-Math.PI/2;contactShadow.renderOrder=6;scene.add(contactShadow);
@@ -166,14 +167,17 @@ function setupPeople(model){doctor=model.scene;scene.add(doctor);doctor.position
  let npc=clone(doctor);npc.position.set(-5.6,.08,-6.55);npc.scale.multiplyScalar(.965);npc.traverse(o=>{if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x9e725b)}if(o.isMesh&&/white lab/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0xe4d6bb)}});npc.rotation.set(0,headingYaw(0,1),0);scene.add(npc);let r=rigParts(npc);npcs.push({rig:r,base:V(-5.6,.08,-6.55),stationary:true,staffRole:'reception',attention:createDeskAttention(0x3151)});
  let npc2=clone(doctor);npc2.traverse(o=>{if(o.isMesh&&/white lab|lab coat|coat cotton/i.test(o.material?.name||'')&&!o.material.map){o.material=o.material.clone();o.material.color.set(0x8bb7a9)}if(o.isMesh&&/skin warm/i.test(o.material?.name||'')){o.material=o.material.clone();o.material.color.set(0x7b4938)}});npc2.position.set(9.8,.08,-7.70);npc2.rotation.set(0,headingYaw(0,1),0);npc2.scale.multiplyScalar(.935);scene.add(npc2);npcs.push({rig:rigParts(npc2),base:V(9.8,.08,-7.70),stationary:true,staffRole:'nurse',attention:createDeskAttention(0x7653)});
  // Outdoor staff remain on the outer plaza lanes, outside all authored
- // landscape proxies and the central player/guide path. Their geometry is
- // shared with the doctor, but materials, height, and silhouettes differ.
+ // landscape proxies and the central player/guide path. Rounds optionally
+ // uses its authored standalone visual; consultant retains the legacy clone.
  function addOutdoorStaff(roleName,palette,scale){
-  const staff=clone(doctor);staff.scale.multiplyScalar(scale);
-  staff.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let key=o.material?.name||'';let tint=/white lab cotton|coat lining|coat seams/i.test(key)?palette.outer:/forest scrubs/i.test(key)?palette.scrubs:/dark teal trousers/i.test(key)?palette.trousers:/skin warm chestnut/i.test(key)?palette.skin:/skin warm shadow/i.test(key)?palette.shadow:/hair curl highlights|^hair$/i.test(key)?palette.hair:null;if(tint&&!o.material.map){o.material=o.material.clone();o.material.color.set(tint)}});
-  const behavior=createNpcBehavior(roleName);staff.position.set(behavior.x,.08,behavior.z);staff.rotation.set(0,behavior.yaw,0);scene.add(staff);
-  const staffRig=rigParts(staff),shade=new T.Mesh(contactShadow.geometry,contactShadow.material);shade.rotation.x=-Math.PI/2;shade.scale.set(.83,.83,.83);shade.position.set(staff.position.x,.10,staff.position.z);scene.add(shade);
-  npcs.push({rig:staffRig,outdoor:true,shade,behavior});
+  const behavior=createNpcBehavior(roleName);let premium=roleName==='rounds'&&!!roundsCandidate,staff=premium?roundsCandidate:clone(doctor),staffRig;
+  const prepare=()=>{staff.scale.multiplyScalar(scale);
+   if(!premium)staff.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let key=o.material?.name||'';let tint=/white lab cotton|coat lining|coat seams/i.test(key)?palette.outer:/forest scrubs/i.test(key)?palette.scrubs:/dark teal trousers/i.test(key)?palette.trousers:/skin warm chestnut/i.test(key)?palette.skin:/skin warm shadow/i.test(key)?palette.shadow:/hair curl highlights|^hair$/i.test(key)?palette.hair:null;if(tint&&!o.material.map){o.material=o.material.clone();o.material.color.set(tint)}});
+   staff.position.set(behavior.x,.08,behavior.z);staff.rotation.set(0,behavior.yaw,0);return rigParts(staff);
+  };
+  try{staffRig=prepare()}catch(error){if(!premium)throw error;console.warn('Optional rounds motion rig rejected; using existing character',error);disposeUnusedRounds(roundsAsset);roundsCandidate=null;premium=false;staff=clone(doctor);staffRig=prepare()}
+  scene.add(staff);const shade=new T.Mesh(contactShadow.geometry,contactShadow.material);shade.rotation.x=-Math.PI/2;shade.scale.set(.83,.83,.83);shade.position.set(staff.position.x,.10,staff.position.z);scene.add(shade);
+  npcs.push({rig:staffRig,outdoor:true,shade,behavior,modelVariant:premium?'rounds-staff':'legacy-doctor'});
  }
  addOutdoorStaff('rounds',{outer:0x314f66,scrubs:0x496a7e,trousers:0x253c57,skin:0xb68368,shadow:0x895740,hair:0x2a2728},.94);
  addOutdoorStaff('consultant',{outer:0xcac0b0,scrubs:0x7b6358,trousers:0x263b49,skin:0x83513a,shadow:0x5f3326,hair:0x352927},.98);
@@ -374,17 +378,22 @@ viewport.addEventListener('pointerdown',e=>{if(modal||mapFlow.active||!entry.pla
 viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;drag.moved ||= Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>6;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});
 viewport.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const tap=pointerTap(drag,e);drag=null;if(!tap||modal||mapFlow.active||!entry.playing||!ready||!directoryMesh)return;const r=viewport.getBoundingClientRect();kioskNdc.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);if(directoryPointerHit({player:pos,camera,screen:directoryMesh,scene,ndc:kioskNdc,clearDistance,raycaster:kioskRaycaster})){const trigger=interactionContext()?.kind==='directory'&&canFocus($('#action'))?$('#action'):$('#map-toggle');openMap(trigger)}});
 for(let ev of ['pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
-async function init(){try{
+async function init(){let optionalRoundsAsset=null;try{
  setupRenderer();renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failEntry('3D is unavailable. Your résumé and Enlace case are still available.')});entryView=createEntryScene(renderer);$('#loading').classList.add('has-vignette');resize();new ResizeObserver(resize).observe(viewport);requestAnimationFrame(tick);
  const loader=new GLTFLoader();
  const task=(id,promise,optional=false)=>promise.then(v=>{completeEntry(id);return v}).catch(error=>{if(!optional)throw error;console.warn('Optional visual detail unavailable',id,error);completeEntry(id);return null});
  const vignettePromise=task('vignette',loader.loadAsync('/models/b1-arrival.glb'),true).then(asset=>{if(entryView&&asset){entryView.setArt(asset.scene);entryDirty=true}return asset});
- const characterPromise=task('doctor',loader.loadAsync('/models/doctor.glb')).then(v=>{if(entryView){entryView.setDoctor(v.scene);entryDirty=true}return v});
+ const heroPromise=loader.loadAsync('/models/doctor.glb').then(v=>{if(entryView){entryView.setDoctor(v.scene);entryDirty=true}return v});
+ const staffPromise=loadOptionalRoundsStaff(loader,{onFallback:message=>console.warn(message)}).then(v=>{if(entry.phase!=='loading'){disposeUnusedRounds(v);return null}optionalRoundsAsset=v;return v});
+ // This existing character preparation check settles after the mandatory hero
+ // and optional rounds visual (bounded timeout/fallback). The intro hero is
+ // rendered as soon as its own model arrives; late staff never swaps live.
+ const characterPromise=task('doctor',Promise.all([heroPromise,staffPromise]));
  const directoryPromise=task('directory',loader.loadAsync('/models/b1-directory.glb'),true).then(v=>{if(entryView&&v){entryView.setDirectory(v.scene);entryDirty=true}return v});
- const [hospital,character,landscape,urban,directory]=await Promise.all([task('hospital',loader.loadAsync('/models/hospital.glb')),characterPromise,task('landscape',loader.loadAsync('/models/landscape.glb'),true),task('streetscape',loader.loadAsync('/models/urban-context.glb')),directoryPromise,task('physics',RAPIER.init()),vignettePromise]);
- if(entry.phase!=='loading')return;
- configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);installDirectory(directory?.scene);setupPeople(character);setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!entry.ready())throw new Error('Entry preparation is incomplete');progress('Campus ready. Begin when you are.',100);$('#begin-rounds').disabled=false;
+ const [hospital,characters,landscape,urban,directory]=await Promise.all([task('hospital',loader.loadAsync('/models/hospital.glb')),characterPromise,task('landscape',loader.loadAsync('/models/landscape.glb'),true),task('streetscape',loader.loadAsync('/models/urban-context.glb')),directoryPromise,task('physics',RAPIER.init()),vignettePromise]);
+ if(entry.phase!=='loading'){disposeUnusedRounds(optionalRoundsAsset);optionalRoundsAsset=null;return}
+ configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);installDirectory(directory?.scene);setupPeople(characters[0],characters[1]);optionalRoundsAsset=null;setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!entry.ready())throw new Error('Entry preparation is incomplete');progress('Campus ready. Begin when you are.',100);$('#begin-rounds').disabled=false;
  for(const selector of ['#motion','#entry-motion']){$(selector).setAttribute('aria-pressed',String(reduced));$(selector).textContent=reduced?'Restore motion':'Reduce motion';}
  requestAnimationFrame(()=>{if(!ready)return;setTimeout(()=>{if(ready)loadOriginalAtlases().then(()=>{if(ready)dirty=true})},50);setTimeout(()=>{if(ready)loadEveningEnvironment()},285);setTimeout(()=>{if(ready)loadCourtIrradiance().then(ok=>{if(ok&&ready){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}})},350)});
- }catch(e){console.error('Scene setup failed',e);failEntry('3D could not start. Your résumé and Enlace case are still available.')}}
+ }catch(e){disposeUnusedRounds(optionalRoundsAsset);optionalRoundsAsset=null;console.error('Scene setup failed',e);failEntry('3D could not start. Your résumé and Enlace case are still available.')}}
 init();

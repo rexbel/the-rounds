@@ -100,3 +100,15 @@ The actual campus directory screen opens the same live map from the default arri
 The [accepted Phase A3 motion baseline](docs/phase-a3-accepted.md) is preserved. B1 adds the arrival and directory experience; [design and implementation notes](docs/phase-b1-entry-and-map.md), [K1 directory rationale](docs/phase-b1-k1-directory.md) and [the corrected direct kiosk interaction](docs/k1-visible-kiosk-pointer.md) record why, what, how, actual visual evidence and validation.
 
 Fresh checkout: `npm ci && npm test && npm run build`; use `npm run dev` to explore locally. Verify archived exact native motion with `gzip -dc qa/evidence/native-k1-pointer-final.json.gz > /tmp/rounds-k1-pointer.json` and `npm run qa:live -- /tmp/rounds-k1-pointer.json`. This source archive is not a production deployment, merge or release.
+
+## Phase B2.1 · Accepted courtyard clinician source archive
+
+![Actual native before/after staff review](docs/screenshots/phase-b21-actual-before-after.png)
+
+### Phase B2.1 anatomy-first character benchmark
+
+The first moving courtyard clinician now has original role-specific art fitted from pinned CC0 MPFB core anatomy, original tailored navy clothing/footwear and packed portable PBR detail. The hero and all other actors are unchanged. The distinct model keeps the exact 13 original joints, shoe geometry and movement contract, with an independently validated optional loader that safely retains the original if the model fails.
+
+[Actual exported asset review](docs/screenshots/The_Rounds_B21_Actual_Staff_Review.png) · [Actual native courtyard screenshot](docs/screenshots/phase-b21-high-arrival.png) · [B2.1 design, provenance and native QA](docs/b2-1-rounds-staff.md) · [Editable Blender rebuild and metrics](assets/rounds-staff-notes.md). No 3D.sk data is included.
+
+Fresh checkout: `npm ci && npm test && npm run build`; native evidence replay: `gzip -dc qa/evidence/native-b21-final.json.gz > /tmp/rounds-b21-native.json` then `npm run qa:live -- /tmp/rounds-b21-native.json`. The playable hero is unchanged in this snapshot; this is source archival, not production deployment.
