@@ -56,11 +56,13 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 **Entry:** Drag the public circular stage to turn it, or use the rotate arrows and Reset view. Reduced motion snaps to the chosen orientation. The separate Campus directory button always works even when the physical map faces away. In the world: **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-![Historical titled public entry stage](docs/screenshots/phase-public-titled-entry.png)
+![Actual public interactive turntable at its initial orientation](docs/screenshots/phase-public-turntable-default.png)
 
-*Historical actual native 1440 × 810 WebGL canvas capture of the preceding titled public circular stage; the interactive turntable and clipped luminous tile seams await fresh native screenshots. The responsive HTML controls were independently inspected in native desktop and portrait; they are not part of this canvas capture.*
+![Actual public interactive turntable rotated sixty degrees](docs/screenshots/phase-public-turntable-rotated.png)
 
-[Historical circular stage before the lamp and title](docs/screenshots/phase-public-circular-entry.png) · [Historical public control-room entry](docs/screenshots/phase-public-experience-entry.png).
+*Actual matched native 1440 × 810 WebGL canvas captures of the public turntable at its initial and settled 60-degree orientations. The original clinician and directory rotate with the illuminated cyan deck, while the warm overhead ring and angled gold wordmark remain stationary. The menu and interaction controls were inspected separately in native desktop and portrait; they are not part of the canvas captures.*
+
+[Historical titled stage before rotation](docs/screenshots/phase-public-titled-entry.png) · [Historical circular stage before the lamp and title](docs/screenshots/phase-public-circular-entry.png) · [Historical public control-room entry](docs/screenshots/phase-public-experience-entry.png).
 
 ## How it works
 
