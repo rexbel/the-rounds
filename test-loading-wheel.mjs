@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {setLoadingState,createRenderPending} from './loading-wheel.js';
+const wheel={hidden:false},label={textContent:''},attributes={};
+const button={tagName:'BUTTON',dataset:{},setAttribute:(k,v)=>attributes[k]=v,querySelector:s=>s==='.loading-wheel'?wheel:label};
+setLoadingState(button,'loading','Preparing campus…');assert(button.disabled);assert.equal(attributes['aria-busy'],'true');assert(!wheel.hidden);
+setLoadingState(button,'ready','Begin rounds →');assert(!button.disabled);assert(wheel.hidden);assert.equal(attributes['aria-busy'],'false');
+setLoadingState(button,'error','Campus unavailable');assert(button.disabled);assert(wheel.hidden);
+const log=[];const pending=createRenderPending({update:(...x)=>log.push(x)});
+const first=pending.start('Preparing room');assert(pending.pending);pending.cancel();assert(!pending.pending);assert(!pending.finish(first));const next=pending.start('Opening campus');assert(!pending.finish(first));assert(pending.finish(next));assert(!pending.finish(next));assert.deepEqual(log,[['loading','Preparing room'],['cancelled',''],['loading','Opening campus'],['ready','Ready']]);
+const failed=pending.start('Preparing room');assert(pending.finish(failed,'error','Unavailable'));assert(!pending.pending);assert.deepEqual(log.at(-1),['error','Unavailable']);
+console.log('Loading wheel states, duplicate completion, cancellation, stale generation and failure: PASS');

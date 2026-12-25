@@ -1,6 +1,7 @@
 /** Independent original public exhibit rooms; direct access never moves campus player.
  * Lightweight procedural geometry, no imported art or private content. */
 import * as T from 'three';
+import {createRenderPending,setLoadingState} from './loading-wheel.js';
 export const EXTRA_FLOORS=Object.freeze([
  Object.freeze({id:'learning-lab',label:'B1 · Learning lab',title:'Learning lab',description:'A fictional workspace for investigating an evidence-linked experiment.',stations:['Review source note','Inspect test bench','Record review'],question:'A prototype passes a synthetic test but the source is incomplete. What should happen?',choices:['Promote immediately','Hold for human review'],answer:1,receipt:'Review required. A missing source cannot authorize promotion.'}),
  Object.freeze({id:'ideas-studio',label:'Roof · Ideas terrace',title:'Ideas terrace',description:'A quiet original rooftop-inspired space for prioritizing a product experiment.',stations:['Visit garden','Inspect ideas desk','Choose next step'],question:'Two fictional ideas: one has a testable user need, one has only a vague promise. Which should be explored first?',choices:['Test the concrete user need','Choose the bigger promise'],answer:0,receipt:'Start with a testable user need and measurable evidence.'})
@@ -25,11 +26,15 @@ export function populateExtraFloor(id){
  const panel=document.querySelector('#project-demo');panel.replaceChildren();
  const node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
  const view=node('div',null,'extra-room-view'),status=node('p','Select a station to explore this room.','project-disclaimer');status.setAttribute('role','status');panel.append(view,status);
- let room=null,renderer=null,camera=null,observer=null,station=0;
- function draw(){if(!renderer||!camera)return;const w=Math.max(1,Math.min(640,view.clientWidth)),h=Math.min(240,Math.round(w*.54));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(-5+station*4,5.7,7);camera.lookAt(0,.25,0);renderer.render(room.scene,camera)}
- try{room=makeScene(id);renderer=new T.WebGLRenderer({antialias:false,powerPreference:'low-power',alpha:false});renderer.setPixelRatio(.85);camera=new T.PerspectiveCamera(48,1,.1,35);view.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Original procedural room view');observer=new ResizeObserver(draw);observer.observe(view);requestAnimationFrame(draw)}
- catch{view.textContent='Illustrative room view unavailable. All stations and review controls are still available.'}
- activeCleanup=()=>{observer?.disconnect();room?.dispose();renderer?.dispose();renderer?.forceContextLoss();view.replaceChildren()};
+ let room=null,renderer=null,camera=null,observer=null,station=0,frame=null;
+ const loading=node('div',null,'room-loading');loading.setAttribute('role','status');const wheel=node('span',null,'loading-wheel');wheel.setAttribute('aria-hidden','true');loading.append(wheel,node('span','Preparing room…','loading-label'));view.append(loading);
+ const pending=createRenderPending({update:(state,label)=>{setLoadingState(loading,state,label);loading.hidden=state!=='loading';view.setAttribute('aria-busy',String(state==='loading'));}});let token=pending.start('Preparing room…');
+ function unavailable(){pending.finish(token,'error','Room view unavailable');observer?.disconnect();room?.dispose();renderer?.dispose();renderer?.forceContextLoss();room=null;renderer=null;view.textContent='Illustrative room view unavailable. All stations and review controls are still available.'}
+ function draw(){if(!renderer||!camera)return;try{const w=Math.max(1,Math.min(640,view.clientWidth)),h=Math.min(240,Math.round(w*.54));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(-5+station*4,5.7,7);camera.lookAt(0,.25,0);renderer.render(room.scene,camera);pending.finish(token); }catch{unavailable()}}
+ // The sheet first opens with a real pending first-render operation. Schedule
+ // construction after the pending sheet has had one paint opportunity, without a timed delay.
+ frame=requestAnimationFrame(()=>{if(!pending.pending)return;frame=requestAnimationFrame(()=>{frame=null;if(!pending.pending)return;try{room=makeScene(id);renderer=new T.WebGLRenderer({antialias:false,powerPreference:'low-power',alpha:false});renderer.setPixelRatio(.85);camera=new T.PerspectiveCamera(48,1,.1,35);view.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Original procedural room view');observer=new ResizeObserver(draw);observer.observe(view);draw()}catch{unavailable()}})});
+ activeCleanup=()=>{pending.cancel();if(frame!==null)cancelAnimationFrame(frame);observer?.disconnect();room?.dispose();renderer?.dispose();renderer?.forceContextLoss();renderer=null;view.replaceChildren()};
  const stations=node('div',null,'extra-room-stations');f.stations.forEach((label,i)=>{const b=node('button',label);b.type='button';b.onclick=()=>{station=i;status.textContent='Station '+(i+1)+': '+label+'. Direct room exploration only.';draw()};stations.append(b)});panel.append(stations,node('h3','Local review'),node('p',f.question));
  const out=node('div',null,'result');out.setAttribute('role','status');f.choices.forEach((choice,i)=>{const b=node('button',choice);b.type='button';b.onclick=()=>{out.textContent=checkFloorChoice(id,i)?f.receipt:'Try again: choose the evidence-linked, reviewable option.'};panel.append(b)});panel.append(out);return true
 }
