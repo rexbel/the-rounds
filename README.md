@@ -54,11 +54,11 @@ npm run dev
 
 Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. This edition builds upon the completed campus and preserved D1b/D2 material refinements. The current runtime adds an original circular-stage introduction, purposeful staff behavior, physical entrance leaves, optional licensed oak/seating geometry and local fictional exercises. Earlier checkpoints remain in the history below.
 
-**Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
+**Entry:** Drag the public circular stage to turn it, or use the rotate arrows and Reset view. Reduced motion snaps to the chosen orientation. The separate Campus directory button always works even when the physical map faces away. In the world: **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-![Actual titled public entry stage](docs/screenshots/phase-public-titled-entry.png)
+![Historical titled public entry stage](docs/screenshots/phase-public-titled-entry.png)
 
-*Actual native 1440 × 810 WebGL canvas capture of the public circular stage, warm overhead ring, single-line tracked gold title, public clinician and directory. The responsive HTML controls were independently inspected in native desktop and portrait; they are not part of this canvas capture.*
+*Historical actual native 1440 × 810 WebGL canvas capture of the preceding titled public circular stage; the interactive turntable and clipped luminous tile seams await fresh native screenshots. The responsive HTML controls were independently inspected in native desktop and portrait; they are not part of this canvas capture.*
 
 [Historical circular stage before the lamp and title](docs/screenshots/phase-public-circular-entry.png) · [Historical public control-room entry](docs/screenshots/phase-public-experience-entry.png).
 
