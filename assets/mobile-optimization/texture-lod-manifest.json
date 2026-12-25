@@ -1,0 +1,175 @@
+[
+  {
+    "source": "public/models/hospital-completed-campus.glb",
+    "output": "public/models/mobile/hospital-completed-campus.glb",
+    "source_sha256": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+    "output_sha256": "89aac8c5652e3cf137be3075644167554a5d1355d2f03599e6f7bd0919a06ed4",
+    "source_bytes": 8713580,
+    "output_bytes": 8034264,
+    "textures": [
+      {
+        "view": 276,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 233144,
+        "bytes_after": 72859
+      },
+      {
+        "view": 277,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 43227,
+        "bytes_after": 16981
+      },
+      {
+        "view": 282,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 640639,
+        "bytes_after": 197412
+      },
+      {
+        "view": 283,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 88653,
+        "bytes_after": 39098
+      }
+    ]
+  },
+  {
+    "source": "public/models/playable-doctor-rocketbox.glb",
+    "output": "public/models/mobile/playable-doctor-rocketbox.glb",
+    "source_sha256": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+    "output_sha256": "2d1d9ce355a6e4abfd5d9a362a7ce3e778200481354b7ac00d334918ba40017e",
+    "source_bytes": 1718748,
+    "output_bytes": 1257308,
+    "textures": [
+      {
+        "view": 97,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 159031,
+        "bytes_after": 41056
+      },
+      {
+        "view": 98,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 156078,
+        "bytes_after": 42873
+      },
+      {
+        "view": 105,
+        "before": [
+          1024,
+          256
+        ],
+        "after": [
+          512,
+          128
+        ],
+        "bytes_before": 11227,
+        "bytes_after": 2973
+      },
+      {
+        "view": 106,
+        "before": [
+          1024,
+          256
+        ],
+        "after": [
+          512,
+          128
+        ],
+        "bytes_before": 24572,
+        "bytes_after": 7048
+      },
+      {
+        "view": 134,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 146550,
+        "bytes_after": 38936
+      },
+      {
+        "view": 135,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 132463,
+        "bytes_after": 35622
+      }
+    ]
+  },
+  {
+    "source": "public/models/landscape.glb",
+    "output": "public/models/mobile/landscape.glb",
+    "source_sha256": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+    "output_sha256": "e36bb2e7fb6545e858fda6a9b5ff0a76717d4475e6401fb9d9954303fae77ef3",
+    "source_bytes": 1928084,
+    "output_bytes": 1598116,
+    "textures": [
+      {
+        "view": 23,
+        "before": [
+          1024,
+          1024
+        ],
+        "after": [
+          512,
+          512
+        ],
+        "bytes_before": 453316,
+        "bytes_after": 123354
+      }
+    ]
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "path": "public/environment/court-irradiance.png",
+    "bytes": 196052,
+    "sha256": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+    "provenance": "Original geometry-derived baked irradiance."
+  },
+  {
+    "path": "public/environment/d2-slate-scan.png",
+    "bytes": 1001381,
+    "sha256": "15ff092b70203dad10e013d440929541a3679370246831632544011bfe2a6e9e",
+    "provenance": "Poly Haven slate_floor CC0 derivative. assets/d2/README.md."
+  },
+  {
+    "path": "public/environment/golden-slate-albedo.webp",
+    "bytes": 118630,
+    "sha256": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+    "provenance": "Original seeded/generated slate material."
+  },
+  {
+    "path": "public/environment/golden-slate-detail.png",
+    "bytes": 397554,
+    "sha256": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+    "provenance": "Original seeded/generated slate data material."
+  },
+  {
+    "path": "public/environment/material-atlas.webp",
+    "bytes": 458468,
+    "sha256": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+    "provenance": "Original generated stone/brick/walnut atlas."
+  },
+  {
+    "path": "public/environment/modern_evening_street_1k.hdr",
+    "bytes": 1651202,
+    "sha256": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+    "provenance": "Poly Haven Modern Evening Street, Grzegorz Wronkowski, CC0."
+  },
+  {
+    "path": "public/environment/tree-bark.webp",
+    "bytes": 589454,
+    "sha256": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955",
+    "provenance": "Original generated bark atlas."
+  },
+  {
+    "path": "public/environment/window-atlas.webp",
+    "bytes": 90198,
+    "sha256": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+    "provenance": "Original generated window atlas."
+  },
+  {
+    "path": "public/models/b1-arrival.glb",
+    "bytes": 796796,
+    "sha256": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+    "provenance": "Original authored intro stage. assets/b1-arrival-notes.md."
+  },
+  {
+    "path": "public/models/b1-directory.glb",
+    "bytes": 293172,
+    "sha256": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+    "provenance": "Original authored bronze directory. assets/b1-arrival-notes.md."
+  },
+  {
+    "path": "public/models/d3d-planter-oak.glb",
+    "bytes": 2415184,
+    "sha256": "ab4171610e9f3f0c74ba246ee59a227377af2f73d232be63525b3b8f58b9af6a",
+    "provenance": "Adapted LOLIPOP Oak trees pack, CC BY 4.0; conventional use, NoAI honored. assets/public-art-provenance/README.md."
+  },
+  {
+    "path": "public/models/d3e-courtyard-oaks.glb",
+    "bytes": 3906892,
+    "sha256": "f5575dea9c5b3a0bb7599b8e8c78815581be2a61d9d17f5fa733e41cecb6beb0",
+    "provenance": "Adapted LOLIPOP Oak trees pack, CC BY 4.0; conventional use, NoAI honored. assets/public-art-provenance/README.md."
+  },
+  {
+    "path": "public/models/d4-reception-seating.glb",
+    "bytes": 2698528,
+    "sha256": "d11159a3f8c01372eda75c342cf4338be0fc5530716077c923fff6dadb36fffb",
+    "provenance": "Adapted Poly Haven modern_arm_chair_01 Vibrant Nordic, CC0. assets/public-art-provenance/README.md."
+  },
+  {
+    "path": "public/models/doctor.glb",
+    "bytes": 1567088,
+    "sha256": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+    "provenance": "Original authored baseline clinician and original bundled textures."
+  },
+  {
+    "path": "public/models/golden-entrance-details.glb",
+    "bytes": 1057452,
+    "sha256": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+    "provenance": "Original authored geometry. assets/golden-entrance-notes.md."
+  },
+  {
+    "path": "public/models/hospital-completed-campus.glb",
+    "bytes": 8713580,
+    "sha256": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+    "provenance": "Original project geometry plus CC0 Grab3D hospital bed and ambientCG fabric. assets/campus-completion/source-provenance.json."
+  },
+  {
+    "path": "public/models/hospital.glb",
+    "bytes": 6326304,
+    "sha256": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+    "provenance": "Original authored hospital procedural geometry, project materials."
+  },
+  {
+    "path": "public/models/landscape.glb",
+    "bytes": 1928084,
+    "sha256": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+    "provenance": "Original authored landscape and original generated botanical atlas."
+  },
+  {
+    "path": "public/models/mobile/hospital-completed-campus.glb",
+    "bytes": 8034264,
+    "sha256": "89aac8c5652e3cf137be3075644167554a5d1355d2f03599e6f7bd0919a06ed4",
+    "provenance": "Original project geometry plus CC0 Grab3D hospital bed and ambientCG fabric. assets/campus-completion/source-provenance.json. Texture-only mobile derivative; inherits source terms."
+  },
+  {
+    "path": "public/models/mobile/landscape.glb",
+    "bytes": 1598116,
+    "sha256": "e36bb2e7fb6545e858fda6a9b5ff0a76717d4475e6401fb9d9954303fae77ef3",
+    "provenance": "Original authored landscape and original generated botanical atlas. Texture-only mobile derivative; inherits source terms."
+  },
+  {
+    "path": "public/models/mobile/playable-doctor-rocketbox.glb",
+    "bytes": 1257308,
+    "sha256": "2d1d9ce355a6e4abfd5d9a362a7ce3e778200481354b7ac00d334918ba40017e",
+    "provenance": "Microsoft Rocketbox MIT pinned donor + original/CC0 anatomy, original adaptation. assets/rocketbox/LICENSE.md and README.md. Texture-only mobile derivative; inherits source terms."
+  },
+  {
+    "path": "public/models/playable-doctor-rocketbox.glb",
+    "bytes": 1718748,
+    "sha256": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+    "provenance": "Microsoft Rocketbox MIT pinned donor + original/CC0 anatomy, original adaptation. assets/rocketbox/LICENSE.md and README.md."
+  },
+  {
+    "path": "public/models/playable-doctor.glb",
+    "bytes": 1768420,
+    "sha256": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+    "provenance": "Authored model; CC0 MakeHuman MPFB adapted anatomy. assets/rounds-staff-notes.md."
+  },
+  {
+    "path": "public/models/rounds-staff.glb",
+    "bytes": 1642316,
+    "sha256": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+    "provenance": "Original authored staff and CC0 MakeHuman MPFB adapted anatomy. assets/rounds-staff-notes.md."
+  },
+  {
+    "path": "public/models/urban-context.glb",
+    "bytes": 732824,
+    "sha256": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+    "provenance": "Original authored procedural urban context."
+  }
+]

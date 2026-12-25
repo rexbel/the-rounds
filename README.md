@@ -10,6 +10,9 @@
 
 ## Public experience
 
+[Mobile public edition: budgets, provenance, security and verification](docs/public-mobile-release.md). B1 Learning Lab and Rooftop Ideas Terrace are original direct room views, not physical campus routes. Department signals are collected only through explicit physical exhibit interaction.
+
+
 The public edition deliberately uses an original unbranded illuminated circular stage, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
 
 [Public implementation, provenance and verification](docs/public-experience.md)
@@ -52,7 +55,7 @@ npm run build
 npm run dev
 ```
 
-Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. This edition builds upon the completed campus and preserved D1b/D2 material refinements. The current runtime adds an original circular-stage introduction, purposeful staff behavior, physical entrance leaves, optional licensed oak/seating geometry and local fictional exercises. Earlier checkpoints remain in the history below.
+For local development only, open the loopback URL Vite prints. Do not expose the development server publicly. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. This edition builds upon the completed campus and preserved D1b/D2 material refinements. The current runtime adds an original circular-stage introduction, purposeful staff behavior, physical entrance leaves, optional licensed oak/seating geometry and local fictional exercises. Earlier checkpoints remain in the history below.
 
 **Entry:** Drag the public circular stage to turn it, or use the rotate arrows and Reset view. Reduced motion snaps to the chosen orientation. The separate Campus directory button always works even when the physical map faces away. In the world: **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
@@ -60,7 +63,7 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 ![Actual public interactive turntable rotated sixty degrees](docs/screenshots/phase-public-turntable-rotated.png)
 
-*Actual matched native 1440 × 810 WebGL canvas captures of the public turntable at its initial and settled 60-degree orientations. The original clinician and directory rotate with the illuminated cyan deck, while the warm overhead ring and angled gold wordmark remain stationary. The menu and interaction controls were inspected separately in native desktop and portrait; they are not part of the canvas captures.*
+*Historical actual matched native 1440 × 810 WebGL canvas captures of the preceding public turntable at its initial and settled 60-degree orientations. The original clinician and directory rotate with the illuminated cyan deck, while the warm overhead ring and angled gold wordmark remain stationary. The menu and interaction controls were inspected separately in native desktop and portrait; they are not part of the canvas captures.*
 
 [Historical titled stage before rotation](docs/screenshots/phase-public-titled-entry.png) · [Historical circular stage before the lamp and title](docs/screenshots/phase-public-circular-entry.png) · [Historical public control-room entry](docs/screenshots/phase-public-experience-entry.png).
 
