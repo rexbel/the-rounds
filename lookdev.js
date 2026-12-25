@@ -7,7 +7,36 @@ import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {originalSurface,materialAtlasReady,enhanceFacadeWindow} from './surface-atlas.js';
 import {courtIrradiance,courtIrradianceReady} from './court-lighting.js';
-import {goldenSlate,goldenSlateReady} from './golden-lighting.js';
+import {goldenSlate,goldenSlateReady,d2Slate,d2SlateReady} from './golden-lighting.js';
+
+// Exact authored paver centers/widths, no replacement geometry or invented seams.
+// The same cell-local coordinate and edge test are used by both real stone and reflection.
+const D2_PAVER_GLSL=`
+ uniform sampler2D d2Slate;uniform float d2SlateReady;
+ float d2CellHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ vec4 d2Cell(vec2 p){
+  float row=floor(p.y/.65),shift=mod(row,2.)*.575,col=floor((p.x-shift)/1.15+.5);
+  vec2 local=p-vec2(col*1.15+shift,(row+.5)*.65);
+  return vec4(local,col,row);
+ }
+ float d2JointMask(vec4 cell){
+  if(cell.w<0.||cell.w>23.||abs(cell.z)>19.)return 0.;
+  vec2 inset=vec2(.567,.318)-abs(cell.xy);
+  return smoothstep(.001,.018,min(inset.x,inset.y));
+ }
+ vec4 d2Scan(vec4 cell){
+  float tile=floor(d2CellHash(cell.zw+vec2(3.17,7.13))*6.);
+  vec2 flip=step(vec2(.5),vec2(d2CellHash(cell.zw+vec2(13.,29.)),d2CellHash(cell.zw+vec2(31.,17.))))*2.-1.;
+  vec2 local=clamp(cell.xy/vec2(1.134,.636)*flip+.5,0.,1.);
+  vec2 atlas=(vec2(mod(tile,3.),floor(tile/3.))+mix(vec2(16.5/256.),vec2(239.5/256.),local))/vec2(3.,2.);
+  vec4 scan=texture2D(d2Slate,atlas);
+  scan.rg=(scan.rg*2.-1.)*flip;
+  return scan;
+ }
+ float d2Wetness(float scannedRoughness,float wetPatch){
+  return smoothstep(.49,.69,wetPatch*.67+(1.-smoothstep(.025,.35,scannedRoughness))*.33);
+ }
+`;
 
 const SIZE=256;
 const clamp=(v)=>Math.min(1,Math.max(0,v));
@@ -63,18 +92,19 @@ export function enhanceSurface(material,skyEnvironment){
  const profile=profileFor(material.name||'');if(!profile)return;detailed.add(material);
  const raster=originalSurface(material.name||'');
  const {type,family,uv,strength,tone}=profile,wet=family==='wet',brick=family==='brick',limestone=family==='limestone',slate=/bluestone|wet paver/i.test(material.name||''),warmArchitecture=/limestone|terrazzo|warm plaster|walnut|marquee warm copper|marquee patinated bronze|golden entrance bronze/i.test(material.name||'');
+ const d2Paver=/^Bluestone pavers [0-5]$/.test(material.name||'');
  // Only the original merged mezzanine deck underside/fascia surfaces
  // receive satin optics; all other surfaces sharing these materials remain unchanged.
  const d1bDeck=material.name==='American walnut',d1bFascia=material.name==='Brushed brass',d1bSatin=d1bDeck||d1bFascia;
  if(wet){material.roughness=Math.min(material.roughness,.31);material.envMap=skyEnvironment||null;material.envMapIntensity=.52;material.metalness=Math.min(material.metalness,.09);}
  material.onBeforeCompile=shader=>{
-  shader.uniforms.roundsSurfaceMap={value:packedMap(type)};if(wet){shader.uniforms.roundsCourtMap=courtIrradiance;shader.uniforms.roundsCourtReady=courtIrradianceReady;}if(slate){shader.uniforms.goldenSlate=goldenSlate;shader.uniforms.goldenSlateReady=goldenSlateReady;}if(raster){shader.uniforms.roundsRasterMap=raster.texture;shader.uniforms.roundsRasterReady=raster.ready||materialAtlasReady;}
+  shader.uniforms.roundsSurfaceMap={value:packedMap(type)};if(wet){shader.uniforms.roundsCourtMap=courtIrradiance;shader.uniforms.roundsCourtReady=courtIrradianceReady;}if(slate){shader.uniforms.goldenSlate=goldenSlate;shader.uniforms.goldenSlateReady=goldenSlateReady;}if(d2Paver){shader.uniforms.d2Slate=d2Slate;shader.uniforms.d2SlateReady=d2SlateReady;}if(raster){shader.uniforms.roundsRasterMap=raster.texture;shader.uniforms.roundsRasterReady=raster.ready||materialAtlasReady;}
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 roundsWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\nroundsWorld=(modelMatrix*vec4(position,1.0)).xyz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
     uniform sampler2D roundsSurfaceMap;
     ${wet?'uniform sampler2D roundsCourtMap; uniform float roundsCourtReady;':''}
     ${raster?'uniform sampler2D roundsRasterMap; uniform float roundsRasterReady;':''}
-    ${slate?'uniform sampler2D goldenSlate; uniform float goldenSlateReady;':''}
+    ${slate?'uniform sampler2D goldenSlate; uniform float goldenSlateReady;':''}${d2Paver?D2_PAVER_GLSL:''}
     varying vec3 roundsWorld;
     float roundsHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     vec3 roundsPerturb(vec3 n,float height,float strength){
@@ -95,6 +125,12 @@ export function enhanceSurface(material,skyEnvironment){
     float d1bSatinMask=(${d1bDeck?'d1bZ&&abs(roundsWorld.y-3.48)<.012&&absNormal.y>.98&&abs(roundsWorld.x)>8.399&&abs(roundsWorld.x)<12.401':'d1bZ&&abs(roundsWorld.x)>8.389&&abs(roundsWorld.x)<8.511&&roundsWorld.y>3.419&&roundsWorld.y<3.881'})?1.:0.;`:''}
     ${slate?`vec3 slateSample=mix(surfaceSample,texture2D(goldenSlate,surfaceUV*1.111).rgb,goldenSlateReady);
     surfaceBump=mix(surfaceBump,slateSample.g,.50);`:''}
+    ${d2Paver?`vec4 d2Tile=d2Cell(roundsWorld.xz);
+    float d2Active=step(.5,d2SlateReady)*step(.92,absNormal.y)*step(abs(roundsWorld.y-.0725),.002)*step(.001,d2JointMask(d2Tile));
+    vec4 d2Detail=vec4(0.,0.,.5,.5);
+    if(d2Active>.5)d2Detail=d2Scan(d2Tile);
+    float d2Patch=texture2D(roundsSurfaceMap,roundsWorld.xz*.31+vec2(.11,.27)).b;
+    float d2Wet=d2Wetness(d2Detail.b,d2Patch);`:''}
     diffuseColor.rgb*=mix(1.0,0.49+surfaceSample.r*1.03,${tone.toFixed(3)}${d1bSatin?'*(1.-.84*d1bSatinMask)':''});
     ${raster?`
       // Triplanar world mapping on the real surfaces, including beveled
@@ -139,13 +175,15 @@ export function enhanceSurface(material,skyEnvironment){
       // Dark slate accepts light rather than becoming a pale reflective sheet.
       // Field g gives geometric contact, b gives sky exposure. No invented texture joints.
       diffuseColor.rgb*=vec3(.65,.687,.723)*mix(.30,1.,courtField.g)*mix(.79,1.12,stonePlate);
-      ${slate?'diffuseColor.rgb*=mix(.79,1.14,slateSample.r);':''}
+      ${d2Paver?'diffuseColor.rgb*=mix(mix(.79,1.14,slateSample.r),mix(.78,1.30,d2Detail.a)*mix(.91,1.10,d2CellHash(d2Tile.zw)),d2Active);':slate?'diffuseColor.rgb*=mix(.79,1.14,slateSample.r);':''}
     }`:''}
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor=clamp(${wet?(slate?'mix(.12,.62,smoothstep(.19,.80,mix(texture2D(roundsSurfaceMap,surfaceUV*.22).b,slateSample.b,.65)))':'mix(.16,.55,smoothstep(.22,.77,texture2D(roundsSurfaceMap,surfaceUV*.22).b))'):'roughnessFactor+(surfaceSample.b-.53)*.29'},.10,.98);
+    ${d2Paver?'roughnessFactor=mix(roughnessFactor,clamp(mix(.69,.27,d2Wet)*mix(.89,1.10,d2Detail.b),.20,.79),d2Active);':''}
     ${d1bSatin?`roughnessFactor=mix(roughnessFactor,${d1bDeck?'.74':'.68'},d1bSatinMask);`:''}
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    normal=roundsPerturb(normal,surfaceBump,${strength.toFixed(3)}${d1bSatin?'*(1.-d1bSatinMask)':''});
+    normal=roundsPerturb(normal,surfaceBump,${strength.toFixed(3)}${d1bSatin?'*(1.-d1bSatinMask)':''}${d2Paver?'*(1.-d2Active)':''});
+    ${d2Paver?'if(d2Active>.5){vec3 tangent=(viewMatrix*vec4(d2Detail.r,0.,d2Detail.g,0.)).xyz;normal=normalize(normal+tangent*.16);}':''}
   `).replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
     // Irradiance from the original authored light positions and the court BVH.
     // Feed diffuse BRDF rather than making stone/walls self-emissive.
@@ -165,7 +203,7 @@ export function enhanceSurface(material,skyEnvironment){
     // streaks remain part of the stone/asphalt shading, modulated by wetness.
     if(absNormal.y>.6&&roundsWorld.z>.1){
       vec2 p=roundsWorld.xz;
-      float wetness=clamp(1.16-surfaceSample.b,.25,.92);
+      float wetness=clamp(1.16-surfaceSample.b,.25,.92);${d2Paver?'wetness=mix(wetness,mix(.22,.82,d2Wet),d2Active);':''}
       float fresnel=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),1.7);
       float entrance=exp(-max(0.,p.y-1.1)*.125)*exp(-pow(abs(p.x)*.28,2.));
       float mullions=.46+.54*pow(.5+.5*cos(p.x*3.05+1.7*sin(p.y*.62)),4.);
@@ -201,7 +239,7 @@ export function enhanceSurface(material,skyEnvironment){
     `:''}
   `);
  };
- material.customProgramCacheKey=()=>`rounds-golden-v1-${slate}-${warmArchitecture}-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}${d1bSatin?`-d1b-${d1bDeck?'deck':'fascia'}`:''}`;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>`rounds-golden-v1-${slate}-${warmArchitecture}-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}${d1bSatin?`-d1b-${d1bDeck?'deck':'fascia'}`:''}${d2Paver?'-d2-scanned-slab':''}`;material.needsUpdate=true;
 }
 
 /** Original equirectangular dusk gradient, used in rough wet-surface reflections. */
@@ -225,19 +263,23 @@ export const reflectionLayer=REFLECTION_LAYER;
 export function reflectionCandidate(material){return /Amber interior glow|Ceiling light|Ivory limestone|Powder coated metal|Brownstone|Brushed brass|American walnut|Atrium Glass|Dim warm window|Timber highlight|Facade tinted glass|Marquee|Tree bark|Bollard warm light lens|Taxi warm yellow paint|Tail light|Taxi rear/i.test(material?.name||'');}
 export function makeWetCourtReflection(renderer){
  if(!renderer.extensions.has('EXT_color_buffer_float'))return null;
- const shader={name:'RoundsWetCourt',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},reflectStrength:{value:0},goldenSlate:goldenSlate,goldenSlateReady:goldenSlateReady,reflectTexel:{value:new T.Vector2(1/272,1/160)}},vertexShader:`
+ const shader={name:'RoundsWetCourt',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},reflectStrength:{value:0},goldenSlate:goldenSlate,goldenSlateReady:goldenSlateReady,d2Slate:d2Slate,d2SlateReady:d2SlateReady,roundsSurfaceMap:{value:packedMap('stone')},roundsCourtMap:courtIrradiance,roundsCourtReady:courtIrradianceReady,reflectTexel:{value:new T.Vector2(1/272,1/160)}},vertexShader:`
  uniform mat4 textureMatrix;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;
  void main(){vReflect=textureMatrix*vec4(position,1.);vGround=uv;vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
- uniform sampler2D tDiffuse;uniform sampler2D goldenSlate;uniform float goldenSlateReady;uniform float reflectStrength;uniform vec2 reflectTexel;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;
+ uniform sampler2D tDiffuse;uniform sampler2D goldenSlate;uniform float goldenSlateReady;uniform float reflectStrength;uniform vec2 reflectTexel;varying vec4 vReflect;varying vec2 vGround;varying vec3 vWorld;uniform sampler2D roundsSurfaceMap;uniform sampler2D roundsCourtMap;uniform float roundsCourtReady;
+ ${D2_PAVER_GLSL}
  void main(){
    if(vReflect.w<=0.)discard;
    vec2 u=vReflect.xy/vReflect.w;
    if(any(lessThan(u,vec2(.0)))||any(greaterThan(u,vec2(1.0))))discard;
    vec3 detail=texture2D(goldenSlate,vWorld.xz*1.111).rgb;
    float grain=mix(0.,detail.g-.5,goldenSlateReady);
-   u+=vec2(grain*.0012,(detail.r-.5)*goldenSlateReady*.0007);
-   vec2 delta=reflectTexel*vec2(1.65,2.65);
+   vec4 d2Tile=d2Cell(vWorld.xz);float d2Mask=d2JointMask(d2Tile);
+   float d2Active=step(.5,d2SlateReady);vec4 d2Detail=vec4(0.,0.,.5,.5);
+   if(d2Active>.5){if(d2Mask<=.001)discard;d2Detail=d2Scan(d2Tile);}
+   u+=mix(vec2(grain*.0012,(detail.r-.5)*goldenSlateReady*.0007),d2Detail.rg*.00036,d2Active);
+   vec2 delta=reflectTexel*mix(vec2(1.65,2.65),vec2(2.2,3.3),d2Active);
    vec3 color=texture2D(tDiffuse,u).rgb*.28;
    color+=(texture2D(tDiffuse,u+vec2(delta.x,0.)).rgb+texture2D(tDiffuse,u-vec2(delta.x,0.)).rgb)*.16;
    color+=(texture2D(tDiffuse,u+vec2(0.,delta.y)).rgb+texture2D(tDiffuse,u-vec2(0.,delta.y)).rgb)*.15;
@@ -248,10 +290,14 @@ export function makeWetCourtReflection(renderer){
    float surfaceWave=mix(.5,1.-detail.b,goldenSlateReady);
    float roughPatch=mix(.5,1.-texture2D(goldenSlate,vWorld.xz*.481+vec2(.29,.73)).b,goldenSlateReady);
    float pooling=mix(.19,.94,smoothstep(.13,.86,surfaceWave*.48+plate*.27+roughPatch*.25));
+   float d2Patch=texture2D(roundsSurfaceMap,vWorld.xz*.31+vec2(.11,.27)).b;
+   float d2Wet=d2Wetness(d2Detail.b,d2Patch);
+   float d2Contact=mix(1.,texture2D(roundsCourtMap,vec2((vWorld.x+14.)/28.,1.-vWorld.z/15.5)).g,roundsCourtReady);
+   pooling=mix(pooling,mix(.12,.80,d2Wet)*d2Mask*mix(.38,1.,d2Contact),d2Active);
    float luminance=dot(color,vec3(.2126,.7152,.0722));
    float doorway=exp(-pow(vWorld.x*.16,2.))*exp(-max(0.,vWorld.z-1.)*.045);
    float opacity=reflectStrength*edge*pooling*(.18+.70*glancing)*smoothstep(.05,.58,luminance+.20)*mix(.91,1.24,doorway);
-   color*=1.10;opacity=clamp(opacity,0.,.84);
+   color*=1.10;opacity=clamp(opacity,0.,mix(.84,.54,d2Active));
    gl_FragColor=vec4(color,opacity);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
@@ -260,7 +306,7 @@ export function makeWetCourtReflection(renderer){
  floor.name='Blue Hour wet court reflection';floor.position.set(0,.074,7);floor.rotation.x=-Math.PI/2;floor.material.transparent=true;floor.material.depthWrite=false;floor.material.side=T.FrontSide;floor.renderOrder=1;floor.camera.layers.set(REFLECTION_LAYER);floor.visible=false;
  const update=floor.onBeforeRender;let last=-Infinity,haveReflection=false,lastHigh=null,lastPosition=new T.Vector3(),lastRotation=new T.Quaternion();
  floor.userData.refresh=true;
- floor.onBeforeRender=function(r,s,c,...args){floor.material.uniforms.goldenSlate.value=goldenSlate.value;floor.material.uniforms.goldenSlateReady.value=goldenSlateReady.value;const now=performance.now(),high=!!floor.userData.high,moving=!!floor.userData.moving,delta=haveReflection?lastPosition.distanceTo(c.position):99,rot=haveReflection?1-Math.abs(lastRotation.dot(c.quaternion)):1;
+ floor.onBeforeRender=function(r,s,c,...args){floor.material.uniforms.goldenSlate.value=goldenSlate.value;floor.material.uniforms.goldenSlateReady.value=goldenSlateReady.value;floor.material.uniforms.d2Slate.value=d2Slate.value;floor.material.uniforms.d2SlateReady.value=d2SlateReady.value;floor.material.uniforms.roundsCourtMap.value=courtIrradiance.value;floor.material.uniforms.roundsCourtReady.value=courtIrradianceReady.value;const now=performance.now(),high=!!floor.userData.high,moving=!!floor.userData.moving,delta=haveReflection?lastPosition.distanceTo(c.position):99,rot=haveReflection?1-Math.abs(lastRotation.dot(c.quaternion)):1;
  const changed=delta>.10||rot>.003||floor.userData.refresh||!haveReflection;
  // Cache a real reflected view while standing still at low quality; fade stale
  // projections during motion rather than sacrificing responsiveness. High

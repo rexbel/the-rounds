@@ -1,6 +1,12 @@
 # Visual archive: from concept to real-time scene
 
-## Latest D1b material correction
+## Latest D2 scanned slate correction
+
+![Actual native matched before/after wet slate crops](screenshots/d2-native-target-crops.png)
+
+Left is the accepted D1b baseline; right is D2. Actual camera-matched captures show visible physical joints and more irregular damp slate reflection while retaining the existing geometry and foliage. [Full matched native frames](screenshots/d2-native-matched-full.png) · [D2 evidence and reproduction](d2-scanned-slate.md).
+
+## Earlier D1b material correction
 
 ![Matched 100% actual native before/after target crops](screenshots/d1b-native-target-crops.png)
 

@@ -38,3 +38,7 @@ The donor medical geometry, selected embedded texture maps and 80-joint rig deri
 ## Campus completion room additions
 
 Original teaching ward and ops/lab furniture, project plaques, and collision-compatible editable details use the documented [campus asset generation and provenance](../assets/campus-completion/README.md). The asset-specific Grab3D Hospital Bed light GLB and CC0 notice/manifest and ambientCG Fabric036 NormalGL are bundled under `assets/campus-completion/source/`, verified byte-for-byte against official upstream downloads; [source provenance and checksums](../assets/campus-completion/source-provenance.json) document both CC0 assets. The pinned Rocketbox MIT notice was reverified. No private patient records or private project source are used; fictional exhibits are local.
+
+## D2 scanned exterior slate
+
+Original derived RGBA data atlas from the [Poly Haven slate_floor](https://polyhaven.com/a/slate_floor) CC0 diffuse, OpenGL normal and roughness scans. All three official 2K files were independently re-fetched and exactly SHA-256/byte-count verified against [source download manifest](../assets/d2/slate-source-download-manifest.json), and [CC0 license](https://polyhaven.com/license) checked. [Atlas source/rebuild](../assets/d2/README.md) documents the six derived seam-free scan patches and channel semantics. Existing physical slab/grout geometry, prior foliage, and materials outside scoped D2 roles remain unchanged.

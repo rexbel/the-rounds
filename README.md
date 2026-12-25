@@ -46,7 +46,7 @@ npm run build
 npm run dev
 ```
 
-Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus with the D1b scoped material correction; earlier checkpoints are preserved in the milestone history below.
+Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus with the D1b scoped material correction and D2 scanned slate paving; earlier checkpoints are preserved in the milestone history below.
 
 **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
@@ -66,7 +66,15 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 [Architecture background](docs/architecture.md) · [Completed campus integration](docs/campus-completion.md) · [Authored clinician and motion](docs/rocketbox-hero-runtime.md)
 
-## Latest material refinement · D1b
+## Latest visual refinement · D2 scanned wet slate
+
+![Actual native matched slate paving crops: D1b left and D2 right](docs/screenshots/d2-native-target-crops.png)
+
+*Actual 100% browser crops, D1b baseline at left and D2 at right. D2 replaces an overly broad mirror look with irregular scanned mineral detail, damp reflectance and readable existing slab joints, without changing the original courtyard geometry, optics, lighting, characters or vegetation.*
+
+D2 targets the six actual bluestone paver materials: 936 separate modeled slabs and 1,872 horizontal top triangles. A deferred, optional 768×512 data atlas of six seam-free slate scan patches derives from official CC0 Poly Haven textures. It preserves original grouting, contact, original albedo and wet reflector behavior with bounded roughness and normal variation. If the atlas is unavailable or has incorrect dimensions, the accepted material path still works. [Full matched native frames](docs/screenshots/d2-native-matched-full.png) · [D2 design, validation and provenance](docs/d2-scanned-slate.md) · [Source rebuild manifest](assets/d2/README.md).
+
+## Earlier material refinement · D1b
 
 ![Matched native entrance, brass fascia and walnut ceiling before versus D1b](docs/screenshots/d1b-native-target-crops.png)
 
@@ -76,7 +84,7 @@ The update changes only two runtime material implementations (`lookdev.js`, `cou
 
 ## Verification and reproduction
 
-The current D1b native qualification passed **95 actual workflow checks** (48 original + 30 completed campus + 17 missing-campus fallback), 39 exact runtime/source/asset hashes and 6,462 recorded motion samples. It validates three actual mounted project destinations, 35,696 added role triangles, the 80-joint player, 12 protected shader fingerprints, four ceiling faces, 24 brass fascia faces and two actual glass material instances. The matched visual comparison separately binds 43 input fingerprints. Same-hash fallback cannot count as successful mounted campus, and direct reading cannot award a physical visit.
+The current D2 native qualification passed **103 actual workflow checks** (48 original, 30 completed-campus, 17 missing-campus fallback, plus four each for missing and wrong-sized optional scan), 40 exact runtime/source/asset hashes and 6,267 recorded motion samples. It validates the three mounted project destinations, the 80-joint player, six actual compiled paver materials, 936 modeled slabs, 1,872 top triangles, 13 shader regression fingerprints, and retained D1b ceiling/fascia/glass roles. Twelve deliberately failing negative controls check actual geometry, shader and texture identity, reflection masks, protected glass and fallback boundaries. Three matched comparisons separately bind 43 baseline and 44 current input fingerprints. Same-hash fallback cannot count as successful mounted campus, and direct reading cannot award a physical visit.
 
 Re-run the automated regression suite and the exact recorded native evidence:
 
@@ -84,13 +92,13 @@ Re-run the automated regression suite and the exact recorded native evidence:
 npm ci
 npm test
 npm run build
-gzip -dc qa/evidence/native-d1b-final.json.gz > /tmp/rounds-d1b-motion.json
-npm run qa:d1b-release -- /tmp/rounds-d1b-motion.json
+gzip -dc qa/evidence/native-d2-final.json.gz > /tmp/rounds-d2-motion.json
+npm run qa:d2-release -- /tmp/rounds-d2-motion.json
 ```
 
-The D1b verifier includes the full campus verifier and checks actual mounted material identities, compiled shader cache evidence and original-hospital fallback, in addition to geometry, collision, actor identities, physical visit state and workflows. This replays recorded native evidence for the exact source, not a claim about every device. [Current D1b proof and negative controls](docs/d1b-glass-ceiling.md) · [Historical campus verification](docs/campus-completion.md) · [Independent motion QA](docs/game-quality-gate.md) · [D1b native collector](qa/d1b-native-collector/native-test/D1B-QA.md).
+The D2 verifier includes the full campus and retained D1b gates, with actual atlas/reflector uniforms, compiled shaders, exact mounted slab geometry, scan fallbacks, collisions, actor identities, physical visit state and workflows. It replays recorded native evidence for the exact source, not a claim about every device. [Current D2 proof and negative controls](docs/d2-scanned-slate.md) · [Retained D1b proof](docs/d1b-glass-ceiling.md) · [Historical campus verification](docs/campus-completion.md) · [D2 native collector](qa/d2-native-collector/native-test/D2-QA.md).
 
-**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. D1b substantially removes the measured target ceiling moiré; stylized anatomy, other surface details and foreground occlusion still limit fidelity. The aspirational concept is not an achieved photorealistic score or a claimed 90% match.
+**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. D1b substantially removes the measured target ceiling moiré and D2 refines the court reflectance. Stylized anatomy, original foliage and other surface details and foreground occlusion still limit fidelity. The aspirational concept is not an achieved photorealistic score or a claimed 90% match.
 
 ## Knowledge archive
 
@@ -106,12 +114,13 @@ Each milestone records why it changed, what was delivered, how to reproduce it, 
 | Golden Entrance | [Actual visual comparison, subjective rubric, and limits](docs/golden-entrance-visual-gate.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/golden-entrance) |
 | Rocketbox clinician | [Authored model, exact runtime and physical motion](docs/rocketbox-release.md) · [Local art pipeline](docs/local-art-pipeline.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/rocketbox-clinician) |
 | Campus completion | [Room assets and portfolio discovery](docs/campus-completion.md) · [Verified source archive](https://github.com/rexbel/the-rounds/tree/phase-c/campus-completion) |
-| D1b material correction (current) | [Matched native optical/material proof](docs/d1b-glass-ceiling.md) · [Reproducible source-bound gate and capture](qa/d1b-native-collector/native-test/D1B-QA.md) |
+| D1b material correction | [Matched native optical/material proof](docs/d1b-glass-ceiling.md) · [Verified source archive](https://github.com/rexbel/the-rounds/tree/release/d1b-materials) |
+| D2 wet slate scan (current) | [Matched native paving proof](docs/d2-scanned-slate.md) · [D2 source and rebuild](assets/d2/README.md) · [Exact capture](qa/d2-native-collector/native-test/D2-QA.md) |
 
 The [local Blender / Metal benchmark](docs/local-art-pipeline.md) documents the actual workflow change, source asset choices, rejected modeling attempts, and a verified 4.79× GPU rendering speedup in one warmed fixed scene. [Decision log](docs/decision-log.md), [design plan](docs/The_Rounds_V3_Design_and_Build_Plan.md), [Phase B plan](docs/phase-b-design-plan.md), and [contributing guide](CONTRIBUTING.md) preserve the reasoning and development history. Earlier verification documents describe historical checkpoints, not current release authorization.
 
 ## Sources, attribution and reuse
 
-The original environment and project interaction designs are documented in the [asset register](docs/asset-register.md). Bruno Simon's [portfolio architecture](https://github.com/brunosimon/folio-2025) was studied as a design and implementation reference; his art, branding and audio were not reused. The authored clinician adapts [Microsoft Rocketbox](assets/rocketbox/README.md), with its pinned [MIT license and notice](assets/rocketbox/LICENSE.md); other documented sources include CC0 MakeHuman/MPFB anatomy, Poly Haven lighting, [Grab3D's hospital bed and ambientCG fabric normal](assets/campus-completion/source-provenance.json), all retained with source and licensing evidence. The editable Blender copies have neutralized filepath metadata with [native semantic verification](qa/archive-blender-verification/README.md), preserving geometry, packed textures and runtime fingerprints.
+The original environment and project interaction designs are documented in the [asset register](docs/asset-register.md). Bruno Simon's [portfolio architecture](https://github.com/brunosimon/folio-2025) was studied as a design and implementation reference; his art, branding and audio were not reused. The authored clinician adapts [Microsoft Rocketbox](assets/rocketbox/README.md), with its pinned [MIT license and notice](assets/rocketbox/LICENSE.md); other documented sources include CC0 MakeHuman/MPFB anatomy, Poly Haven lighting and [D2 slate scan](assets/d2/README.md), [Grab3D's hospital bed and ambientCG fabric normal](assets/campus-completion/source-provenance.json), all retained with source and licensing evidence. The editable Blender copies have neutralized filepath metadata with [native semantic verification](qa/archive-blender-verification/README.md), preserving geometry, packed textures and runtime fingerprints.
 
 The repository is public for learning and reproducibility but does not currently grant a blanket reuse license for original project code or art. Individual third-party assets and libraries retain their own license terms. No music, real patient data, private project source, clinical advice or live booking functionality is included. Publishing the repository does not imply deployment of a public portfolio Site.

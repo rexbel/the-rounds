@@ -1,0 +1,62 @@
+[
+  {
+    "name": "stale-atlas-source",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: stale D2 source public/environment/d2-slate-scan.png"
+  },
+  {
+    "name": "missing-slab",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects exact mounted slab geometry"
+  },
+  {
+    "name": "omitted-role",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects six actual materials"
+  },
+  {
+    "name": "stale-compiled-program",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects missing actual paver program"
+  },
+  {
+    "name": "wrong-atlas-dimensions",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+  },
+  {
+    "name": "wrong-target-role",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects wrong-role treatment"
+  },
+  {
+    "name": "removed-seam-mask",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects reflector lost true joint/contact mask or depth behavior"
+  },
+  {
+    "name": "lost-glass-transparency",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: project invalid glass identity"
+  },
+  {
+    "name": "actual-campus-fallback-as-success",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: node:internal/modules/run_main:123"
+  },
+  {
+    "name": "actual-scan-fallback-as-success",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: projects Bluestone pavers 2 shader or readiness"
+  },
+  {
+    "name": "duplicate-fallback",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: same capture substituted for two distinct fault tests"
+  },
+  {
+    "name": "healthy-scan-as-fallback",
+    "exit": 1,
+    "assertion": "AssertionError [ERR_ASSERTION]: missing scan Bluestone pavers 2 shader or readiness"
+  }
+]
