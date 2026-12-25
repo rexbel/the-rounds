@@ -22,11 +22,11 @@ export function projectDirectoryFace(marker,camera,width,height,faceWidth=DIRECT
 }
 
 export function createEntryScene(renderer){
- const scene=new T.Scene();scene.background=new T.Color(0x102331);scene.fog=new T.FogExp2(0x102331,.039);
+ const scene=new T.Scene();scene.background=new T.Color(0x020405);
  const camera=new T.PerspectiveCamera(43,1,.1,40);
  const stage=createPublicControlRoom();scene.add(stage.root);
- const hemi=new T.HemisphereLight(0xc4daef,0x566078,2.0),key=new T.DirectionalLight(0xffd3a0,2.2),rim=new T.DirectionalLight(0x8fc4f5,2.2);key.position.set(-3,5,3);rim.position.set(4,4,-4);scene.add(hemi,key,rim);
- const lamp=new T.PointLight(0x86cbf5,8,6,2);lamp.position.set(-1.8,3,-1.9);scene.add(lamp);
+ const hemi=new T.HemisphereLight(0xc4daef,0x31373d,1.65),key=new T.DirectionalLight(0xffd3a0,2.45),rim=new T.DirectionalLight(0x8fc4f5,2.65);key.position.set(-3,5,3);rim.position.set(4,4,-4);scene.add(hemi,key,rim);
+ const lamp=new T.PointLight(0x86cbf5,6,5,2);lamp.position.set(-1.8,3,-1.9);scene.add(lamp);
  let avatar=null,introDirectory=null,mapFace=null,mapTexture=null;
  function setDirectory(asset){if(introDirectory)return;introDirectory=asset.clone(true);introDirectory.position.set(-.55,.14,-.34);scene.add(introDirectory);
   const c=createDirectoryCanvas();drawDirectory(c,{position:{x:0,z:9.8},yaw:Math.PI,target:LANDMARKS[0],planned:true});mapTexture=new T.CanvasTexture(c);mapTexture.colorSpace=T.SRGBColorSpace;mapFace=new T.Mesh(new T.PlaneGeometry(DIRECTORY.width,DIRECTORY.height),new T.MeshBasicMaterial({map:mapTexture,toneMapped:false}));mapFace.position.set(-.55,DIRECTORY.faceY+.14,-.34+DIRECTORY.faceZ);scene.add(mapFace);

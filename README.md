@@ -1,6 +1,6 @@
 # The Rounds · After Hours
 
-**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the standalone public edition, with an original procedural control-room arrival, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
+**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the standalone public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
 ![Actual public campus and authored clinician](docs/screenshots/phase-public-experience-campus.png)
 
@@ -10,7 +10,7 @@
 
 ## Public experience
 
-The public edition deliberately uses an original unbranded 3D control room, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
+The public edition deliberately uses an original unbranded illuminated circular stage, original public kiosk and clinician, and only actual public-campus destinations. Its layout separates beginning the walk, direct reading/playing, and physical guidance. It is not identical to the owner review build. Exercise completion and physical visits are separate; direct exercises never award hospital visits. No third-party restricted model, private link or private project implementation is needed to build it.
 
 [Public implementation, provenance and verification](docs/public-experience.md)
 
@@ -52,13 +52,13 @@ npm run build
 npm run dev
 ```
 
-Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. This edition builds upon the completed campus and preserved D1b/D2 material refinements. The current runtime adds an original control-room introduction, purposeful staff behavior, physical entrance leaves, optional licensed oak/seating geometry and local fictional exercises. Earlier checkpoints remain in the history below.
+Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. This edition builds upon the completed campus and preserved D1b/D2 material refinements. The current runtime adds an original circular-stage introduction, purposeful staff behavior, physical entrance leaves, optional licensed oak/seating geometry and local fictional exercises. Earlier checkpoints remain in the history below.
 
 **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-![Actual public edition entry stage](docs/screenshots/phase-public-experience-entry.png)
+![Historical public edition control-room entry stage](docs/screenshots/phase-public-experience-entry.png)
 
-*Actual native 1440 × 810 WebGL canvas capture of the original public control room. The responsive navigation HTML is not included; direct exhibit, Begin, Guide and portrait close/focus were independently checked in the browser.*
+*Historical actual native 1440 × 810 WebGL canvas capture of the previous public control room (commit 9179c2d). The current circular stage removes the room and city; its fresh native capture is pending. The responsive navigation HTML is not included; direct exhibit, Begin, Guide and portrait close/focus were independently checked in the browser.*
 
 ## How it works
 

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {Object3D,PerspectiveCamera,Vector3} from 'three';
-import {createPublicControlRoom,controlRoomCamera} from './public-control-room.js';
+import {createPublicControlRoom,controlRoomCamera,PUBLIC_STAGE} from './public-control-room.js';
 import {projectDirectoryFace} from './entry-experience.js';
 import {DIRECTORY} from './campus-map.js';
 const room=createPublicControlRoom();let nodes=0;
-room.root.traverse(o=>{if(o.isMesh){nodes++;assert(o.geometry);assert(!o.material.map)}});
-assert(nodes>100);assert(nodes<400);
+room.root.traverse(o=>{if(o.isMesh){nodes++;assert(o.geometry);assert(!o.material.map);assert(["CylinderGeometry","RingGeometry","CircleGeometry"].includes(o.geometry.type),"Only circular deck and contact surfaces allowed")}});
+assert.equal(nodes,15);assert.equal(room.root.children.filter(o=>o.geometry.type==="CylinderGeometry").length,2);assert(PUBLIC_STAGE.radius>=1.65);
+for(const [x,z] of [[-2.15,.04],[-.55,-.34]])assert(Math.hypot(x-PUBLIC_STAGE.centerX,z-PUBLIC_STAGE.centerZ)<PUBLIC_STAGE.radius-.65,"Actor and public kiosk remain inside presentation deck");
 const marker=new Object3D();marker.position.set(-.55,DIRECTORY.faceY+.14,-.34+DIRECTORY.faceZ);
 for(const [w,h] of [[1920,963],[1280,720],[844,390],[760,800],[390,844],[390,700],[320,568]]){
  const spec=controlRoomCamera(w,h),camera=new PerspectiveCamera(spec.fov,w/h,.1,40);camera.position.set(...spec.position);camera.lookAt(...spec.target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
