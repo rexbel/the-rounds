@@ -2,6 +2,8 @@
 
 [Open the live public portfolio](https://the-rounds-portfolio.rexbelgarde.chatgpt.site). The hosted public edition is a visual and functional parity release, not the earlier lean, original-art edition archived in this repository.
 
+**Subsequent release:** Public version 4 retains the identical 52 rendered assets and adds dedicated compact mobile arrival framing, typography and navigation. [Measured mobile arrival release and hosted fingerprints](public-mobile-arrival.md).
+
 ## Why and what changed
 
 The portfolio's design goal is to communicate the experience of entering and walking through a clinical campus. The hosted release retains the full rendered arrival, environment, hospital geometry, character animation, real basement and rooftop routes, lighting, camera, walking, elevators, loading feedback and mobile asset selection. It removes owner-only material and uses fictional public exhibits. Public reading, review and discovery do not imply real clinical actions or treatment advice.
