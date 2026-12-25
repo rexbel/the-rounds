@@ -1,0 +1,1596 @@
+{
+  "hashes": {
+    "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+    "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+    "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+    "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+    "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+    "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+    "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+    "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+    "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+    "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+    "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+    "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+    "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+    "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+    "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+    "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+    "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+    "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+    "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+    "lookdev.js": "3af0c6bb27a2fd31e377280a94530bf361d90f19d7a9fd8c3c2e6f7954353620",
+    "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+    "court-lighting.js": "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4",
+    "golden-lighting.js": "7f081274d73b8c84fbc849f16b34bcac531a43de1437ac1a370719b64b16d6d9",
+    "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+    "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+    "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+    "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+    "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+    "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+    "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+    "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+    "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+    "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+    "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+    "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+    "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+    "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+    "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+    "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+    "public/environment/d2-slate-scan.png": "15ff092b70203dad10e013d440929541a3679370246831632544011bfe2a6e9e",
+    "variant": "D2 scanned paving candidate",
+    "collector": "simulation clock + root Euler and actual skinned anatomy"
+  },
+  "variant": "candidate",
+  "started": "2026-12-25T05:11:25.606Z",
+  "completedModes": [],
+  "checks": [
+    "Actual scan missing retains original six slate materials and real geometry",
+    "Original reflector active without optional scan",
+    "Directory preserves full completed campus",
+    "Existing core route reaches atrium"
+  ],
+  "captures": [],
+  "error": null,
+  "method": "Main renderer.render return-to-return cadence during guided movement. Does not measure GPU utilization or composited presentation.",
+  "actualD1b": {
+    "targets": {
+      "American walnut": {
+        "triangles": 4,
+        "area": 124,
+        "materials": [
+          {
+            "name": "American walnut",
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ]
+      },
+      "Brushed brass": {
+        "triangles": 24,
+        "area": 36.18079507751463,
+        "materials": [
+          {
+            "name": "Brushed brass",
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ]
+      }
+    },
+    "glass": [
+      {
+        "name": "Atrium Glass",
+        "cache": "rounds architectural fresnel glass d1b optical v3",
+        "roughness": 0.16,
+        "metalness": 0,
+        "opacity": 0.135,
+        "transparent": true,
+        "depthWrite": false,
+        "envMapIntensity": 0.72
+      },
+      {
+        "name": "",
+        "cache": "rounds architectural fresnel glass d1b optical v3",
+        "roughness": 0.16,
+        "metalness": 0,
+        "opacity": 0.135,
+        "transparent": true,
+        "depthWrite": false,
+        "envMapIntensity": 0.72
+      }
+    ],
+    "protectedMaterials": {
+      "Ivory limestone": [
+        {
+          "name": "Ivory limestone",
+          "cache": "rounds-golden-v1-false-true-limestone-stone-0.85_0.85-0.008-0.5-limestone",
+          "roughness": 0.6600000262260437,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Marquee warm copper": [
+        {
+          "name": "Marquee warm copper",
+          "cache": "rounds-golden-v1-false-true-metal-metal-1.1_0.34-0.005-0.26-procedural",
+          "roughness": 0.59,
+          "metalness": 0.46,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Powder coated metal": [
+        {
+          "name": "Powder coated metal",
+          "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+          "roughness": 0.3,
+          "metalness": 0.47999998927116394,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Bluestone pavers 0": [
+        {
+          "name": "Bluestone pavers 0",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "roughness": 0.20999999344348907,
+          "metalness": 0.07999999821186066,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 0.46
+        }
+      ],
+      "Timber highlight": [
+        {
+          "name": "Timber highlight",
+          "cache": "rounds-golden-v1-false-false-wood-wood-0.9_0.4-0.007-0.48-walnut",
+          "roughness": 0.6499999761581421,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Amber interior glow": [
+        {
+          "name": "Amber interior glow",
+          "cache": "rounds-facade-interior-v3-Amber interior glow",
+          "roughness": 0.3100000023841858,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Facade tinted glass": [
+        {
+          "name": "Facade tinted glass",
+          "cache": "rounds-facade-interior-v3-Facade tinted glass",
+          "roughness": 0.14000000059604645,
+          "metalness": 0.3400000035762787,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Terrazzo pale": [
+        {
+          "name": "Terrazzo pale",
+          "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+          "roughness": 0.4,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Warm plaster": [
+        {
+          "name": "Warm plaster",
+          "cache": "rounds-golden-v1-false-true-plaster-plaster-0.9_0.9-0.012-0.34-procedural",
+          "roughness": 0.7200000286102295,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Cool lit glass": [
+        {
+          "name": "Cool lit glass",
+          "cache": "rounds-facade-interior-v3-Cool lit glass",
+          "roughness": 0.20000000298023224,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ],
+      "Golden entrance bronze detail": [
+        {
+          "name": "Golden entrance bronze detail",
+          "cache": "rounds-golden-v1-false-true-metal-metal-1.1_0.34-0.005-0.26-procedural",
+          "roughness": 0.43,
+          "metalness": 0.64,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "envMapIntensity": 1
+        }
+      ]
+    },
+    "programs": [
+      "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+      "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+      "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,16,5123,srgb,rounds architectural fresnel glass d1b optical v3",
+      "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,16,1027,srgb,rounds architectural fresnel glass d1b optical v3",
+      "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,3088,134147,srgb,rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+      "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,3088,134147,srgb,rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+      "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,16,5123,srgb,rounds architectural fresnel glass d1b optical v3",
+      "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,16,1027,srgb,rounds architectural fresnel glass d1b optical v3"
+    ],
+    "exposure": 1
+  },
+  "actualCampus": {
+    "mounted": true,
+    "roles": [
+      {
+        "name": "hospital-bed_backrest",
+        "triangles": 3068,
+        "material": "Teaching ward hospital-bed_backrest_pbr"
+      },
+      {
+        "name": "hospital-bed_body_1",
+        "triangles": 9756,
+        "material": "Teaching ward hospital-bed_body_pbr"
+      },
+      {
+        "name": "hospital-bed_body_2",
+        "triangles": 325,
+        "material": "Teaching ward CC0 woven teal linen"
+      },
+      {
+        "name": "Teaching_ward_folded_privacy_curtain",
+        "triangles": 6496,
+        "material": "Teaching ward CC0 woven privacy textile"
+      },
+      {
+        "name": "Teaching_ward_fixture_batch_Teaching_ward_matte_clinical_enamel",
+        "triangles": 376,
+        "material": "Teaching ward matte clinical enamel"
+      },
+      {
+        "name": "Teaching_ward_fixture_batch_Teaching_ward_satin_brushed_steel",
+        "triangles": 836,
+        "material": "Teaching ward satin brushed steel"
+      },
+      {
+        "name": "Teaching_ward_fixture_batch_Teaching_ward_dark_graphite_polymer",
+        "triangles": 368,
+        "material": "Teaching ward dark graphite polymer"
+      },
+      {
+        "name": "Teaching_ward_fixture_batch_Teaching_ward_muted_teal_signage_en",
+        "triangles": 280,
+        "material": "Teaching ward muted teal signage enamel"
+      },
+      {
+        "name": "Teaching_ward_warm_task_light_diffuser",
+        "triangles": 188,
+        "material": "Teaching ward warm opal task light"
+      },
+      {
+        "name": "Teaching_ward_fixture_batch_Teaching_ward_black_elastomer",
+        "triangles": 564,
+        "material": "Teaching ward black elastomer"
+      },
+      {
+        "name": "Teaching_ward_doorway_lettering",
+        "triangles": 176,
+        "material": "Teaching ward warm white lettering"
+      },
+      {
+        "name": "Teaching_ward_doorway_context",
+        "triangles": 214,
+        "material": "Teaching ward warm white lettering"
+      },
+      {
+        "name": "Crowd_Dx_wall_exhibit_plaque",
+        "triangles": 188,
+        "material": "Teaching ward muted teal signage enamel"
+      },
+      {
+        "name": "Crowd_Dx_plaque_title",
+        "triangles": 105,
+        "material": "Teaching ward warm white lettering"
+      },
+      {
+        "name": "Crowd_Dx_plaque_subtitle",
+        "triangles": 277,
+        "material": "Teaching ward warm white lettering"
+      },
+      {
+        "name": "MOLT_exhibit_batch_Exhibit_bright_readable_type",
+        "triangles": 240,
+        "material": "Exhibit bright readable type"
+      },
+      {
+        "name": "MOLT_exhibit_batch_Exhibit_satin_steel",
+        "triangles": 376,
+        "material": "Exhibit satin steel"
+      },
+      {
+        "name": "MOLT_editorial_display_bezel",
+        "triangles": 188,
+        "material": "Exhibit graphite polymer"
+      },
+      {
+        "name": "MOLT_editorial_display_face",
+        "triangles": 188,
+        "material": "Exhibit ivory screen paper"
+      },
+      {
+        "name": "MOLT_editorial_title_bar",
+        "triangles": 188,
+        "material": "Exhibit muted teal"
+      },
+      {
+        "name": "MOLT_exhibit_batch_Exhibit_dark_text",
+        "triangles": 518,
+        "material": "Exhibit dark text"
+      },
+      {
+        "name": "MOLT_exhibit_batch_Exhibit_soft_document_grey",
+        "triangles": 376,
+        "material": "Exhibit soft document grey"
+      },
+      {
+        "name": "MOLT_screen_workflow_card_ORDER",
+        "triangles": 188,
+        "material": "Exhibit desaturated accent"
+      },
+      {
+        "name": "LandingPad_lab_walnut_worktop",
+        "triangles": 188,
+        "material": "Lab warm walnut authored matte"
+      },
+      {
+        "name": "LandingPad_exhibit_batch_Lab_dark_walnut_edge",
+        "triangles": 376,
+        "material": "Lab dark walnut edge"
+      },
+      {
+        "name": "LandingPad_exhibit_batch_Exhibit_graphite_polymer",
+        "triangles": 1316,
+        "material": "Exhibit graphite polymer"
+      },
+      {
+        "name": "LandingPad_exhibit_batch_Exhibit_satin_steel",
+        "triangles": 5264,
+        "material": "Exhibit satin steel"
+      },
+      {
+        "name": "LandingPad_brass_table_accent",
+        "triangles": 188,
+        "material": "Exhibit warm brass trim"
+      },
+      {
+        "name": "LandingPad_matte_display_surface",
+        "triangles": 188,
+        "material": "Exhibit ivory screen paper"
+      },
+      {
+        "name": "LandingPad_exhibit_batch_Exhibit_muted_teal",
+        "triangles": 376,
+        "material": "Exhibit muted teal"
+      },
+      {
+        "name": "LandingPad_screen_title",
+        "triangles": 108,
+        "material": "Exhibit bright readable type"
+      },
+      {
+        "name": "LandingPad_exhibit_batch_Exhibit_dark_text",
+        "triangles": 1649,
+        "material": "Exhibit dark text"
+      },
+      {
+        "name": "LandingPad_synthetic_card_DISRUPTION",
+        "triangles": 188,
+        "material": "Exhibit warning amber"
+      },
+      {
+        "name": "LandingPad_synthetic_card_OPTIONS",
+        "triangles": 188,
+        "material": "Exhibit desaturated accent"
+      },
+      {
+        "name": "LandingPad_synthetic_card_APPROVAL",
+        "triangles": 188,
+        "material": "Exhibit soft document grey"
+      }
+    ],
+    "roleTriangles": 35696,
+    "refs": {
+      "refCrowdDx": {
+        "position": [
+          9.25,
+          0.07999999821186066,
+          -14.25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "refCrowdDxSign": {
+        "position": [
+          7.869999885559082,
+          1.6399999856948853,
+          -15.850000381469727
+        ],
+        "normal": [
+          0.9999999999999911,
+          0,
+          -1.3435883849943764e-7
+        ]
+      },
+      "refMolt": {
+        "position": [
+          9.793999671936035,
+          0.07999999821186066,
+          -5.09499979019165
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "refMoltSign": {
+        "position": [
+          9.800000190734863,
+          0.8199999928474426,
+          -6.204999923706055
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "refLandingPad": {
+        "position": [
+          -6.056000232696533,
+          0.07999999821186066,
+          -11.99899959564209
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "refLandingPadSign": {
+        "position": [
+          -7.449999809265137,
+          1.149999976158142,
+          -12
+        ],
+        "normal": [
+          0.9999999999999911,
+          0,
+          -1.3435883849943764e-7
+        ]
+      }
+    },
+    "physics": [
+      [
+        -7.849999904632568,
+        0.5,
+        -12,
+        0.76,
+        0.86,
+        2.06
+      ]
+    ],
+    "camera": [
+      [
+        -7.85,
+        0.5,
+        -12,
+        0.7600000000000007,
+        0.8599999999999999,
+        2.0599999999999987
+      ],
+      [
+        -7.535,
+        1.27,
+        -12,
+        0.17999999999999972,
+        0.6400000000000001,
+        1.1600000000000001
+      ],
+      [
+        9.1,
+        1.28,
+        -6.53,
+        0.5799999999999983,
+        0.33999999999999986,
+        0.16000000000000014
+      ]
+    ]
+  },
+  "actualD2": {
+    "materials": {
+      "Bluestone pavers 2": {
+        "name": "Bluestone pavers 2",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      },
+      "Bluestone pavers 0": {
+        "name": "Bluestone pavers 0",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      },
+      "Bluestone pavers 3": {
+        "name": "Bluestone pavers 3",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      },
+      "Bluestone pavers 4": {
+        "name": "Bluestone pavers 4",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      },
+      "Bluestone pavers 5": {
+        "name": "Bluestone pavers 5",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      },
+      "Bluestone pavers 1": {
+        "name": "Bluestone pavers 1",
+        "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        }
+      }
+    },
+    "slabs": 936,
+    "topTriangles": 1872,
+    "wrongRoles": [],
+    "reflector": {
+      "name": "RoundsWetCourt",
+      "cache": "onBeforeCompile(){}",
+      "compiled": true,
+      "activeAtlas": true,
+      "activeReady": true,
+      "ready": 0,
+      "texture": {
+        "name": "",
+        "dimensions": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "anisotropy": 1,
+        "flipY": false
+      },
+      "visible": true,
+      "position": [
+        0,
+        0.074,
+        7
+      ],
+      "transparent": true,
+      "depthWrite": false,
+      "gridMask": true,
+      "contactMask": true
+    },
+    "programs": [
+      "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab"
+    ]
+  },
+  "success": true,
+  "ended": "2026-12-25T05:11:34.452Z",
+  "gpu": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      2150,
+      1015
+    ],
+    "cssViewport": [
+      1920,
+      907
+    ],
+    "pixelRatio": 1.12
+  },
+  "allSegments": [
+    {
+      "mode": "arrival",
+      "start": 1,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 364,
+      "sampleMilliseconds": 6692.1,
+      "mainFPS": 54.2,
+      "p50InterDrawMs": 18.3,
+      "p95InterDrawMs": 23.1
+    }
+  ],
+  "active": null,
+  "state": {
+    "actualD2": {
+      "materials": {
+        "Bluestone pavers 2": {
+          "name": "Bluestone pavers 2",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        },
+        "Bluestone pavers 0": {
+          "name": "Bluestone pavers 0",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        },
+        "Bluestone pavers 3": {
+          "name": "Bluestone pavers 3",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        },
+        "Bluestone pavers 4": {
+          "name": "Bluestone pavers 4",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        },
+        "Bluestone pavers 5": {
+          "name": "Bluestone pavers 5",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        },
+        "Bluestone pavers 1": {
+          "name": "Bluestone pavers 1",
+          "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+          "compiled": true,
+          "activeAtlas": true,
+          "activeReady": true,
+          "ready": 0,
+          "texture": {
+            "name": "",
+            "dimensions": [
+              1,
+              1
+            ],
+            "colorSpace": "",
+            "anisotropy": 1,
+            "flipY": false
+          }
+        }
+      },
+      "slabs": 936,
+      "topTriangles": 1872,
+      "wrongRoles": [],
+      "reflector": {
+        "name": "RoundsWetCourt",
+        "cache": "onBeforeCompile(){}",
+        "compiled": true,
+        "activeAtlas": true,
+        "activeReady": true,
+        "ready": 0,
+        "texture": {
+          "name": "",
+          "dimensions": [
+            1,
+            1
+          ],
+          "colorSpace": "",
+          "anisotropy": 1,
+          "flipY": false
+        },
+        "visible": true,
+        "position": [
+          0,
+          0.074,
+          7
+        ],
+        "transparent": true,
+        "depthWrite": false,
+        "gridMask": true,
+        "contactMask": true
+      },
+      "programs": [
+        "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab"
+      ]
+    },
+    "actualD1b": {
+      "targets": {
+        "American walnut": {
+          "triangles": 4,
+          "area": 124,
+          "materials": [
+            {
+              "name": "American walnut",
+              "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+              "roughness": 0.550000011920929,
+              "metalness": 0,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": true,
+              "envMapIntensity": 1
+            }
+          ]
+        },
+        "Brushed brass": {
+          "triangles": 24,
+          "area": 36.18079507751463,
+          "materials": [
+            {
+              "name": "Brushed brass",
+              "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+              "roughness": 0.28999999165534973,
+              "metalness": 0.699999988079071,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": true,
+              "envMapIntensity": 1
+            }
+          ]
+        }
+      },
+      "glass": [
+        {
+          "name": "Atrium Glass",
+          "cache": "rounds architectural fresnel glass d1b optical v3",
+          "roughness": 0.16,
+          "metalness": 0,
+          "opacity": 0.135,
+          "transparent": true,
+          "depthWrite": false,
+          "envMapIntensity": 0.72
+        },
+        {
+          "name": "",
+          "cache": "rounds architectural fresnel glass d1b optical v3",
+          "roughness": 0.16,
+          "metalness": 0,
+          "opacity": 0.135,
+          "transparent": true,
+          "depthWrite": false,
+          "envMapIntensity": 0.72
+        }
+      ],
+      "protectedMaterials": {
+        "Ivory limestone": [
+          {
+            "name": "Ivory limestone",
+            "cache": "rounds-golden-v1-false-true-limestone-stone-0.85_0.85-0.008-0.5-limestone",
+            "roughness": 0.6600000262260437,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Marquee warm copper": [
+          {
+            "name": "Marquee warm copper",
+            "cache": "rounds-golden-v1-false-true-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "roughness": 0.59,
+            "metalness": 0.46,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "name": "Powder coated metal",
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Bluestone pavers 0": [
+          {
+            "name": "Bluestone pavers 0",
+            "cache": "rounds-golden-v1-true-false-wet-stone-0.84_0.84-0.003-0.62-slate-d2-scanned-slab",
+            "roughness": 0.20999999344348907,
+            "metalness": 0.07999999821186066,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 0.46
+          }
+        ],
+        "Timber highlight": [
+          {
+            "name": "Timber highlight",
+            "cache": "rounds-golden-v1-false-false-wood-wood-0.9_0.4-0.007-0.48-walnut",
+            "roughness": 0.6499999761581421,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Amber interior glow": [
+          {
+            "name": "Amber interior glow",
+            "cache": "rounds-facade-interior-v3-Amber interior glow",
+            "roughness": 0.3100000023841858,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "name": "Facade tinted glass",
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "name": "Terrazzo pale",
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Warm plaster": [
+          {
+            "name": "Warm plaster",
+            "cache": "rounds-golden-v1-false-true-plaster-plaster-0.9_0.9-0.012-0.34-procedural",
+            "roughness": 0.7200000286102295,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "name": "Cool lit glass",
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ],
+        "Golden entrance bronze detail": [
+          {
+            "name": "Golden entrance bronze detail",
+            "cache": "rounds-golden-v1-false-true-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "roughness": 0.43,
+            "metalness": 0.64,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1
+          }
+        ]
+      },
+      "programs": [
+        "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+        "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,3088,134147,srgb,rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+        "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,16,5123,srgb,rounds architectural fresnel glass d1b optical v3",
+        "physical,STANDARD,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,4,0,0,0,16,1027,srgb,rounds architectural fresnel glass d1b optical v3",
+        "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,3088,134147,srgb,rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+        "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,3088,134147,srgb,rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+        "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,16,5123,srgb,rounds architectural fresnel glass d1b optical v3",
+        "physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,3,14,2,0,1,0,1,0,1,0,0,1,0,0,0,0,16,1027,srgb,rounds architectural fresnel glass d1b optical v3"
+      ],
+      "exposure": 1
+    },
+    "actualCampus": {
+      "mounted": true,
+      "roles": [
+        {
+          "name": "hospital-bed_backrest",
+          "triangles": 3068,
+          "material": "Teaching ward hospital-bed_backrest_pbr"
+        },
+        {
+          "name": "hospital-bed_body_1",
+          "triangles": 9756,
+          "material": "Teaching ward hospital-bed_body_pbr"
+        },
+        {
+          "name": "hospital-bed_body_2",
+          "triangles": 325,
+          "material": "Teaching ward CC0 woven teal linen"
+        },
+        {
+          "name": "Teaching_ward_folded_privacy_curtain",
+          "triangles": 6496,
+          "material": "Teaching ward CC0 woven privacy textile"
+        },
+        {
+          "name": "Teaching_ward_fixture_batch_Teaching_ward_matte_clinical_enamel",
+          "triangles": 376,
+          "material": "Teaching ward matte clinical enamel"
+        },
+        {
+          "name": "Teaching_ward_fixture_batch_Teaching_ward_satin_brushed_steel",
+          "triangles": 836,
+          "material": "Teaching ward satin brushed steel"
+        },
+        {
+          "name": "Teaching_ward_fixture_batch_Teaching_ward_dark_graphite_polymer",
+          "triangles": 368,
+          "material": "Teaching ward dark graphite polymer"
+        },
+        {
+          "name": "Teaching_ward_fixture_batch_Teaching_ward_muted_teal_signage_en",
+          "triangles": 280,
+          "material": "Teaching ward muted teal signage enamel"
+        },
+        {
+          "name": "Teaching_ward_warm_task_light_diffuser",
+          "triangles": 188,
+          "material": "Teaching ward warm opal task light"
+        },
+        {
+          "name": "Teaching_ward_fixture_batch_Teaching_ward_black_elastomer",
+          "triangles": 564,
+          "material": "Teaching ward black elastomer"
+        },
+        {
+          "name": "Teaching_ward_doorway_lettering",
+          "triangles": 176,
+          "material": "Teaching ward warm white lettering"
+        },
+        {
+          "name": "Teaching_ward_doorway_context",
+          "triangles": 214,
+          "material": "Teaching ward warm white lettering"
+        },
+        {
+          "name": "Crowd_Dx_wall_exhibit_plaque",
+          "triangles": 188,
+          "material": "Teaching ward muted teal signage enamel"
+        },
+        {
+          "name": "Crowd_Dx_plaque_title",
+          "triangles": 105,
+          "material": "Teaching ward warm white lettering"
+        },
+        {
+          "name": "Crowd_Dx_plaque_subtitle",
+          "triangles": 277,
+          "material": "Teaching ward warm white lettering"
+        },
+        {
+          "name": "MOLT_exhibit_batch_Exhibit_bright_readable_type",
+          "triangles": 240,
+          "material": "Exhibit bright readable type"
+        },
+        {
+          "name": "MOLT_exhibit_batch_Exhibit_satin_steel",
+          "triangles": 376,
+          "material": "Exhibit satin steel"
+        },
+        {
+          "name": "MOLT_editorial_display_bezel",
+          "triangles": 188,
+          "material": "Exhibit graphite polymer"
+        },
+        {
+          "name": "MOLT_editorial_display_face",
+          "triangles": 188,
+          "material": "Exhibit ivory screen paper"
+        },
+        {
+          "name": "MOLT_editorial_title_bar",
+          "triangles": 188,
+          "material": "Exhibit muted teal"
+        },
+        {
+          "name": "MOLT_exhibit_batch_Exhibit_dark_text",
+          "triangles": 518,
+          "material": "Exhibit dark text"
+        },
+        {
+          "name": "MOLT_exhibit_batch_Exhibit_soft_document_grey",
+          "triangles": 376,
+          "material": "Exhibit soft document grey"
+        },
+        {
+          "name": "MOLT_screen_workflow_card_ORDER",
+          "triangles": 188,
+          "material": "Exhibit desaturated accent"
+        },
+        {
+          "name": "LandingPad_lab_walnut_worktop",
+          "triangles": 188,
+          "material": "Lab warm walnut authored matte"
+        },
+        {
+          "name": "LandingPad_exhibit_batch_Lab_dark_walnut_edge",
+          "triangles": 376,
+          "material": "Lab dark walnut edge"
+        },
+        {
+          "name": "LandingPad_exhibit_batch_Exhibit_graphite_polymer",
+          "triangles": 1316,
+          "material": "Exhibit graphite polymer"
+        },
+        {
+          "name": "LandingPad_exhibit_batch_Exhibit_satin_steel",
+          "triangles": 5264,
+          "material": "Exhibit satin steel"
+        },
+        {
+          "name": "LandingPad_brass_table_accent",
+          "triangles": 188,
+          "material": "Exhibit warm brass trim"
+        },
+        {
+          "name": "LandingPad_matte_display_surface",
+          "triangles": 188,
+          "material": "Exhibit ivory screen paper"
+        },
+        {
+          "name": "LandingPad_exhibit_batch_Exhibit_muted_teal",
+          "triangles": 376,
+          "material": "Exhibit muted teal"
+        },
+        {
+          "name": "LandingPad_screen_title",
+          "triangles": 108,
+          "material": "Exhibit bright readable type"
+        },
+        {
+          "name": "LandingPad_exhibit_batch_Exhibit_dark_text",
+          "triangles": 1649,
+          "material": "Exhibit dark text"
+        },
+        {
+          "name": "LandingPad_synthetic_card_DISRUPTION",
+          "triangles": 188,
+          "material": "Exhibit warning amber"
+        },
+        {
+          "name": "LandingPad_synthetic_card_OPTIONS",
+          "triangles": 188,
+          "material": "Exhibit desaturated accent"
+        },
+        {
+          "name": "LandingPad_synthetic_card_APPROVAL",
+          "triangles": 188,
+          "material": "Exhibit soft document grey"
+        }
+      ],
+      "roleTriangles": 35696,
+      "refs": {
+        "refCrowdDx": {
+          "position": [
+            9.25,
+            0.07999999821186066,
+            -14.25
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "refCrowdDxSign": {
+          "position": [
+            7.869999885559082,
+            1.6399999856948853,
+            -15.850000381469727
+          ],
+          "normal": [
+            0.9999999999999911,
+            0,
+            -1.3435883849943764e-7
+          ]
+        },
+        "refMolt": {
+          "position": [
+            9.793999671936035,
+            0.07999999821186066,
+            -5.09499979019165
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "refMoltSign": {
+          "position": [
+            9.800000190734863,
+            0.8199999928474426,
+            -6.204999923706055
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "refLandingPad": {
+          "position": [
+            -6.056000232696533,
+            0.07999999821186066,
+            -11.99899959564209
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "refLandingPadSign": {
+          "position": [
+            -7.449999809265137,
+            1.149999976158142,
+            -12
+          ],
+          "normal": [
+            0.9999999999999911,
+            0,
+            -1.3435883849943764e-7
+          ]
+        }
+      },
+      "physics": [
+        [
+          -7.849999904632568,
+          0.5,
+          -12,
+          0.76,
+          0.86,
+          2.06
+        ]
+      ],
+      "camera": [
+        [
+          -7.85,
+          0.5,
+          -12,
+          0.7600000000000007,
+          0.8599999999999999,
+          2.0599999999999987
+        ],
+        [
+          -7.535,
+          1.27,
+          -12,
+          0.17999999999999972,
+          0.6400000000000001,
+          1.1600000000000001
+        ],
+        [
+          9.1,
+          1.28,
+          -6.53,
+          0.5799999999999983,
+          0.33999999999999986,
+          0.16000000000000014
+        ]
+      ]
+    },
+    "projectDestination": null,
+    "projectVisited": [],
+    "guided": false,
+    "mode": "none",
+    "stage": 1,
+    "xyz": [
+      0,
+      0.08,
+      -0.7697712182998657
+    ],
+    "bearing": 0.25082640859927113,
+    "speed": 0.8192977734974807,
+    "reduced": false,
+    "hero": {
+      "variant": "hero",
+      "meshesVertices": 13031,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Eye whites",
+        "Eyes",
+        "Hero badge portrait",
+        "Hero brows",
+        "Hero cotton garment lining",
+        "Hero dark curl groom",
+        "Hero eye pupil",
+        "Hero skin PBR",
+        "Hero white tailored cotton",
+        "Rocketbox 04 teal V-neck scrub cloth",
+        "Rocketbox authored white coat teal textile skin",
+        "Rocketbox leather shoes",
+        "Rocketbox shoe sole",
+        "Rocketbox stethoscope"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": true,
+      "actualRocketboxCoat": true,
+      "joints": 80,
+      "donorPBR": {
+        "Rocketbox authored white coat teal textile skin": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox stethoscope": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox shoe sole": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox leather shoes": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox 04 teal V-neck scrub cloth": {
+          "metalness": 0,
+          "metalnessMap": false
+        }
+      },
+      "actualLegacyCoat": false
+    },
+    "staff": [
+      {
+        "role": "reception",
+        "position": [
+          -5.6,
+          0.08,
+          -6.55
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      },
+      {
+        "role": "nurse",
+        "position": [
+          9.8,
+          0.08,
+          -7.7
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      },
+      {
+        "role": "rounds",
+        "position": [
+          -4.940823078155518,
+          0.08,
+          8.390961647033691
+        ],
+        "yaw": -0.46134325866066683,
+        "mode": "move",
+        "identity": {
+          "variant": "rounds-staff",
+          "meshesVertices": 22936,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Eye whites",
+            "Eyes",
+            "Leather shoes",
+            "Rounds badge ink",
+            "Rounds badge portrait",
+            "Rounds brows",
+            "Rounds eye pupil",
+            "Rounds graphite trousers",
+            "Rounds groom dark crop",
+            "Rounds groom subtle highlights",
+            "Rounds navy clinic cotton",
+            "Rounds navy garment lining",
+            "Rounds sewn jacket trim",
+            "Rounds skin PBR",
+            "Rounds soft blue scrub",
+            "Shoe sole"
+          ],
+          "actualRoundsJacket": true,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": false
+        }
+      },
+      {
+        "role": "consultant",
+        "position": [
+          5.2,
+          0.08,
+          4.45
+        ],
+        "yaw": -2.876162296940873,
+        "mode": "dwell",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      }
+    ],
+    "quality": "high",
+    "ready": true,
+    "goldenMounted": true
+  }
+}
