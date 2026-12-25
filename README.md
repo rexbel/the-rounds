@@ -2,9 +2,9 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the standalone public edition, with an original procedural control-room arrival, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-![Actual native courtyard and authored clinician from the Rocketbox milestone](docs/screenshots/rocketbox-game.png)
+![Actual public campus and authored clinician](docs/screenshots/phase-public-experience-campus.png)
 
-*Actual WebGL capture of the authored clinician and Golden Entrance exterior, retained by the completed campus. This is a running scene, not the aspirational concept image.*
+*Actual 1440 × 810 native WebGL canvas capture of this public edition, with the campus directory and autumn oak canopy. The navigation HTML is not included in this canvas capture.*
 
 [Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
@@ -56,9 +56,9 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-![Historical authored clinician and campus directory on the original introduction stage](docs/screenshots/rocketbox-intro.png)
+![Actual public edition entry stage](docs/screenshots/phase-public-experience-entry.png)
 
-*Historical Rocketbox milestone; the current public edition replaces this entry scene with original control-room geometry.*
+*Actual native 1440 × 810 WebGL canvas capture of the original public control room. The responsive navigation HTML is not included; direct exhibit, Begin, Guide and portrait close/focus were independently checked in the browser.*
 
 ## How it works
 
