@@ -1,6 +1,12 @@
 # Visual archive: from concept to real-time scene
 
-## Current campus source release
+## Latest D1b material correction
+
+![Matched 100% actual native before/after target crops](screenshots/d1b-native-target-crops.png)
+
+Baseline on the left, D1b on the right. Three exact matched view-pairs document the scoped ceiling/fascia and glass correction. [Full native frames](screenshots/d1b-native-matched-full.png) · [D1b material evidence and verification](d1b-glass-ceiling.md).
+
+## Completed campus source milestone
 
 ![Authored clinician in retained Golden courtyard](screenshots/rocketbox-game.png)
 

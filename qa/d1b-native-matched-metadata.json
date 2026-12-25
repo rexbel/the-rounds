@@ -1,0 +1,1352 @@
+{
+  "entrance": {
+    "matches": {
+      "actualViewport": true,
+      "framebuffer": true,
+      "camera": true,
+      "quaternion": true,
+      "projection": true,
+      "fov": true,
+      "exposure": true,
+      "quality": true,
+      "reduced": true,
+      "readiness": true,
+      "stagedActorPose": true
+    },
+    "baseline": {
+      "frame": "entrance",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        1.0334638186064635,
+        2.3400000000000003,
+        13.684887712100743
+      ],
+      "quaternion": [
+        -0.03522392060992227,
+        0.1295523221040612,
+        0.004605080910143263,
+        0.9909360546897676
+      ],
+      "projection": [
+        0.8661740421457028,
+        0,
+        0,
+        0,
+        0,
+        1.5398649638145827,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 66,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          0,
+          0.08,
+          9.8
+        ],
+        "yaw": 3.141592653589793,
+        "actualGuidePosition": [
+          0,
+          0.07999999821186066,
+          9.800000190734863
+        ],
+        "actualGuideYaw": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 8.966000000011949,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "2bbabfb4-a8b3-4470-8f1a-d5c5d8cab820",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "baf4d5c9-30d7-4088-9686-7a60775fed80",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "b1234d89-dc49-4579-bc21-7209a4a97d7c",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "9d8b9a19-0973-43b8-be9c-97420443ba0e",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "5a927427-f61f-47ca-802f-e689a74a12d3",
+            "roughness": 0.1,
+            "metalness": 0.045,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.88,
+            "cache": "rounds architectural fresnel glass golden v2",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "e5a9bb88-7efc-4a4e-80f7-e7b2808bafa4",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "760b8306-f08f-449f-9486-705efc5d42c7",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "frame": "entrance",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        1.0334638186064635,
+        2.3400000000000003,
+        13.684887712100743
+      ],
+      "quaternion": [
+        -0.03522392060992227,
+        0.1295523221040612,
+        0.004605080910143263,
+        0.9909360546897676
+      ],
+      "projection": [
+        0.8661740421457028,
+        0,
+        0,
+        0,
+        0,
+        1.5398649638145827,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 66,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          0,
+          0.08,
+          9.8
+        ],
+        "yaw": 3.141592653589793,
+        "actualGuidePosition": [
+          0,
+          0.07999999821186066,
+          9.800000190734863
+        ],
+        "actualGuideYaw": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 9.878700000000022,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "f2f05904-2e49-4c36-af12-f6a6eaeff446",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "803294a1-3876-42c5-92c4-056435ed7fd9",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "dd48ccc8-9e99-43dd-a077-e1b1dd466528",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "e311aeac-664e-43e3-b465-f004148eb7f3",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "0a41b83a-804b-4580-bc24-75c0fe94fffd",
+            "roughness": 0.16,
+            "metalness": 0,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.72,
+            "cache": "rounds architectural fresnel glass d1b optical v3",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "cca5c6f5-45e0-4cc8-ae83-52bb484b3a52",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "1a3c3a5e-da34-4202-af18-029aba3954fe",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "changedInputs": {
+      "lookdev.js": [
+        "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4"
+      ],
+      "court-lighting.js": [
+        "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4"
+      ]
+    },
+    "clockNote": "Actual simulation clocks differ; reduced motion disables rain and ambient motion, fixed camera and staged neutral actor for static material comparison."
+  },
+  "reception": {
+    "matches": {
+      "actualViewport": true,
+      "framebuffer": true,
+      "camera": true,
+      "quaternion": true,
+      "projection": true,
+      "fov": true,
+      "exposure": true,
+      "quality": true,
+      "reduced": true,
+      "readiness": true,
+      "stagedActorPose": true
+    },
+    "baseline": {
+      "frame": "reception",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        -0.17975070071809274,
+        3.4699999999999998,
+        -0.49425204824291
+      ],
+      "quaternion": [
+        -0.16436142148730806,
+        0.374137227806681,
+        0.06756157016376263,
+        0.9101879433022667
+      ],
+      "projection": [
+        0.9001881725855909,
+        0,
+        0,
+        0,
+        0,
+        1.6003345290410504,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 64,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          -3.45,
+          0.08,
+          -3.8
+        ],
+        "yaw": 3.141592653589793,
+        "actualGuidePosition": [
+          -3.249676465988159,
+          0.08,
+          -3.65985107421875
+        ],
+        "actualGuideYaw": [
+          2.602332759460438e-17,
+          -0.4619255247389217,
+          2.602332759460438e-17,
+          0.8869187164530197
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 24.56610000001157,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "2bbabfb4-a8b3-4470-8f1a-d5c5d8cab820",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "baf4d5c9-30d7-4088-9686-7a60775fed80",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "b1234d89-dc49-4579-bc21-7209a4a97d7c",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "9d8b9a19-0973-43b8-be9c-97420443ba0e",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "5a927427-f61f-47ca-802f-e689a74a12d3",
+            "roughness": 0.1,
+            "metalness": 0.045,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.88,
+            "cache": "rounds architectural fresnel glass golden v2",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "e5a9bb88-7efc-4a4e-80f7-e7b2808bafa4",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "760b8306-f08f-449f-9486-705efc5d42c7",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "frame": "reception",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        -0.17975070071809274,
+        3.4699999999999998,
+        -0.49425204824291
+      ],
+      "quaternion": [
+        -0.16436142148730806,
+        0.374137227806681,
+        0.06756157016376263,
+        0.9101879433022667
+      ],
+      "projection": [
+        0.9001881725855909,
+        0,
+        0,
+        0,
+        0,
+        1.6003345290410504,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 64,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          -3.45,
+          0.08,
+          -3.8
+        ],
+        "yaw": 3.141592653589793,
+        "actualGuidePosition": [
+          -3.249663829803467,
+          0.08,
+          -3.659843921661377
+        ],
+        "actualGuideYaw": [
+          2.602309268525697e-17,
+          -0.4619280472956626,
+          2.602309268525697e-17,
+          0.8869174026489818
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 25.478999999999548,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "f2f05904-2e49-4c36-af12-f6a6eaeff446",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "803294a1-3876-42c5-92c4-056435ed7fd9",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "dd48ccc8-9e99-43dd-a077-e1b1dd466528",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "e311aeac-664e-43e3-b465-f004148eb7f3",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "0a41b83a-804b-4580-bc24-75c0fe94fffd",
+            "roughness": 0.16,
+            "metalness": 0,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.72,
+            "cache": "rounds architectural fresnel glass d1b optical v3",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "cca5c6f5-45e0-4cc8-ae83-52bb484b3a52",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "1a3c3a5e-da34-4202-af18-029aba3954fe",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "changedInputs": {
+      "lookdev.js": [
+        "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4"
+      ],
+      "court-lighting.js": [
+        "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4"
+      ]
+    },
+    "clockNote": "Actual simulation clocks differ; reduced motion disables rain and ambient motion, fixed camera and staged neutral actor for static material comparison."
+  },
+  "ward": {
+    "matches": {
+      "actualViewport": true,
+      "framebuffer": true,
+      "camera": true,
+      "quaternion": true,
+      "projection": true,
+      "fov": true,
+      "exposure": true,
+      "quality": true,
+      "reduced": true,
+      "readiness": true,
+      "stagedActorPose": true
+    },
+    "baseline": {
+      "frame": "ward",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        11.585762891764093,
+        3.2199905035473204,
+        -10.908034261440406
+      ],
+      "quaternion": [
+        -0.1708956418522503,
+        0.29543416316511645,
+        0.053801917365347104,
+        0.9384128561132604
+      ],
+      "projection": [
+        0.9001881725855909,
+        0,
+        0,
+        0,
+        0,
+        1.6003345290410504,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 64,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          9.25,
+          0.08,
+          -14.25
+        ],
+        "yaw": -2.25,
+        "actualGuidePosition": [
+          9.453812599182129,
+          0.08,
+          -14.112970352172852
+        ],
+        "actualGuideYaw": [
+          -2.5256144579985574e-17,
+          -0.8825961246132695,
+          -2.5256144579985574e-17,
+          0.47013198233861725
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 44.149300000012076,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "2bbabfb4-a8b3-4470-8f1a-d5c5d8cab820",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "baf4d5c9-30d7-4088-9686-7a60775fed80",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "b1234d89-dc49-4579-bc21-7209a4a97d7c",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "9d8b9a19-0973-43b8-be9c-97420443ba0e",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "5a927427-f61f-47ca-802f-e689a74a12d3",
+            "roughness": 0.1,
+            "metalness": 0.045,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.88,
+            "cache": "rounds architectural fresnel glass golden v2",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "e5a9bb88-7efc-4a4e-80f7-e7b2808bafa4",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "760b8306-f08f-449f-9486-705efc5d42c7",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "frame": "ward",
+      "hashes": {
+        "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+        "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+        "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+        "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+        "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+        "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+        "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+        "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+        "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+        "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+        "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+        "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+        "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+        "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+        "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+        "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+        "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+        "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+        "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+        "lookdev.js": "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4",
+        "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+        "court-lighting.js": "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4",
+        "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+        "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+        "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+        "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+        "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+        "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+        "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+        "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+        "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+        "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+        "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+        "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+        "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+        "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+        "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+        "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+        "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+        "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+        "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+        "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+        "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+      },
+      "actualViewport": [
+        1440,
+        810
+      ],
+      "framebuffer": [
+        1440,
+        810
+      ],
+      "pixelRatio": 1,
+      "camera": [
+        11.585762891764093,
+        3.2199905035473204,
+        -10.908034261440406
+      ],
+      "quaternion": [
+        -0.1708956418522503,
+        0.29543416316511645,
+        0.053801917365347104,
+        0.9384128561132604
+      ],
+      "projection": [
+        0.9001881725855909,
+        0,
+        0,
+        0,
+        0,
+        1.6003345290410504,
+        0,
+        0,
+        0,
+        0,
+        -1.0010005002501252,
+        -1,
+        0,
+        0,
+        -0.16008004002001003,
+        0
+      ],
+      "fov": 64,
+      "exposure": 1,
+      "quality": "high",
+      "reduced": true,
+      "pose": {
+        "anchor": [
+          9.25,
+          0.08,
+          -14.25
+        ],
+        "yaw": -2.25,
+        "actualGuidePosition": [
+          9.455334663391113,
+          0.08,
+          -14.111584663391113
+        ],
+        "actualGuideYaw": [
+          -2.5306363424898773e-17,
+          -0.8828810217236717,
+          -2.5306363424898773e-17,
+          0.4695967434727008
+        ],
+        "rigKind": "rocketbox"
+      },
+      "clock": 45.06240000000014,
+      "readiness": {
+        "material": 1,
+        "window": 1,
+        "slateAlbedo": 1,
+        "slateDetail": 1,
+        "court": 1,
+        "hdri": true
+      },
+      "actualMaterials": {
+        "Brushed brass": [
+          {
+            "uuid": "f2f05904-2e49-4c36-af12-f6a6eaeff446",
+            "roughness": 0.28999999165534973,
+            "metalness": 0.699999988079071,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural-d1b-fascia",
+            "color": "a68353"
+          }
+        ],
+        "Powder coated metal": [
+          {
+            "uuid": "803294a1-3876-42c5-92c4-056435ed7fd9",
+            "roughness": 0.3,
+            "metalness": 0.47999998927116394,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-false-metal-metal-1.1_0.34-0.005-0.26-procedural",
+            "color": "292f31"
+          }
+        ],
+        "American walnut": [
+          {
+            "uuid": "dd48ccc8-9e99-43dd-a077-e1b1dd466528",
+            "roughness": 0.550000011920929,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-wood-wood-0.9_0.4-0.007-0.48-walnut-d1b-deck",
+            "color": "66472f"
+          }
+        ],
+        "Facade tinted glass": [
+          {
+            "uuid": "e311aeac-664e-43e3-b465-f004148eb7f3",
+            "roughness": 0.14000000059604645,
+            "metalness": 0.3400000035762787,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Facade tinted glass",
+            "color": "33434b"
+          }
+        ],
+        "Atrium Glass": [
+          {
+            "uuid": "0a41b83a-804b-4580-bc24-75c0fe94fffd",
+            "roughness": 0.16,
+            "metalness": 0,
+            "opacity": 0.135,
+            "transparent": true,
+            "depthWrite": false,
+            "envMapIntensity": 0.72,
+            "cache": "rounds architectural fresnel glass d1b optical v3",
+            "color": "afc5ce"
+          }
+        ],
+        "Terrazzo pale": [
+          {
+            "uuid": "cca5c6f5-45e0-4cc8-ae83-52bb484b3a52",
+            "roughness": 0.4,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-golden-v1-false-true-stone-stone-1.65_1.65-0.02-0.5-procedural",
+            "color": "b9956b"
+          }
+        ],
+        "Cool lit glass": [
+          {
+            "uuid": "1a3c3a5e-da34-4202-af18-029aba3954fe",
+            "roughness": 0.20000000298023224,
+            "metalness": 0,
+            "opacity": 1,
+            "transparent": false,
+            "depthWrite": true,
+            "envMapIntensity": 1,
+            "cache": "rounds-facade-interior-v3-Cool lit glass",
+            "color": "839caa"
+          }
+        ]
+      }
+    },
+    "changedInputs": {
+      "lookdev.js": [
+        "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+        "055b4313ca887bf59f6863a131a487f70af12236ab095b2c192408b812946ac4"
+      ],
+      "court-lighting.js": [
+        "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+        "5e8b7259041d57e666804b9ae88b00e8eb1d20020afba4249320e877232502b4"
+      ]
+    },
+    "clockNote": "Actual simulation clocks differ; reduced motion disables rain and ambient motion, fixed camera and staged neutral actor for static material comparison."
+  }
+}

@@ -46,7 +46,7 @@ npm run build
 npm run dev
 ```
 
-Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus runtime; earlier checkpoints are preserved in the milestone history below.
+Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus with the D1b scoped material correction; earlier checkpoints are preserved in the milestone history below.
 
 **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
@@ -66,9 +66,17 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 [Architecture background](docs/architecture.md) · [Completed campus integration](docs/campus-completion.md) · [Authored clinician and motion](docs/rocketbox-hero-runtime.md)
 
+## Latest material refinement · D1b
+
+![Matched native entrance, brass fascia and walnut ceiling before versus D1b](docs/screenshots/d1b-native-target-crops.png)
+
+*Actual 100% browser crops: completed-campus baseline on the left, D1b on the right. The ward ceiling moiré and repetitive fascia highlight are substantially reduced; glazing is a subtle thin-dielectric approximation, not ray-traced refraction. This is a scoped material correction, not a broad relight or a concept-fidelity score.*
+
+The update changes only two runtime material implementations (`lookdev.js`, `court-lighting.js`). It preserves the original role geometry, collision, actors, navigation, paving, foliage, global light/exposure, and 12 protected generated material shader fingerprints. Both the completed-campus and original fallback hospital have the targeted satin material correction. [Full matched browser frames](docs/screenshots/d1b-native-matched-full.png) · [D1b design rationale, optical scope, provenance and validation](docs/d1b-glass-ceiling.md).
+
 ## Verification and reproduction
 
-The current archived Campus Completion qualification passed **78 actual native workflow checks** (48 original + 30 campus), 39 exact runtime/source/asset hashes, three mounted physical project destinations and 35,696 added role triangles. The actual authored player has 80 joints. Recorded motion covered 6,411 anatomical samples across three moving actors; all measured travel was direction-aligned with zero backwards distance. Same-hash missing/wrong-role campus assets and false physical visit stamps must fail the release gate despite graceful fallback behavior.
+The current D1b native qualification passed **95 actual workflow checks** (48 original + 30 completed campus + 17 missing-campus fallback), 39 exact runtime/source/asset hashes and 6,462 recorded motion samples. It validates three actual mounted project destinations, 35,696 added role triangles, the 80-joint player, 12 protected shader fingerprints, four ceiling faces, 24 brass fascia faces and two actual glass material instances. The matched visual comparison separately binds 43 input fingerprints. Same-hash fallback cannot count as successful mounted campus, and direct reading cannot award a physical visit.
 
 Re-run the automated regression suite and the exact recorded native evidence:
 
@@ -76,13 +84,13 @@ Re-run the automated regression suite and the exact recorded native evidence:
 npm ci
 npm test
 npm run build
-gzip -dc qa/evidence/native-campus-final.json.gz > /tmp/rounds-campus-motion.json
-npm run qa:campus-release -- /tmp/rounds-campus-motion.json
+gzip -dc qa/evidence/native-d1b-final.json.gz > /tmp/rounds-d1b-motion.json
+npm run qa:d1b-release -- /tmp/rounds-d1b-motion.json
 ```
 
-The native verifier checks actual mounted geometry, marker directions, collision proxies, actor and material identity, physical visit state, and the required original and campus workflow checks. The recorded capture is evidence from the specified build and hardware, not a promise about every device. [Full current test report and negative controls](docs/campus-completion.md) · [Independent motion QA](docs/game-quality-gate.md) · [Native collector](qa/native-campus-collector/native-test/CAMPUS-QA.md).
+The D1b verifier includes the full campus verifier and checks actual mounted material identities, compiled shader cache evidence and original-hospital fallback, in addition to geometry, collision, actor identities, physical visit state and workflows. This replays recorded native evidence for the exact source, not a claim about every device. [Current D1b proof and negative controls](docs/d1b-glass-ceiling.md) · [Historical campus verification](docs/campus-completion.md) · [Independent motion QA](docs/game-quality-gate.md) · [D1b native collector](qa/d1b-native-collector/native-test/D1B-QA.md).
 
-**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. Some ceiling moiré, stylized anatomy and foreground occlusion remain; the aspirational concept is not an achieved photorealistic score or a claimed 90% match.
+**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. D1b substantially removes the measured target ceiling moiré; stylized anatomy, other surface details and foreground occlusion still limit fidelity. The aspirational concept is not an achieved photorealistic score or a claimed 90% match.
 
 ## Knowledge archive
 
@@ -98,6 +106,7 @@ Each milestone records why it changed, what was delivered, how to reproduce it, 
 | Golden Entrance | [Actual visual comparison, subjective rubric, and limits](docs/golden-entrance-visual-gate.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/golden-entrance) |
 | Rocketbox clinician | [Authored model, exact runtime and physical motion](docs/rocketbox-release.md) · [Local art pipeline](docs/local-art-pipeline.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/rocketbox-clinician) |
 | Campus completion | [Room assets and portfolio discovery](docs/campus-completion.md) · [Verified source archive](https://github.com/rexbel/the-rounds/tree/phase-c/campus-completion) |
+| D1b material correction (current) | [Matched native optical/material proof](docs/d1b-glass-ceiling.md) · [Reproducible source-bound gate and capture](qa/d1b-native-collector/native-test/D1B-QA.md) |
 
 The [local Blender / Metal benchmark](docs/local-art-pipeline.md) documents the actual workflow change, source asset choices, rejected modeling attempts, and a verified 4.79× GPU rendering speedup in one warmed fixed scene. [Decision log](docs/decision-log.md), [design plan](docs/The_Rounds_V3_Design_and_Build_Plan.md), [Phase B plan](docs/phase-b-design-plan.md), and [contributing guide](CONTRIBUTING.md) preserve the reasoning and development history. Earlier verification documents describe historical checkpoints, not current release authorization.
 
