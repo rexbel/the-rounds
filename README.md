@@ -145,3 +145,21 @@ This isolated visual iteration adopts Microsoft Rocketbox's professionally autho
 Fresh checkout: `npm ci && npm test && npm run build`. Verify the actual accepted native telemetry with `gzip -dc qa/evidence/rocketbox-native-motion-telemetry.json.gz > /tmp/rocketbox-native-motion.json` and `npm run qa:rocketbox-release -- /tmp/rocketbox-native-motion.json`. Prior premium playable model is included for explicit fallback and historical reproducibility, not as a separate accepted release. This source archive is not a deployment or stable promotion.
 
 Public archive editable Blender filepath metadata was neutralized without altering geometry, rig, packed textures, GLBs or runtime. See [native Blender semantic verification](qa/archive-blender-verification/README.md).
+
+## Phase C · Campus completion source archive
+
+![Actual campus Crowd Dx teaching ward visit](docs/screenshots/campus-crowd-dx.png)
+
+![Actual campus Product Operations / MOLT exhibit](docs/screenshots/campus-molt.png)
+
+![Actual campus LandingPad lab exhibit](docs/screenshots/campus-landingpad.png)
+
+### Campus completion · The Night Shift
+
+The authored-clinician milestone now has three purposeful project destinations in the existing hospital: Teaching Ward / Crowd Dx (fictional clue collaboration), Product Operations / MOLT (generic editorial design study, not a clinical product), and the west Innovation Lab / LandingPad (nonclinical travel recovery). The original career reception and Enlace evidence-first case remain available. A shared directory always provides direct access; optionally guide the avatar to the actual physical plaque to discover each exhibit. Reading a project or reviewing the synthetic Enlace example before entry never awards a physical visit or completes the core rounds.
+
+[Art source and provenance](assets/campus-completion/README.md) · [Campus integration](docs/campus-completion.md) · [Local production workflow](docs/local-art-pipeline.md). The new opt-in hospital asset preserves the original hospital as a validated fallback, and all original other characters and Golden Entrance assets are unchanged. Verify with `npm run test`, `npm run build`, and `npm run qa:campus-release -- <native-motion.json>`; historical gates document the earlier milestones only.
+
+Fresh checkout: `npm ci && npm test && npm run build`; verify exact recorded native release evidence with `gzip -dc qa/evidence/native-campus-final.json.gz > /tmp/rounds-campus-native.json` and `npm run qa:campus-release -- /tmp/rounds-campus-native.json`. Source archive only; no stable merge or public Site deployment.
+
+The public campus editable Blender copies preserve original mesh and packed-image content with neutral filepath metadata; see [native Blender evidence](qa/archive-blender-verification/README.md#campus-completion-archive).

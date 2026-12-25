@@ -1,0 +1,105 @@
+{
+  "baseline_sha256": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+  "removed_source_counts": {
+    "Hospital patient bed lower chassis": 188,
+    "Patient bed rail support": 92,
+    "Patient bed rail support.001": 92,
+    "Patient bed rail support.002": 92,
+    "Patient bed rail support.003": 92,
+    "Patient bed side rail L": 12,
+    "Patient bed side rail R": 12,
+    "Hospital bed frame": 188,
+    "Patient bed headboard": 188,
+    "Patient bed footboard": 188,
+    "Interior signage CARE TEAM": 101,
+    "Interior signage 02  PATIENT ROOM.001": 161,
+    "Interior signage SIMULATED CARE CONTEXT": 229,
+    "Upholstery light Architectural Batch": 36,
+    "Bed caster": 92,
+    "Bed caster.001": 92,
+    "Bed caster.002": 92,
+    "Bed caster.003": 92,
+    "Hospital mattress": 188,
+    "Patient pillow": 188,
+    "Hospital linen quilt": 188,
+    "Privacy curtain textile Architectural Batch": 144
+  },
+  "before_triangles": 120243,
+  "after_triangles": 117496,
+  "removed_triangles": 2747,
+  "changed_primitives": [
+    {
+      "node": "Powder coated metal / merged geometry",
+      "primitive": 0,
+      "material": "Powder coated metal",
+      "removed": 188,
+      "original": 16828,
+      "remaining": 16640
+    },
+    {
+      "node": "Brushed steel / merged geometry",
+      "primitive": 0,
+      "material": "Brushed steel",
+      "removed": 392,
+      "original": 1920,
+      "remaining": 1528
+    },
+    {
+      "node": "Hospital porcelain / merged geometry",
+      "primitive": 0,
+      "material": "Hospital porcelain",
+      "removed": 564,
+      "original": 2316,
+      "remaining": 1752
+    },
+    {
+      "node": "Cream clinical lettering / merged geometry",
+      "primitive": 0,
+      "material": "Cream clinical lettering",
+      "removed": 491,
+      "original": 3523,
+      "remaining": 3032
+    },
+    {
+      "node": "Upholstery light / merged geometry",
+      "primitive": 0,
+      "material": "Upholstery light",
+      "removed": 36,
+      "original": 1540,
+      "remaining": 1504
+    },
+    {
+      "node": "Rubber / merged geometry",
+      "primitive": 0,
+      "material": "Rubber",
+      "removed": 368,
+      "original": 3420,
+      "remaining": 3052
+    },
+    {
+      "node": "Cotton / merged geometry",
+      "primitive": 0,
+      "material": "Cotton",
+      "removed": 376,
+      "original": 376,
+      "remaining": 0
+    },
+    {
+      "node": "Hospital linen quilt",
+      "primitive": 0,
+      "material": "Hospital teal",
+      "removed": 188,
+      "original": 188,
+      "remaining": 0
+    },
+    {
+      "node": "Privacy curtain textile Architectural Batch",
+      "primitive": 0,
+      "material": "Privacy curtain textile",
+      "removed": 144,
+      "original": 144,
+      "remaining": 0
+    }
+  ],
+  "preserved_prefix_binary_bytes": 6252492
+}

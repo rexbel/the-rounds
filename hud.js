@@ -23,10 +23,10 @@ export function setDirectoryPhase(playing,plannedPosition,plannedTarget){
  panel.querySelector('.map-svg').setAttribute('aria-label',playing?'North-oriented campus map with your current position':'North-oriented campus map with planned arrival position, not live navigation');
  if(!playing){for(const marker of mapPlayers)marker.setAttribute('transform',`translate(${fmt(plannedPosition.x)} ${fmt(plannedPosition.z)}) rotate(0)`);for(const marker of mapTargets){marker.setAttribute('cx',fmt(plannedTarget.x));marker.setAttribute('cy',fmt(plannedTarget.z));}for(const path of mapRoutes)path.setAttribute('points','');$('#map-status').textContent='Planned start: Arrival court · Heading N. Live navigation begins after Begin rounds.';}
 }
-export function updateRouteHUD({data,stage,pos,yaw,waypoints,context,modal,camera}){
+export function updateRouteHUD({data,stage,pos,yaw,waypoints,context,modal,camera,projectDestination=null}){
  const distance=Math.hypot(pos.x-data.target.x,pos.z-data.target.z), near=distance<(stage===1?1.50:1.35);
  const walking=waypoints.length>0;
- const distanceLabel=stage===3?'Evidence reviewed':near?'Destination reached':`${Math.max(1,Math.round(distance))} m ${walking?'· underway':'away'}`;
+ const distanceLabel=stage===3&&!projectDestination?'Evidence reviewed':near?'Destination reached':`${Math.max(1,Math.round(distance))} m ${walking?'· underway':'away'}`;
  if($('#distance').textContent!==distanceLabel)$('#distance').textContent=distanceLabel;
  setGuideLabel(walking,near&&stage!==0);
  const facing=headingDegrees(yaw);
@@ -36,7 +36,7 @@ export function updateRouteHUD({data,stage,pos,yaw,waypoints,context,modal,camer
  const routePoints=walking?[pos,...waypoints].map(p=>`${fmt(p.x)},${fmt(p.z)}`).join(' '):'';
  for(const path of mapRoutes)if(path.getAttribute('points')!==routePoints)path.setAttribute('points',routePoints);
  const region=regionAt(pos.x,pos.z);
- const mapStatus=`${region} · Facing ${formatHeading(yaw)}${stage===3?' · Evidence reviewed':` · ${distanceLabel}`}${walking&&!$('#map').hidden?' · Guide paused while map is open':''}`;
+ const mapStatus=`${region} · Facing ${formatHeading(yaw)}${stage===3&&!projectDestination?' · Evidence reviewed':` · ${distanceLabel}`}${walking&&!$('#map').hidden?' · Guide paused while map is open':''}`;
  if($('#map-status').textContent!==mapStatus)$('#map-status').textContent=mapStatus;
  const act=$('#action');act.hidden=modal||!context;
  if(!context||modal)return;
@@ -48,7 +48,7 @@ export function updateRouteHUD({data,stage,pos,yaw,waypoints,context,modal,camer
  const game=$('#game'),w=game.clientWidth,h=game.clientHeight;
  const narrow=w<=760;
  let x=w*(point.x*.5+.5),y=h*(.5-point.y*.5);
- if(point.z>1||point.z< -1||Math.abs(point.x)>1.05||Math.abs(point.y)>1.05){if(context.kind==='directory'){act.hidden=true;return}x=w*.50;y=h*.72;}
+ if(point.z>1||point.z< -1||Math.abs(point.x)>1.05||Math.abs(point.y)>1.05){if(context.kind==='directory'||context.kind==='project'){act.hidden=true;return}x=w*.50;y=h*.72;}
  const margin=Math.min(w*.48,124);
  act.style.left=`${Math.max(margin,Math.min(w-margin,x))}px`;
  const topSafe=narrow?Math.min(222,h*.58):112;act.style.top=`${Math.max(topSafe,Math.min(h-105,y))}px`;

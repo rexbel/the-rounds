@@ -1,0 +1,13 @@
+<checkout>/patient-room-study/validate_campus.py:43: RuntimeWarning: divide by zero encountered in matmul
+  v=acc(q['attributes']['POSITION']);p=(np.c_[v,np.ones(len(v))]@W(i).T)[:,:3];assert np.isfinite(p).all();allp.append(p);t+=b['accessors'][q['indices']]['count']//3;draws+=1;materials.append(b['materials'][q['material']]['name'])
+<checkout>/patient-room-study/validate_campus.py:43: RuntimeWarning: overflow encountered in matmul
+  v=acc(q['attributes']['POSITION']);p=(np.c_[v,np.ones(len(v))]@W(i).T)[:,:3];assert np.isfinite(p).all();allp.append(p);t+=b['accessors'][q['indices']]['count']//3;draws+=1;materials.append(b['materials'][q['material']]['name'])
+<checkout>/patient-room-study/validate_campus.py:43: RuntimeWarning: invalid value encountered in matmul
+  v=acc(q['attributes']['POSITION']);p=(np.c_[v,np.ones(len(v))]@W(i).T)[:,:3];assert np.isfinite(p).all();allp.append(p);t+=b['accessors'][q['indices']]['count']//3;draws+=1;materials.append(b['materials'][q['material']]['name'])
+ROLE ward bounds [  7.70499992   0.08       -17.81299959] [ 11.5799998    3.11879206 -12.54199981] triangles 23217
+ROLE molt bounds [ 8.81000039  0.63960602 -6.62999997] [10.15649924  1.44499996 -6.21099996] triangles 2262
+ROLE landingpad bounds [ -8.20999992   0.081      -13.02499998] [ -7.45150006   1.58499989 -10.97500002] triangles 10217
+PASS actual baseline binary/indices/attributes/ref and scoped variant {"sha256": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36", "base_sha256": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7", "bytes": 8713580, "base_binary_prefix_identical": 6252492, "base_node_count": 68, "base_original_triangles": 120243, "retired_exact_triangles": 2747, "retained_original_triangles": 117496, "added_triangles": 35696, "added_draw_primitives": 35, "new_mesh_nodes": 34, "role_bounds": {"ward": [[7.704999923706055, 0.07999999821186066, -17.812999590710408], [11.579999804496765, 3.118792059195907, -12.541999811010687]], "molt": [[8.810000389814377, 0.6396060223298373, -6.629999965429306], [10.156499236822128, 1.4449999630451202, -6.21099996220046]], "landingpad": [[-8.209999918937683, 0.08099999837577343, -13.024999976158142], [-7.451500064693391, 1.5849998891353607, -10.975000023841858]]}}
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:31:14)
+
+Blender quit

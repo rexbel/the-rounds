@@ -15,6 +15,7 @@ const heroEnabled=fs.existsSync('playable-doctor.js');
 if(heroEnabled)required.push('playable-doctor.js','public/models/playable-doctor.glb');
 const rocketbox=fs.existsSync('rocketbox-hero.js');
 if(rocketbox)required.push('rocketbox-motion.js','rocketbox-hero.js','public/models/playable-doctor-rocketbox.glb');
+if(fs.existsSync('campus-projects.js'))required.push('campus-projects.js','campus-project-routes.js','campus-project-ui.js','public/models/hospital-completed-campus.glb');
 const scenarios=['staff-side','player-reversal','guided-entrance','reduced'];
 const failures=[];
 const add=(code,detail,recommendedFix)=>failures.push({code,detail,recommendedFix});

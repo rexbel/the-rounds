@@ -1,0 +1,572 @@
+{
+  "hashes": {
+    "main.js": "6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5",
+    "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+    "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+    "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+    "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+    "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+    "entry-experience.js": "d2f86b3e48d0d313fc4f3c5133e986b2c222550a35f7901e7ac82f614148ced7",
+    "campus-map.js": "ec1c57e3fba259d5ad0de2629f8a624d0e726bd24f8d0c7d677da0cc14b8a160",
+    "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+    "index.html": "0d54ed2feb3dd1d17dd515ba933c762498d67976cbd17aef2f3423b506f04510",
+    "style.css": "04d5ff3d29609978440102964827467c150ed7921930a85b8777a633ab5d01cd",
+    "camera-rig.js": "8bc12856b919eafb0572d2e5daf548f130d592b798eb030c9f5e87add9617ed8",
+    "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+    "hud.js": "44a872412652a5360c074b44352e23d9b7efcd1a604d4dccf13142e22d425586",
+    "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+    "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+    "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+    "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+    "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+    "lookdev.js": "44deff2c44c9a9e53141faa81890a468473fd0e736a991e97eb2bf36845f520a",
+    "surface-atlas.js": "dfad8220cbb3127d2354f95c24d4e0e10dc98e1b33a812511edbfc3bfc870ee1",
+    "court-lighting.js": "509eec8324a19d0310bf917d1472525a8890f100415cc8a8267cc8a0a56269b9",
+    "golden-lighting.js": "884e8f239f99e978805659a38af96b3a97997088457d6ef18ef43f37f4a877f3",
+    "public/models/golden-entrance-details.glb": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+    "public/environment/golden-slate-albedo.webp": "3602b60e609190c9d97810053df8d7ea9102529741e7babaadfeb1957d855c2a",
+    "public/environment/golden-slate-detail.png": "2dab13f8f2983ed9a33dc96c4c0cabce83b8c838a6777280c2cac2e1b2dddef8",
+    "public/environment/court-irradiance.png": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8",
+    "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+    "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+    "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+    "playable-doctor.js": "441c55875bbaa9326d4c7438dfb1f217cfb716de6bbc10c1996fcfeeb8de0f18",
+    "public/models/playable-doctor.glb": "32f81175624c730a227c39e59e22f6411957b13ade239318c5720e1b659d2c17",
+    "rocketbox-motion.js": "d6e4a2ae053feb622d9fb89ceb78008199dbdc3259d16f987f9cc2279621c98b",
+    "rocketbox-hero.js": "1bd81284ed410912e270ed9c1f97df18a37f36aa54d514281d44970484e2b47a",
+    "public/models/playable-doctor-rocketbox.glb": "5849f5c3fc1f06c3104792d777eb2173f4c426729298cd71952699ba55957b0e",
+    "campus-projects.js": "544fd616894ffedc795123a88f8ddc66dc5d2f380f9a8bbd96cf5efd5ce8c9d9",
+    "campus-project-routes.js": "b309b8d62158d8953183abd15ab5ff6e5af3ef837539b76d1df957acf5214f31",
+    "campus-project-ui.js": "381084851f079123a4c9cbfbdc629ea3e7e4daba64c817f82a5c8f23277e6584",
+    "public/models/hospital-completed-campus.glb": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+    "variant": "Completed campus candidate",
+    "collector": "simulation clock + root Euler and actual skinned anatomy"
+  },
+  "variant": "candidate",
+  "started": "2026-12-25T03:26:50.997Z",
+  "completedModes": [],
+  "checks": [
+    "Fallback prestart no guide crowd-dx",
+    "Fallback direct project exercise crowd-dx",
+    "Actual Crowd Dx all clues plus simulated answer and tally",
+    "Fallback prestart no guide molt",
+    "Fallback direct project exercise molt",
+    "Actual MOLT focused card layout",
+    "Actual MOLT generic layout restored",
+    "Fallback prestart no guide landingpad",
+    "Fallback direct project exercise landingpad",
+    "Actual LandingPad third plan source and approval boundary",
+    "Actual original hospital fallback no added roles or proxies",
+    "Fallback direct index only crowd-dx",
+    "Fallback direct index only molt",
+    "Fallback direct index only landingpad",
+    "No late campus swap",
+    "Fallback no physical new map labels",
+    "Fallback existing guide reaches atrium no physical stamps"
+  ],
+  "captures": [],
+  "error": null,
+  "method": "Main renderer.render return-to-return cadence during guided movement. Does not measure GPU utilization or composited presentation.",
+  "visitEvidence": {
+    "initial": [],
+    "direct": {
+      "crowd-dx": [],
+      "molt": [],
+      "landingpad": []
+    },
+    "reset": []
+  },
+  "preparationSeconds": 6.375800000011921,
+  "actualCampus": {
+    "mounted": false,
+    "roles": [],
+    "roleTriangles": 0,
+    "refs": {},
+    "physics": [],
+    "camera": []
+  },
+  "modelIdentity": {
+    "introHero": {
+      "variant": "intro",
+      "meshesVertices": 13031,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Eye whites",
+        "Eyes",
+        "Hero badge portrait",
+        "Hero brows",
+        "Hero cotton garment lining",
+        "Hero dark curl groom",
+        "Hero eye pupil",
+        "Hero skin PBR",
+        "Hero white tailored cotton",
+        "Rocketbox 04 teal V-neck scrub cloth",
+        "Rocketbox authored white coat teal textile skin",
+        "Rocketbox leather shoes",
+        "Rocketbox shoe sole",
+        "Rocketbox stethoscope"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": true,
+      "actualRocketboxCoat": true,
+      "joints": 80,
+      "donorPBR": {
+        "Rocketbox authored white coat teal textile skin": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox stethoscope": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox shoe sole": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox leather shoes": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox 04 teal V-neck scrub cloth": {
+          "metalness": 0,
+          "metalnessMap": false
+        }
+      },
+      "actualLegacyCoat": false
+    },
+    "hero": {
+      "variant": "hero",
+      "meshesVertices": 13031,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Eye whites",
+        "Eyes",
+        "Hero badge portrait",
+        "Hero brows",
+        "Hero cotton garment lining",
+        "Hero dark curl groom",
+        "Hero eye pupil",
+        "Hero skin PBR",
+        "Hero white tailored cotton",
+        "Rocketbox 04 teal V-neck scrub cloth",
+        "Rocketbox authored white coat teal textile skin",
+        "Rocketbox leather shoes",
+        "Rocketbox shoe sole",
+        "Rocketbox stethoscope"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": true,
+      "actualRocketboxCoat": true,
+      "joints": 80,
+      "donorPBR": {
+        "Rocketbox authored white coat teal textile skin": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox stethoscope": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox shoe sole": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox leather shoes": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox 04 teal V-neck scrub cloth": {
+          "metalness": 0,
+          "metalnessMap": false
+        }
+      },
+      "actualLegacyCoat": false
+    },
+    "reception": {
+      "variant": "legacy-doctor",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": false,
+      "actualRocketboxCoat": false,
+      "joints": 13,
+      "donorPBR": {},
+      "actualLegacyCoat": true
+    },
+    "nurse": {
+      "variant": "legacy-doctor",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": false,
+      "actualRocketboxCoat": false,
+      "joints": 13,
+      "donorPBR": {},
+      "actualLegacyCoat": true
+    },
+    "rounds": {
+      "variant": "rounds-staff",
+      "meshesVertices": 22936,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Eye whites",
+        "Eyes",
+        "Leather shoes",
+        "Rounds badge ink",
+        "Rounds badge portrait",
+        "Rounds brows",
+        "Rounds eye pupil",
+        "Rounds graphite trousers",
+        "Rounds groom dark crop",
+        "Rounds groom subtle highlights",
+        "Rounds navy clinic cotton",
+        "Rounds navy garment lining",
+        "Rounds sewn jacket trim",
+        "Rounds skin PBR",
+        "Rounds soft blue scrub",
+        "Shoe sole"
+      ],
+      "actualRoundsJacket": true,
+      "actualHeroCoat": false,
+      "actualRocketboxCoat": false,
+      "joints": 13,
+      "donorPBR": {},
+      "actualLegacyCoat": false
+    },
+    "consultant": {
+      "variant": "legacy-doctor",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": false,
+      "actualRocketboxCoat": false,
+      "joints": 13,
+      "donorPBR": {},
+      "actualLegacyCoat": true
+    }
+  },
+  "success": true,
+  "ended": "2026-12-25T03:27:05.232Z",
+  "gpu": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      2150,
+      1015
+    ],
+    "cssViewport": [
+      1920,
+      907
+    ],
+    "pixelRatio": 1.12
+  },
+  "allSegments": [
+    {
+      "mode": "arrival",
+      "start": 1,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 404,
+      "sampleMilliseconds": 6712.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19.6
+    }
+  ],
+  "active": null,
+  "state": {
+    "actualCampus": {
+      "mounted": false,
+      "roles": [],
+      "roleTriangles": 0,
+      "refs": {},
+      "physics": [],
+      "camera": []
+    },
+    "projectDestination": null,
+    "projectVisited": [],
+    "guided": false,
+    "mode": "none",
+    "stage": 1,
+    "xyz": [
+      0,
+      0.08,
+      -0.8038132190704346
+    ],
+    "bearing": 0.2526747513915988,
+    "speed": 0.3976307943195467,
+    "reduced": false,
+    "hero": {
+      "variant": "hero",
+      "meshesVertices": 13031,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Eye whites",
+        "Eyes",
+        "Hero badge portrait",
+        "Hero brows",
+        "Hero cotton garment lining",
+        "Hero dark curl groom",
+        "Hero eye pupil",
+        "Hero skin PBR",
+        "Hero white tailored cotton",
+        "Rocketbox 04 teal V-neck scrub cloth",
+        "Rocketbox authored white coat teal textile skin",
+        "Rocketbox leather shoes",
+        "Rocketbox shoe sole",
+        "Rocketbox stethoscope"
+      ],
+      "actualRoundsJacket": false,
+      "actualHeroCoat": true,
+      "actualRocketboxCoat": true,
+      "joints": 80,
+      "donorPBR": {
+        "Rocketbox authored white coat teal textile skin": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox stethoscope": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox shoe sole": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox leather shoes": {
+          "metalness": 0,
+          "metalnessMap": false
+        },
+        "Rocketbox 04 teal V-neck scrub cloth": {
+          "metalness": 0,
+          "metalnessMap": false
+        }
+      },
+      "actualLegacyCoat": false
+    },
+    "staff": [
+      {
+        "role": "reception",
+        "position": [
+          -5.6,
+          0.08,
+          -6.55
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      },
+      {
+        "role": "nurse",
+        "position": [
+          9.8,
+          0.08,
+          -7.7
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      },
+      {
+        "role": "rounds",
+        "position": [
+          -5.943480014801025,
+          0.08,
+          8.71851634979248
+        ],
+        "yaw": -1.5695668923869346,
+        "mode": "move",
+        "identity": {
+          "variant": "rounds-staff",
+          "meshesVertices": 22936,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Eye whites",
+            "Eyes",
+            "Leather shoes",
+            "Rounds badge ink",
+            "Rounds badge portrait",
+            "Rounds brows",
+            "Rounds eye pupil",
+            "Rounds graphite trousers",
+            "Rounds groom dark crop",
+            "Rounds groom subtle highlights",
+            "Rounds navy clinic cotton",
+            "Rounds navy garment lining",
+            "Rounds sewn jacket trim",
+            "Rounds skin PBR",
+            "Rounds soft blue scrub",
+            "Shoe sole"
+          ],
+          "actualRoundsJacket": true,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": false
+        }
+      },
+      {
+        "role": "consultant",
+        "position": [
+          5.197005748748779,
+          0.08,
+          4.453296184539795
+        ],
+        "yaw": -0.6990622969408744,
+        "mode": "move",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false,
+          "actualHeroCoat": false,
+          "actualRocketboxCoat": false,
+          "joints": 13,
+          "donorPBR": {},
+          "actualLegacyCoat": true
+        }
+      }
+    ],
+    "quality": "high",
+    "ready": true,
+    "goldenMounted": true
+  }
+}

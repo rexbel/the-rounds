@@ -33,6 +33,7 @@ for(const [,x,y,z,w,h,d] of interiorCameraBoxes)add(x,y,z,w,h,d);
 add(...DIRECTORY.box);
 export const cameraSolids=solids;
 const pad=.22, padded=solids.map(b=>b.clone().expandByScalar(pad));
+const baseCount=solids.length;export function setCampusCameraBoxes(boxes=[]){solids.splice(baseCount);padded.splice(baseCount);for(const [x,y,z,w,h,d] of boxes){const b=new Box3(new Vector3(x-w/2,y-h/2,z-d/2),new Vector3(x+w/2,y+h/2,z+d/2));solids.push(b);padded.push(b.clone().expandByScalar(pad))}}
 const ray=new Ray(),hit=new Vector3(),dir=new Vector3();
 export function clearDistance(origin,end,radius=true){
  const length=dir.subVectors(end,origin).length();if(length<1e-6)return 0;dir.divideScalar(length);ray.set(origin,dir);

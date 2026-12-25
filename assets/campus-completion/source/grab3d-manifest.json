@@ -1,0 +1,55 @@
+{
+ "slug": "hospital-bed",
+ "triangles": 24404,
+ "texture_px": 2048,
+ "triangles_light": 13736,
+ "texture_px_light": 1024,
+ "files": {
+  "glb": {
+   "name": "hospital-bed.glb",
+   "bytes": 1730680
+  },
+  "blend": {
+   "name": "hospital-bed.blend",
+   "bytes": 1374512
+  },
+  "fbx": {
+   "name": "hospital-bed.fbx",
+   "bytes": 3021260
+  },
+  "obj": {
+   "name": "hospital-bed-obj.zip",
+   "bytes": 1331804
+  },
+  "usdz": {
+   "name": "hospital-bed.usdz",
+   "bytes": 2792219
+  },
+  "glb_light": {
+   "name": "hospital-bed-light.glb",
+   "bytes": 788864
+  },
+  "fbx_light": {
+   "name": "hospital-bed-light.fbx",
+   "bytes": 1583644
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "2.218 x 1.108 x 1.131",
+  "triangles": 24404,
+  "textures": "PBR 2048px: base color, roughness, metallic, normal (baked)",
+  "generator": "Created by grab3d",
+  "created": "2026-10-25",
+  "real_size": "adjustable hospital bed with side rails, 2.2 m long, 1.1 m wide, 1.05 m high at the head board",
+  "notes": "long axis X, head end -X, operating side -Y; grey chassis with four castors and brake pedal, white lift columns and deck frame, mint head and foot boards with white edges and grab bars, kit emblem (heart with pulse line) on the foot board; light blue mattress with white piping, white fitted sheet, pink folded blanket, pillow; fixed side rails (white tube frames with chrome bar), hand control on a cable hooked onto the front foot rail. Movable: backrest (hospital-bed_backrest, with mattress, sheet and pillow), origin on the bend axis, rotate about local Y (built raised by 35 degrees, rotate by -35 degrees to lay it flat). No text, no cross.",
+  "set": "Cozy Hospital & Medical Kit"
+ },
+ "origin": {
+  "method": "procedural",
+  "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+  "ai_content": false,
+  "ai_assisted_code": true
+ }
+}
