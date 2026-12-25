@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {Group,Mesh,BoxGeometry,MeshStandardMaterial} from 'three';import fs from 'node:fs';import {loadGeometry} from './test-gltf-loader.mjs';
+import {loadGoldenDetails,disposeGoldenDetails,validateGoldenDetails,GOLDEN_DETAILS} from './golden-lighting.js';
+const fixture=()=>{const root=new Group();for(const name of ['Golden canopy broadleaf','Golden bough bark','Golden understory leaf','Golden natural stem','Golden hydrangea bloom','Golden hydrangea pollen','Golden entrance glazing dark gasket','Golden entrance bronze detail','Golden entrance warm cove']){const mat=new MeshStandardMaterial();mat.name=name;const m=new Mesh(new BoxGeometry(1,1,1),mat);m.position.set(0,.5,.5);root.add(m)}return {scene:root}};
+const success=fixture();assert(validateGoldenDetails(success));assert.equal(await loadGoldenDetails({loadAsync:async path=>{assert.equal(path,GOLDEN_DETAILS);return success}},40),success);
+assert.equal(await loadGoldenDetails({loadAsync:async()=>{throw Error('expected optional missing')}},40),null);
+const wrong=fixture();wrong.scene.children[0].material.name='Legacy foliage';assert(!validateGoldenDetails(wrong));assert.equal(await loadGoldenDetails({loadAsync:async()=>wrong},40),null);const invalid=fixture();invalid.scene.children[0].position.x=20;assert(!validateGoldenDetails(invalid));
+const late=fixture();let disposed=0;late.scene.children[0].geometry.addEventListener('dispose',()=>disposed++);late.scene.children[0].material.addEventListener('dispose',()=>disposed++);
+assert.equal(await loadGoldenDetails({loadAsync:()=>new Promise(r=>setTimeout(()=>r(late),55))},8),null);await new Promise(r=>setTimeout(r,60));assert.equal(disposed,2,'Late art must be discarded instead of swapping during live scene');
+const duplicate=fixture();let n=0;const o=duplicate.scene.children[0];o.geometry.addEventListener('dispose',()=>n++);o.material.addEventListener('dispose',()=>n++);duplicate.scene.add(new Mesh(o.geometry,o.material));disposeGoldenDetails(duplicate);assert.equal(n,2,'Shared art resources disposed once');console.log('Golden Entrance optional-art success/missing/deadline/disposal passed');
+
+const path=GOLDEN_DETAILS.replace(/^\//,'public/');if(fs.existsSync(path)){const actual=await loadGeometry(path);assert(validateGoldenDetails(actual),'Final exact original art must pass runtime contract');console.log('Actual Golden Entrance mesh passes runtime role/bounds/material guard')}else if(process.argv.includes('--require-asset'))throw Error('Final Golden Entrance GLB required');

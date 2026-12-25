@@ -26,3 +26,7 @@ Original authored bluestone platform, bronze directory, lamp, bench and planter 
 ## B2.1 clinician asset
 
 The fitted head and hand subset uses the explicitly CC0 [pinned MakeHuman MPFB core OBJ](https://raw.githubusercontent.com/makehumancommunity/mpfb2/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data/3dobjs/base.obj), SHA256 `8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c`, reverified against the upstream asset license header. Original authored clothing, rig, packed textures and shoes remain project assets. See [B2.1 asset provenance and rebuild](../assets/rounds-staff-notes.md); no MPFB application source, real person likeness or 3D.sk assets included.
+
+## Golden Entrance visual overlay
+
+Original additive meshes, seeded slate textures and geometry-derived court light field use `assets/build_golden_entrance.py`, `assets/build_golden_surface.py`, `assets/bake_golden_court.py`, and the packed editable `assets/golden-entrance-details.blend`. See [asset provenance and reconstruction](../assets/golden-entrance-notes.md). No new third-party asset or reference pixels; eight embedded geometry GLBs.

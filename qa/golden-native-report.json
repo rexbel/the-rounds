@@ -1,0 +1,548 @@
+{
+  "variant": "candidate",
+  "started": "2026-12-24T23:29:01.980Z",
+  "completedModes": [
+    {
+      "mode": "high",
+      "segments": [
+        {
+          "mode": "arrival",
+          "start": 2,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 404,
+          "sampleMilliseconds": 6715.3,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 19.4
+        },
+        {
+          "mode": "reception",
+          "start": 3,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 246,
+          "sampleMilliseconds": 4080.1,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 18.7
+        },
+        {
+          "mode": "station",
+          "start": 4,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 574,
+          "sampleMilliseconds": 9545.9,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 19
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "size": [
+          2150,
+          1015
+        ],
+        "cssViewport": [
+          1920,
+          907
+        ],
+        "pixelRatio": 1.12
+      }
+    }
+  ],
+  "checks": [
+    "Entry résumé and case shortcuts",
+    "Physical intro kiosk face is projected",
+    "Prestart planned map has no live movement or Guide",
+    "Entry directory is an isolated accessible dialog",
+    "Hidden prestart Guide cannot activate gameplay",
+    "Intro kiosk directly opens résumé",
+    "Résumé closes to same directory and invoking focus",
+    "Directory close restores intro kiosk, no Begin",
+    "Entry E shortcut accessible",
+    "Honest entry progress 100 only when start ready",
+    "Entry direct résumé usable",
+    "Entry résumé focus restored",
+    "Entry direct case usable",
+    "Reduced entry selected",
+    "Begin on reduced motion cuts immediately",
+    "Actual Golden Entrance details mounted",
+    "Actual expected rounds geometry and identity",
+    "Other people retain original model",
+    "Manual High selected",
+    "Physical map location accurate",
+    "World kiosk View résumé",
+    "World kiosk résumé returns to map",
+    "Accessible destinations in shared map",
+    "Directory close restores valid focus",
+    "Repeat kiosk interaction opens same map",
+    "M key opens same map",
+    "Map pauses actual guide motion",
+    "Guide remains paused and preserved through nested résumé",
+    "Closing map resumes route",
+    "high reception profile",
+    "Opaque modal render paced",
+    "high invented fact rejection",
+    "high review unavailable after rejected fact",
+    "high source quote verified",
+    "high human review",
+    "high direct resume access",
+    "Patient room reached via actual key input",
+    "Guide returned from patient room",
+    "Reduced motion accepted",
+    "Reduced motion preserved through reset",
+    "Normal motion restored",
+    "low quality selectable",
+    "auto quality selectable",
+    "Context loss while nested résumé restores planned directory, no live guide",
+    "Loss restores fallback directory focus and Start disabled"
+  ],
+  "captures": [
+    {
+      "name": "high-directory",
+      "bytes": 3981582
+    },
+    {
+      "name": "high-arrival",
+      "bytes": 4073186
+    },
+    {
+      "name": "high-reception",
+      "bytes": 4220458
+    },
+    {
+      "name": "high-handoff",
+      "bytes": 3926097
+    },
+    {
+      "name": "high-patient-room",
+      "bytes": 2832015
+    }
+  ],
+  "error": null,
+  "method": "Main renderer.render return-to-return cadence during guided movement. Does not measure GPU utilization or composited presentation.",
+  "modelIdentity": {
+    "rounds": {
+      "variant": "rounds-staff",
+      "meshesVertices": 22936,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Eye whites",
+        "Eyes",
+        "Leather shoes",
+        "Rounds badge ink",
+        "Rounds badge portrait",
+        "Rounds brows",
+        "Rounds eye pupil",
+        "Rounds graphite trousers",
+        "Rounds groom dark crop",
+        "Rounds groom subtle highlights",
+        "Rounds navy clinic cotton",
+        "Rounds navy garment lining",
+        "Rounds sewn jacket trim",
+        "Rounds skin PBR",
+        "Rounds soft blue scrub",
+        "Shoe sole"
+      ],
+      "actualRoundsJacket": true
+    },
+    "consultant": {
+      "variant": "legacy-doctor",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false
+    },
+    "hero": {
+      "variant": "hero",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false
+    }
+  },
+  "modalDraws": 1,
+  "egress": {
+    "position": [
+      6.516193389892578,
+      0.08,
+      -10.57845401763916
+    ],
+    "segment": {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 636,
+      "sampleMilliseconds": 10581.1,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 18.7
+    }
+  },
+  "qualityTrials": [
+    {
+      "mode": "low",
+      "segments": [
+        {
+          "mode": "arrival",
+          "start": 6,
+          "quality": [
+            "low"
+          ],
+          "mainFrames": 57,
+          "sampleMilliseconds": 6582.2,
+          "mainFPS": 8.5,
+          "p50InterDrawMs": 117.5,
+          "p95InterDrawMs": 135.7
+        }
+      ]
+    },
+    {
+      "mode": "auto",
+      "segments": [
+        {
+          "mode": "arrival",
+          "start": 7,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 403,
+          "sampleMilliseconds": 6693.4,
+          "mainFPS": 60.1,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 19.7
+        }
+      ]
+    }
+  ],
+  "contextLoss": "intentional test passed",
+  "success": true,
+  "ended": "2026-12-24T23:30:26.625Z",
+  "gpu": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      2150,
+      1015
+    ],
+    "cssViewport": [
+      1920,
+      907
+    ],
+    "pixelRatio": 1.12
+  },
+  "allSegments": [
+    {
+      "mode": "arrival",
+      "start": 1,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 111,
+      "sampleMilliseconds": 2378.9,
+      "mainFPS": 46.2,
+      "p50InterDrawMs": 16.7,
+      "p95InterDrawMs": 18.9
+    },
+    {
+      "mode": "arrival",
+      "start": 2,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 404,
+      "sampleMilliseconds": 6715.3,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19.4
+    },
+    {
+      "mode": "reception",
+      "start": 3,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 246,
+      "sampleMilliseconds": 4080.1,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 18.7
+    },
+    {
+      "mode": "station",
+      "start": 4,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 574,
+      "sampleMilliseconds": 9545.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19
+    },
+    {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 636,
+      "sampleMilliseconds": 10581.1,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 18.7
+    },
+    {
+      "mode": "arrival",
+      "start": 6,
+      "quality": [
+        "low"
+      ],
+      "mainFrames": 57,
+      "sampleMilliseconds": 6582.2,
+      "mainFPS": 8.5,
+      "p50InterDrawMs": 117.5,
+      "p95InterDrawMs": 135.7
+    },
+    {
+      "mode": "arrival",
+      "start": 7,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 403,
+      "sampleMilliseconds": 6693.4,
+      "mainFPS": 60.1,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19.7
+    }
+  ],
+  "active": null,
+  "state": {
+    "guided": false,
+    "mode": "none",
+    "stage": 0,
+    "xyz": [
+      0,
+      0.07999999821186066,
+      9.800000190734863
+    ],
+    "bearing": 0.26000000000000006,
+    "speed": 0,
+    "reduced": false,
+    "hero": {
+      "variant": "hero",
+      "meshesVertices": 26147,
+      "materials": [
+        "Badge brass",
+        "Badge teal",
+        "Brushed instrument steel",
+        "Coat lining",
+        "Coat seams",
+        "Dark teal trousers",
+        "Eye whites",
+        "Eyes",
+        "Forest scrubs",
+        "Hair",
+        "Hair curl highlights",
+        "Leather shoes",
+        "Lips",
+        "Shoe sole",
+        "Skin warm chestnut",
+        "Skin warm shadow",
+        "White lab cotton"
+      ],
+      "actualRoundsJacket": false
+    },
+    "staff": [
+      {
+        "role": "desk",
+        "position": [
+          -5.6,
+          0.08,
+          -6.55
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false
+        }
+      },
+      {
+        "role": "desk",
+        "position": [
+          9.8,
+          0.08,
+          -7.7
+        ],
+        "yaw": 0,
+        "mode": "desk",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false
+        }
+      },
+      {
+        "role": "rounds",
+        "position": [
+          -5.130908012390137,
+          0.08,
+          8.874016761779785
+        ],
+        "yaw": -4.256025077879118,
+        "mode": "dwell",
+        "identity": {
+          "variant": "rounds-staff",
+          "meshesVertices": 22936,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Eye whites",
+            "Eyes",
+            "Leather shoes",
+            "Rounds badge ink",
+            "Rounds badge portrait",
+            "Rounds brows",
+            "Rounds eye pupil",
+            "Rounds graphite trousers",
+            "Rounds groom dark crop",
+            "Rounds groom subtle highlights",
+            "Rounds navy clinic cotton",
+            "Rounds navy garment lining",
+            "Rounds sewn jacket trim",
+            "Rounds skin PBR",
+            "Rounds soft blue scrub",
+            "Shoe sole"
+          ],
+          "actualRoundsJacket": true
+        }
+      },
+      {
+        "role": "consultant",
+        "position": [
+          7.496232509613037,
+          0.08,
+          8.665618896484375
+        ],
+        "yaw": 4.1666336842051495,
+        "mode": "dwell",
+        "identity": {
+          "variant": "legacy-doctor",
+          "meshesVertices": 26147,
+          "materials": [
+            "Badge brass",
+            "Badge teal",
+            "Brushed instrument steel",
+            "Coat lining",
+            "Coat seams",
+            "Dark teal trousers",
+            "Eye whites",
+            "Eyes",
+            "Forest scrubs",
+            "Hair",
+            "Hair curl highlights",
+            "Leather shoes",
+            "Lips",
+            "Shoe sole",
+            "Skin warm chestnut",
+            "Skin warm shadow",
+            "White lab cotton"
+          ],
+          "actualRoundsJacket": false
+        }
+      }
+    ],
+    "quality": "high",
+    "ready": true,
+    "goldenMounted": true
+  }
+}

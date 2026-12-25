@@ -112,3 +112,15 @@ The first moving courtyard clinician now has original role-specific art fitted f
 [Actual exported asset review](docs/screenshots/The_Rounds_B21_Actual_Staff_Review.png) · [Actual native courtyard screenshot](docs/screenshots/phase-b21-high-arrival.png) · [B2.1 design, provenance and native QA](docs/b2-1-rounds-staff.md) · [Editable Blender rebuild and metrics](assets/rounds-staff-notes.md). No 3D.sk data is included.
 
 Fresh checkout: `npm ci && npm test && npm run build`; native evidence replay: `gzip -dc qa/evidence/native-b21-final.json.gz > /tmp/rounds-b21-native.json` then `npm run qa:live -- /tmp/rounds-b21-native.json`. The playable hero is unchanged in this snapshot; this is source archival, not production deployment.
+
+## Golden Entrance · Accepted environmental source archive
+
+![Actual native Golden before/after visual comparison](docs/screenshots/golden-native-before-after.png)
+
+### Golden Entrance, first visual benchmark
+
+The original concept remains the visual target. This isolated stage adds original slate materials and indirect court field, richer entrance bronze/glazing and collision-safe foreground foliage, while keeping B2.1 gameplay and chars unchanged. A reproducible matched actual browser shot and human art rubric establish an honest directional benchmark; no reference pixels ship. [Visual comparison and rubric](docs/golden-entrance-visual-gate.md), [runtime details](docs/golden-entrance-runtime.md) and [editable art/rebuild](assets/golden-entrance-notes.md). Run `npm run qa:visual` on the included exact native metadata; it checks provenance/comparability, not aesthetics.
+
+The human art-direction rubric moved from 49 to 60 points. This is a subjective directional comparison, not percent similarity or the original 90% target. The existing playable hero is unchanged. Rebuild using `npm ci && npm test && npm run build`; replay the complete positive gate with `gzip -dc qa/evidence/native-golden-final.json.gz >/tmp/golden-motion.json` and `npm run qa:golden-release -- /tmp/golden-motion.json`. The same-hash actual fallback `npm run qa:golden-release -- /tmp/golden-motion.json qa/golden-native-fallback-identity.json` must fail.
+
+No production release, hosting or merge is implied by this source archive.

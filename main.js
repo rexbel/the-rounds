@@ -16,6 +16,7 @@ import {enhanceSurface,makeBlueHourEnvironment,makeWetCourtReflection,reflection
 import {loadOriginalAtlases} from './surface-atlas.js';
 import {loadCourtIrradiance,clearArchitecturalGlass} from './court-lighting.js';
 import {extendForegroundCanopy} from './streetscape.js';
+import {loadGoldenSlate,loadGoldenDetails,disposeGoldenDetails,enhanceGoldenFoliage} from './golden-lighting.js';
 import {createMotionRig,updateMotionRig} from './locomotion.js';
 import {retiredPhysicsBoxes,interiorPhysicsBoxes,interiorRooms} from './interior-layout.js';
 import {stepFacingMotion,guideApproachSpeed,MOTION_TEMPO} from './player-motion.js';
@@ -50,7 +51,7 @@ function spot(x,y,z,c,p,d=12){let l=new T.PointLight(c,p,d,2);l.position.set(x,y
 function glowTexture(){let c=document.createElement('canvas');c.width=c.height=128;let g=c.getContext('2d');let gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,205,114,.6)');gr.addColorStop(.3,'rgba(255,166,78,.33)');gr.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
 function groundGlow(x,z,scale,map){let o=new T.Mesh(new T.PlaneGeometry(scale,scale),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.20}));o.rotation.x=-Math.PI/2;o.position.set(x,.09,z);scene.add(o);courtGlows.push(o)}
 function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.009);camera=new T.PerspectiveCamera(mobile?66:64,1,.08,160);renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});renderer.setPixelRatio(mobile?.80:Math.min(devicePixelRatio,1.12));renderer.shadowMap.enabled=quality;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;viewport.append(renderer.domElement);
- let pmrem=new T.PMREMGenerator(renderer),env=new RoomEnvironment();let tex=pmrem.fromScene(env,.035);scene.environment=tex.texture;scene.environmentIntensity=.20;env.dispose();pmrem.dispose();
+ let pmrem=new T.PMREMGenerator(renderer),env=new RoomEnvironment();let tex=pmrem.fromScene(env,.035);scene.environment=tex.texture;scene.environmentIntensity=.17;env.dispose();pmrem.dispose();
  // Original blue-hour skyline: broader cool horizon, darker upper sky,
  // soft cloud variation and a rough-surface environment generated locally.
  try{blueHourEnvironment=makeBlueHourEnvironment(renderer)}catch(error){console.warn('Dusk reflection environment unavailable; using standard lighting',error)}
@@ -61,9 +62,9 @@ function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.0
  #include <colorspace_fragment>
  }`});
  const sky=new T.Mesh(skyGeo,skyMat);sky.layers.enable(reflectionLayer);scene.add(sky);
- const hemi=new T.HemisphereLight(0xa4b9e3,0x79614a,.39);hemi.layers.enable(reflectionLayer);scene.add(hemi);
- const moon=new T.DirectionalLight(0x9bbcf8,.39);moon.position.set(-21,27,16);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:90});moon.shadow.normalBias=.028;moon.shadow.bias=-.0002;moon.shadow.radius=2;moon.layers.enable(reflectionLayer);scene.add(moon);
- const rim=new T.DirectionalLight(0xf0b578,.22);rim.position.set(22,10,-10);rim.layers.enable(reflectionLayer);scene.add(rim);const fill=new T.DirectionalLight(0xe6c6a3,.15);fill.position.set(-5,6,14);fill.layers.enable(reflectionLayer);scene.add(fill);
+ const hemi=new T.HemisphereLight(0x96b0de,0x6b5140,.31);hemi.layers.enable(reflectionLayer);scene.add(hemi);
+ const moon=new T.DirectionalLight(0x9bbcf8,.31);moon.position.set(-21,27,16);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:90});moon.shadow.normalBias=.028;moon.shadow.bias=-.0002;moon.shadow.radius=2;moon.layers.enable(reflectionLayer);scene.add(moon);
+ const rim=new T.DirectionalLight(0xf0b578,.17);rim.position.set(22,10,-10);rim.layers.enable(reflectionLayer);scene.add(rim);const fill=new T.DirectionalLight(0xf3d1ad,.13);fill.position.set(-5,6,14);fill.layers.enable(reflectionLayer);scene.add(fill);
  const glow=glowTexture();
  // Tiny fixture-local radiance halos (high quality only) rather than a
  // global bloom pass. They stay depth-tested against the real soffit.
@@ -71,8 +72,8 @@ function setupRenderer(){scene=new T.Scene();scene.fog=new T.FogExp2(0x526989,.0
  for(const [x,z] of [[-3.65,2.05],[-2.4,2.65],[-.85,2.9],[.85,2.9],[2.4,2.65],[3.65,2.05]]){const halo=new T.Sprite(haloMat);halo.position.set(x,4.925,z);halo.scale.set(.45,.24,1);halo.visible=false;scene.add(halo);fixtureHalos.push(halo)}
  // Local warm practicals under the curved soffit and within the visible lobby.
  function pool(x,y,z,intensity,target,shadowed=false){const light=new T.SpotLight(0xffbd76,intensity,13,Math.PI/3,.70,2);light.position.set(x,y,z);light.target.position.set(target,0,z+.35);light.layers.enable(reflectionLayer);if(shadowed){light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.025;light.shadow.bias=-.00015;light.shadow.camera.near=.25;light.shadow.camera.far=13;}scene.add(light,light.target)}
- pool(-2.9,4.76,2.0,75,-2.9,true);pool(2.9,4.76,2.0,75,2.9);
- spot(-1.55,4.04,1.7,0xffb579,37,10);spot(1.55,4.04,1.7,0xffb579,37,10);spot(0,4.55,-2.9,0xffb465,118,12);spot(0,3.15,-14.2,0xffae6b,47,11);spot(-5.4,3.6,-5,0xffb76a,96,12);spot(2,5,-9,0xffc384,88,14);spot(7.4,3.5,-13,0xc2dbe2,37,10);
+ pool(-2.9,4.76,2.0,57,-2.9,true);pool(2.9,4.76,2.0,57,2.9);
+ spot(-1.55,4.04,1.7,0xffad65,17,10);spot(1.55,4.04,1.7,0xffad65,17,10);spot(0,4.55,-2.9,0xffa45c,122,12);spot(0,5.66,-2.8,0xffc179,55,7);spot(0,3.15,-14.2,0xffae6b,47,11);spot(-5.4,3.6,-5,0xffa95b,104,12);spot(2,5,-9,0xffb673,88,14);spot(7.4,3.5,-13,0xc2dbe2,37,10);
  for(let x of [-6,6]){spot(x,3.9,10.4,0xffc18a,27,7);groundGlow(x,10.4,4.0,glow)}
  groundGlow(0,2.8,7.5,glow);groundGlow(8.5,2.35,5.6,glow);for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])groundGlow(x,z,1.6,glow);
  try{wetCourt=makeWetCourtReflection(renderer);if(wetCourt)scene.add(wetCourt)}catch(error){console.warn('Optional planar reflection unavailable',error)}
@@ -95,28 +96,33 @@ async function loadEveningEnvironment(){
   pmrem=new T.PMREMGenerator(renderer);const filtered=pmrem.fromEquirectangular(source).texture;
   const oldSky=blueHourEnvironment;blueHourEnvironment=filtered;
   scene.traverse(o=>{if(!o.isMesh)return;for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat?.isMeshStandardMaterial&&mat.envMap&&mat.envMap===oldSky){mat.envMap=filtered;mat.envMapIntensity=.46;mat.needsUpdate=true}});
-  scene.environment=filtered;scene.environmentIntensity=.22;if(wetCourt)wetCourt.userData.refresh=true;dirty=true;
+  scene.environment=filtered;scene.environmentIntensity=.18;if(wetCourt)wetCourt.userData.refresh=true;dirty=true;
  }catch(error){console.warn('Optional evening HDRI unavailable; using authored dusk gradient',error)}
  finally{source?.dispose();pmrem?.dispose()}
 }
 function applyWorldMaterials(root){
  root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;let ms=Array.isArray(o.material)?o.material:[o.material];
-  for(let a of ms){enhanceSurface(a,blueHourEnvironment);if(reflectionCandidate(a))o.layers.enable(reflectionLayer);
-   if(a.name==='Atrium Glass'){clearArchitecturalGlass(a);a.side=T.DoubleSide;a.color.set(0xbccfd6);o.castShadow=false;o.renderOrder=2;}
+  for(let a of ms){enhanceSurface(a,blueHourEnvironment);enhanceGoldenFoliage(a);if(reflectionCandidate(a))o.layers.enable(reflectionLayer);
+   if(a.name==='Atrium Glass'){clearArchitecturalGlass(a);a.side=T.DoubleSide;a.color.set(0xafc5ce);o.castShadow=false;o.renderOrder=2;}
    if(a.name==='Powder coated metal'&&!a.roughnessMap)a.roughness=Math.max(.30,Math.min(.42,a.roughness));
-   if(a.name==='Terrazzo pale'){a.color.set(0xb99a76);a.roughness=.34;}
-   if(a.name==='Terrazzo warm'){a.color.set(0xc6a176);a.roughness=.36;}
-   if(a.name==='Terrazzo grey'){a.color.set(0x9d866a);a.roughness=.38;}
-   if(a.name==='Ceiling light'){a.color.set(0xffdcac);a.emissive.set(0xffc47e);a.emissiveIntensity=2.4;}
+   if(a.name==='Terrazzo pale'){a.color.set(0xb9956b);a.roughness=.40;}
+   if(a.name==='Terrazzo warm'){a.color.set(0xc2a071);a.roughness=.42;}
+   if(a.name==='Terrazzo grey'){a.color.set(0x98816a);a.roughness=.43;}
+   if(a.name==='Ceiling light'){a.color.set(0xffd29a);a.emissive.set(0xffbb73);a.emissiveIntensity=2.05;}
+   if(a.name==='Marquee warm copper'){a.color.set(0x765334);a.roughness=.59;a.metalness=.46;}
+   if(a.name==='Marquee patinated bronze'){a.color.set(0x625044);a.roughness=.40;a.metalness=.72;}
+   if(a.name==='Golden entrance warm cove'){a.emissive.set(0xffb65f);a.emissiveIntensity=2.0;}
+   if(a.name==='Golden entrance bronze detail'){a.roughness=.43;a.metalness=.64;}
+   if(/Golden canopy broadleaf|Golden bough bark|Golden hydrangea bloom/i.test(a.name))o.layers.enable(reflectionLayer);
    if(/^(Leaf card|Plant leaf card|Hydrangea card)/i.test(a.name)&&a.map){a.alphaTest=.47;a.transparent=false;a.depthWrite=true;a.side=T.DoubleSide;a.roughness=.77;a.metalness=0;a.color.set(a.name==='Leaf card green'?0xd4d9be:a.name==='Leaf card red'?0xc6aca7:0xffffff);a.needsUpdate=true;}
 
   }
  });
 }
 function bakedContactShadows(){
- const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,2,64,64,64);r.addColorStop(0,'rgba(5,12,25,.56)');r.addColorStop(.40,'rgba(5,12,25,.34)');r.addColorStop(1,'rgba(5,12,25,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
- const places=[];for(let x of [-7.8,7.8])for(let z of [-3,-9,-15])places.push([x,z,1.7,1.7]);for(let [x,z] of [[-7.5,-2.6],[7.1,-2.4],[-4,-10],[1.9,-9.8],[-3.3,-16],[3.2,-16.7],[-5.7,5.9],[5.7,5.9],[-10,8],[10,8]])places.push([x,z,1.7,1.5]);for(let [x,z] of [[-5.7,7.2],[6.4,7.2]])places.push([x,z,3.2,3.0]);for(let [x,z] of [[-6.95,4.3],[7.0,4.3]])places.push([x,z,2.7,1.15]);for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])places.push([x,z,.85,.85]);places.push([-11.1,4.6,2.4,4.7]);for(let x of [-10.8,10.8])for(let z of [-3.3,-7.4,-14.4])places.push([x,z,1.7,4.0]);places.push([-5.4,-5.45,5.4,2.55],[6.5,-14.8,2.7,3.8],[6.5,-11.9,2.15,1.9],[-8.1,1.05,12.0,3.2],[8.1,1.05,12.0,3.2],[0,-17.8,24,2.2]);
- const tex=new T.CanvasTexture(c),mat=new T.MeshBasicMaterial({map:tex,depthWrite:false,transparent:true,opacity:.72,toneMapped:false});const shade=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,places.length);const tmp=new T.Object3D();tmp.rotation.x=-Math.PI/2;for(let i=0;i<places.length;i++){const [x,z,w,d]=places[i];tmp.position.set(x,.097,z);tmp.scale.set(w,d,1);tmp.updateMatrix();shade.setMatrixAt(i,tmp.matrix)}shade.renderOrder=4;shade.frustumCulled=false;scene.add(shade);
+ const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,2,64,64,64);r.addColorStop(0,'rgba(4,8,16,.66)');r.addColorStop(.40,'rgba(4,8,16,.40)');r.addColorStop(1,'rgba(5,12,25,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
+ const places=[];for(let x of [-7.8,7.8])for(let z of [-3,-9,-15])places.push([x,z,1.7,1.7]);for(let [x,z] of [[-7.5,-2.6],[7.1,-2.4],[-4,-10],[1.9,-9.8],[-3.3,-16],[3.2,-16.7],[-5.7,5.9],[5.7,5.9],[-10,8],[10,8]])places.push([x,z,1.7,1.5]);for(let [x,z] of [[-5.7,7.2],[6.4,7.2]])places.push([x,z,3.2,3.0]);for(let [x,z] of [[-6.95,4.3],[7.0,4.3]])places.push([x,z,2.7,1.15]);for(let x of [-3.8,3.8])for(let z of [2.2,6.6,10.8])places.push([x,z,.85,.85]);places.push([-11.1,4.6,2.4,4.7],[-3.4,8.25,1.7,.94],[-5.50,.36,1.65,1.45],[5.50,.36,1.65,1.45]);for(let x of [-10.8,10.8])for(let z of [-3.3,-7.4,-14.4])places.push([x,z,1.7,4.0]);places.push([-5.4,-5.45,5.4,2.55],[6.5,-14.8,2.7,3.8],[6.5,-11.9,2.15,1.9],[-8.1,1.05,12.0,3.2],[8.1,1.05,12.0,3.2],[0,-17.8,24,2.2]);
+ const tex=new T.CanvasTexture(c),mat=new T.MeshBasicMaterial({map:tex,depthWrite:false,transparent:true,opacity:.85,toneMapped:false});const shade=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,places.length);const tmp=new T.Object3D();tmp.rotation.x=-Math.PI/2;for(let i=0;i<places.length;i++){const [x,z,w,d]=places[i];tmp.position.set(x,.097,z);tmp.scale.set(w,d,1);tmp.updateMatrix();shade.setMatrixAt(i,tmp.matrix)}shade.renderOrder=4;shade.frustumCulled=false;scene.add(shade);
  // Soft elongated warm reflection under the glazing. Baked approximation,
  // no screen-space or planar reflection pass needed for low quality mode.
  const shine=new T.Mesh(new T.PlaneGeometry(5.3,9.0),new T.MeshBasicMaterial({map:glowTexture(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.23}));shine.position.set(0,.093,4.3);shine.rotation.x=-Math.PI/2;scene.add(shine);courtGlows.push(shine);
@@ -378,7 +384,7 @@ viewport.addEventListener('pointerdown',e=>{if(modal||mapFlow.active||!entry.pla
 viewport.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;drag.moved ||= Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>6;yaw-=(e.clientX-drag.x)*.004;drag.x=e.clientX;dirty=true});
 viewport.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const tap=pointerTap(drag,e);drag=null;if(!tap||modal||mapFlow.active||!entry.playing||!ready||!directoryMesh)return;const r=viewport.getBoundingClientRect();kioskNdc.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);if(directoryPointerHit({player:pos,camera,screen:directoryMesh,scene,ndc:kioskNdc,clearDistance,raycaster:kioskRaycaster})){const trigger=interactionContext()?.kind==='directory'&&canFocus($('#action'))?$('#action'):$('#map-toggle');openMap(trigger)}});
 for(let ev of ['pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>drag=null);
-async function init(){let optionalRoundsAsset=null;try{
+async function init(){let optionalRoundsAsset=null,goldenDetails=null;try{
  setupRenderer();renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failEntry('3D is unavailable. Your résumé and Enlace case are still available.')});entryView=createEntryScene(renderer);$('#loading').classList.add('has-vignette');resize();new ResizeObserver(resize).observe(viewport);requestAnimationFrame(tick);
  const loader=new GLTFLoader();
  const task=(id,promise,optional=false)=>promise.then(v=>{completeEntry(id);return v}).catch(error=>{if(!optional)throw error;console.warn('Optional visual detail unavailable',id,error);completeEntry(id);return null});
@@ -390,10 +396,11 @@ async function init(){let optionalRoundsAsset=null;try{
  // rendered as soon as its own model arrives; late staff never swaps live.
  const characterPromise=task('doctor',Promise.all([heroPromise,staffPromise]));
  const directoryPromise=task('directory',loader.loadAsync('/models/b1-directory.glb'),true).then(v=>{if(entryView&&v){entryView.setDirectory(v.scene);entryDirty=true}return v});
- const [hospital,characters,landscape,urban,directory]=await Promise.all([task('hospital',loader.loadAsync('/models/hospital.glb')),characterPromise,task('landscape',loader.loadAsync('/models/landscape.glb'),true),task('streetscape',loader.loadAsync('/models/urban-context.glb')),directoryPromise,task('physics',RAPIER.init()),vignettePromise]);
- if(entry.phase!=='loading'){disposeUnusedRounds(optionalRoundsAsset);optionalRoundsAsset=null;return}
- configureScene(hospital);if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);extendForegroundCanopy(landscape.scene,scene)}scene.add(urban.scene);applyWorldMaterials(urban.scene);installDirectory(directory?.scene);setupPeople(characters[0],characters[1]);optionalRoundsAsset=null;setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!entry.ready())throw new Error('Entry preparation is incomplete');progress('Campus ready. Begin when you are.',100);$('#begin-rounds').disabled=false;
+ const detailsPromise=loadGoldenDetails(loader).then(v=>{if(entry.phase!=='loading'){disposeGoldenDetails(v);return null}goldenDetails=v;return v});
+ const [hospital,characters,landscapeGroup,urban,directory]=await Promise.all([task('hospital',loader.loadAsync('/models/hospital.glb')),characterPromise,task('landscape',Promise.all([loader.loadAsync('/models/landscape.glb').catch(e=>{console.warn('Optional landscape unavailable',e);return null}),detailsPromise]),true),task('streetscape',loader.loadAsync('/models/urban-context.glb')),directoryPromise,task('physics',RAPIER.init()),vignettePromise]);
+ if(entry.phase!=='loading'){disposeUnusedRounds(optionalRoundsAsset);disposeGoldenDetails(goldenDetails);optionalRoundsAsset=null;goldenDetails=null;return}
+ configureScene(hospital);const [landscape,details]=landscapeGroup||[];if(landscape){scene.add(landscape.scene);applyWorldMaterials(landscape.scene);if(!details)extendForegroundCanopy(landscape.scene,scene)}if(details&&landscape){scene.add(details.scene);applyWorldMaterials(details.scene);}else if(details){disposeGoldenDetails(details);}goldenDetails=null;scene.add(urban.scene);applyWorldMaterials(urban.scene);installDirectory(directory?.scene);setupPeople(characters[0],characters[1]);optionalRoundsAsset=null;setupPhysics();setupNpcPhysics();yaw=mobile?.13:.26;actualBearing=yaw;camera.position.copy(cameraCandidate(pos,yaw,false,mobile).position);look.set(0,1.7,4);camera.lookAt(look);cameraStep(1);ready=true;updateQualityLabel();$('#auto').disabled=false;$('#fast-route').disabled=false;$('#quality').disabled=false;setRouteMission(missionData[stage],stage);if(!entry.ready())throw new Error('Entry preparation is incomplete');progress('Campus ready. Begin when you are.',100);$('#begin-rounds').disabled=false;
  for(const selector of ['#motion','#entry-motion']){$(selector).setAttribute('aria-pressed',String(reduced));$(selector).textContent=reduced?'Restore motion':'Reduce motion';}
- requestAnimationFrame(()=>{if(!ready)return;setTimeout(()=>{if(ready)loadOriginalAtlases().then(()=>{if(ready)dirty=true})},50);setTimeout(()=>{if(ready)loadEveningEnvironment()},285);setTimeout(()=>{if(ready)loadCourtIrradiance().then(ok=>{if(ok&&ready){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}})},350)});
- }catch(e){disposeUnusedRounds(optionalRoundsAsset);optionalRoundsAsset=null;console.error('Scene setup failed',e);failEntry('3D could not start. Your résumé and Enlace case are still available.')}}
+ requestAnimationFrame(()=>{if(!ready)return;setTimeout(()=>{if(ready)Promise.allSettled([loadOriginalAtlases(),loadGoldenSlate()]).then(()=>{if(ready)dirty=true})},50);setTimeout(()=>{if(ready)loadEveningEnvironment()},285);setTimeout(()=>{if(ready)loadCourtIrradiance().then(ok=>{if(ok&&ready){for(const mesh of courtGlows)mesh.material.opacity*=.58;dirty=true}})},350)});
+ }catch(e){disposeUnusedRounds(optionalRoundsAsset);disposeGoldenDetails(goldenDetails);optionalRoundsAsset=null;goldenDetails=null;console.error('Scene setup failed',e);failEntry('3D could not start. Your résumé and Enlace case are still available.')}}
 init();

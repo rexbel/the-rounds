@@ -7,7 +7,7 @@ import * as T from 'three';
 const white = new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);
 white.colorSpace=T.SRGBColorSpace;white.needsUpdate=true;
 const slots=Object.fromEntries(['brick','limestone','slate','walnut','bark'].map(k=>[k,{value:white}]));
-export const materialAtlasReady={value:0};const barkReady={value:0};
+export const materialAtlasReady={value:0};export const goldenAlbedoReady={value:0};const barkReady={value:0};
 export const windowAtlasReady={value:0};
 export const windowAtlas={value:white};
 const settings={brick:{scale:[.78,.78],mix:.83},limestone:{scale:[.86,.86],mix:.78},slate:{scale:[.66,.66],mix:.78},walnut:{scale:[.90,.52],mix:.84},bark:{scale:[1.15,.78],mix:.94}};
@@ -24,6 +24,8 @@ function canvasTexture(canvas,label,repeat){const t=new T.CanvasTexture(canvas);
 async function loadMaterials(){const img=await new T.ImageLoader().loadAsync('/environment/material-atlas.webp');const w=img.naturalWidth/2,h=img.naturalHeight/2;const tiles=[['brick',0,0],['limestone',1,0],['slate',0,1],['walnut',1,1]];
  for(const [name,x,y] of tiles){const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');ctx.drawImage(img,x*w+1,y*h+1,w-2,h-2,0,0,512,512);slots[name].value=canvasTexture(canvas,`Original Blue Hour ${name}`,true)}
  materialAtlasReady.value=1;
+ // Dedicated original slate tile overrides only that slot; other approved quadrants stay byte-identical.
+ try{const slate=await new T.TextureLoader().loadAsync('/environment/golden-slate-albedo.webp');slate.name='Original Golden Entrance slate albedo';slate.colorSpace=T.SRGBColorSpace;slate.wrapS=slate.wrapT=T.RepeatWrapping;slate.minFilter=T.LinearMipmapLinearFilter;slate.magFilter=T.LinearFilter;slate.anisotropy=2;slate.generateMipmaps=true;slate.needsUpdate=true;const old=slots.slate.value;slots.slate.value=slate;goldenAlbedoReady.value=1;old.dispose();}catch(e){console.warn('Optional Golden slate albedo unavailable; original atlas retained',e)}
 }
 async function loadWindows(){const img=await new T.ImageLoader().loadAsync('/environment/window-atlas.webp');const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;canvas.getContext('2d').drawImage(img,0,0,1024,1024);windowAtlas.value=canvasTexture(canvas,'Original Blue Hour four window interiors',false);windowAtlasReady.value=1;}
 async function loadBark(){const img=await new T.ImageLoader().loadAsync('/environment/tree-bark.webp');const canvas=document.createElement('canvas');canvas.width=canvas.height=768;canvas.getContext('2d').drawImage(img,0,0,768,768);slots.bark.value=canvasTexture(canvas,'Original urban mottled bark',true);barkReady.value=1;}

@@ -10,6 +10,7 @@ if(fs.existsSync('entry-experience.js'))required.push('entry-experience.js','cam
 if(fs.existsSync('directory-flow.js'))required.push('directory-flow.js');
 const b21=fs.existsSync('rounds-staff.js');
 if(b21)required.push('rounds-staff.js','public/models/rounds-staff.glb');
+if(fs.existsSync('golden-lighting.js'))required.push('lookdev.js','surface-atlas.js','court-lighting.js','golden-lighting.js','public/models/golden-entrance-details.glb','public/environment/golden-slate-albedo.webp','public/environment/golden-slate-detail.png','public/environment/court-irradiance.png','public/models/hospital.glb','public/models/landscape.glb','public/models/urban-context.glb');
 const scenarios=['staff-side','player-reversal','guided-entrance','reduced'];
 const failures=[];
 const add=(code,detail,recommendedFix)=>failures.push({code,detail,recommendedFix});

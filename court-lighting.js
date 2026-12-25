@@ -23,9 +23,9 @@ export function clearArchitecturalGlass(material){
   // A face-on pane is almost clear; at grazing angles the real environment
   // reflection appears more pronounced. Avoid a flat gray curtain over the lobby.
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',
-  '#include <normal_fragment_begin>\n float roundsGlassFacing=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);\n diffuseColor.a=mix(.32,.085,roundsGlassFacing);');
+  '#include <normal_fragment_begin>\n float roundsGlassFacing=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);\n diffuseColor.a=mix(.24,.062,roundsGlassFacing);');
  };
- material.customProgramCacheKey=()=> 'rounds architectural fresnel glass v1';
- material.transparent=true;material.opacity=.135;material.depthWrite=false;material.roughness=.085;
- material.metalness=.045;material.envMapIntensity=.95;material.needsUpdate=true;
+ material.customProgramCacheKey=()=> 'rounds architectural fresnel glass golden v2';
+ material.transparent=true;material.opacity=.135;material.depthWrite=false;material.roughness=.10;
+ material.metalness=.045;material.envMapIntensity=.88;material.needsUpdate=true;
 }

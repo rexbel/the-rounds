@@ -1,0 +1,16 @@
+{
+  "main.js": "a4b52207a2f1b59710b5ca8405f8f892564588591cfa6dd2d87cfad41d24ef33",
+  "lookdev.js": "c5b929b55983086c1735795ec25f77576ceaea137693d30740b2f37fdc54cd17",
+  "surface-atlas.js": "87e37a8bcc7ef56b3340706f4058bfa16d8854a458955ef989844410c6c2ea19",
+  "court-lighting.js": "59ca8d6532d3b5394e4342ff9ff91fbc4a883e9c44f3d0979055386eb56c35d4",
+  "public/models/hospital.glb": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+  "public/models/landscape.glb": "cca36cc22a08c5ea8a201e2d85d4f7299ead23f6d55b97863055a9808e2569eb",
+  "public/models/urban-context.glb": "b4369da697e087b4d72fad481905f8a57f57b38a45ae3191be0585b5cef9b6d4",
+  "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+  "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+  "public/environment/court-irradiance.png": "db98bdacbbfab782d8f36a5c99b4cb1969262b1530a369acd2d3827683a11310",
+  "public/environment/material-atlas.webp": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae",
+  "public/environment/window-atlas.webp": "aa6871940a038832de1b1694ef6ad6e4a0dca9d920535a0f8cefbc9ed6fc554e",
+  "public/environment/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+  "public/environment/tree-bark.webp": "c941f78ee8f7fb153686e5d60e6e3fa0ac4a68b6e01d8d91bb2b5d1da52ef955"
+}

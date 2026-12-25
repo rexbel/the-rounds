@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "nativeMotionHashCount": 30,
+  "visualHashCount": 18,
+  "actualMountedMeshes": 9,
+  "actualTriangles": 25854,
+  "actualReadyTextures": 6,
+  "workflowChecks": 45,
+  "comparison": "matched actual visual evidence; subjective art rubric still separate"
+}
