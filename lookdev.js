@@ -63,6 +63,9 @@ export function enhanceSurface(material,skyEnvironment){
  const profile=profileFor(material.name||'');if(!profile)return;detailed.add(material);
  const raster=originalSurface(material.name||'');
  const {type,family,uv,strength,tone}=profile,wet=family==='wet',brick=family==='brick',limestone=family==='limestone',slate=/bluestone|wet paver/i.test(material.name||''),warmArchitecture=/limestone|terrazzo|warm plaster|walnut|marquee warm copper|marquee patinated bronze|golden entrance bronze/i.test(material.name||'');
+ // Only the original merged mezzanine deck underside/fascia surfaces
+ // receive satin optics; all other surfaces sharing these materials remain unchanged.
+ const d1bDeck=material.name==='American walnut',d1bFascia=material.name==='Brushed brass',d1bSatin=d1bDeck||d1bFascia;
  if(wet){material.roughness=Math.min(material.roughness,.31);material.envMap=skyEnvironment||null;material.envMapIntensity=.52;material.metalness=Math.min(material.metalness,.09);}
  material.onBeforeCompile=shader=>{
   shader.uniforms.roundsSurfaceMap={value:packedMap(type)};if(wet){shader.uniforms.roundsCourtMap=courtIrradiance;shader.uniforms.roundsCourtReady=courtIrradianceReady;}if(slate){shader.uniforms.goldenSlate=goldenSlate;shader.uniforms.goldenSlateReady=goldenSlateReady;}if(raster){shader.uniforms.roundsRasterMap=raster.texture;shader.uniforms.roundsRasterReady=raster.ready||materialAtlasReady;}
@@ -87,9 +90,12 @@ export function enhanceSurface(material,skyEnvironment){
     vec2 surfaceUV=absNormal.y>0.58?roundsWorld.xz:(absNormal.z>absNormal.x?roundsWorld.xy:roundsWorld.zy);
     vec3 surfaceSample=texture2D(roundsSurfaceMap,surfaceUV*vec2(${uv[0].toFixed(3)},${uv[1].toFixed(3)})).rgb;
     float surfaceBump=surfaceSample.g;
+    ${d1bSatin?`// Original authored mezzanine: deck y=3.48, x=±8.4..12.4; fascia x=±8.39..8.51, y=3.42..3.88. Both z=-17.75..-2.25.
+    bool d1bZ=roundsWorld.z>=-17.751&&roundsWorld.z<=-2.249;
+    float d1bSatinMask=(${d1bDeck?'d1bZ&&abs(roundsWorld.y-3.48)<.012&&absNormal.y>.98&&abs(roundsWorld.x)>8.399&&abs(roundsWorld.x)<12.401':'d1bZ&&abs(roundsWorld.x)>8.389&&abs(roundsWorld.x)<8.511&&roundsWorld.y>3.419&&roundsWorld.y<3.881'})?1.:0.;`:''}
     ${slate?`vec3 slateSample=mix(surfaceSample,texture2D(goldenSlate,surfaceUV*1.111).rgb,goldenSlateReady);
     surfaceBump=mix(surfaceBump,slateSample.g,.50);`:''}
-    diffuseColor.rgb*=mix(1.0,0.49+surfaceSample.r*1.03,${tone.toFixed(3)});
+    diffuseColor.rgb*=mix(1.0,0.49+surfaceSample.r*1.03,${tone.toFixed(3)}${d1bSatin?'*(1.-.84*d1bSatinMask)':''});
     ${raster?`
       // Triplanar world mapping on the real surfaces, including beveled
       // geometry. Independently cropped mipmapped textures avoid atlas bleed.
@@ -102,7 +108,7 @@ export function enhanceSurface(material,skyEnvironment){
         #if defined(USE_COLOR_ALPHA) || defined(USE_COLOR)
         authored*=vColor.rgb;
         #endif
-        diffuseColor.rgb=mix(diffuseColor.rgb,authored*(.91+.16*surfaceSample.r),${raster.mix.toFixed(3)});
+        diffuseColor.rgb=mix(diffuseColor.rgb,authored*(.91+.16*${d1bSatin?'mix(surfaceSample.r,.5,d1bSatinMask)':'surfaceSample.r'}),${raster.mix.toFixed(3)});
       }
     `:''}
     ${brick||limestone?`
@@ -137,8 +143,9 @@ export function enhanceSurface(material,skyEnvironment){
     }`:''}
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor=clamp(${wet?(slate?'mix(.12,.62,smoothstep(.19,.80,mix(texture2D(roundsSurfaceMap,surfaceUV*.22).b,slateSample.b,.65)))':'mix(.16,.55,smoothstep(.22,.77,texture2D(roundsSurfaceMap,surfaceUV*.22).b))'):'roughnessFactor+(surfaceSample.b-.53)*.29'},.10,.98);
+    ${d1bSatin?`roughnessFactor=mix(roughnessFactor,${d1bDeck?'.74':'.68'},d1bSatinMask);`:''}
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    normal=roundsPerturb(normal,surfaceBump,${strength.toFixed(3)});
+    normal=roundsPerturb(normal,surfaceBump,${strength.toFixed(3)}${d1bSatin?'*(1.-d1bSatinMask)':''});
   `).replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
     // Irradiance from the original authored light positions and the court BVH.
     // Feed diffuse BRDF rather than making stone/walls self-emissive.
@@ -194,7 +201,7 @@ export function enhanceSurface(material,skyEnvironment){
     `:''}
   `);
  };
- material.customProgramCacheKey=()=>`rounds-golden-v1-${slate}-${warmArchitecture}-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}`;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>`rounds-golden-v1-${slate}-${warmArchitecture}-${family}-${type}-${uv.join('_')}-${strength}-${tone}-${raster?.key||'procedural'}${d1bSatin?`-d1b-${d1bDeck?'deck':'fascia'}`:''}`;material.needsUpdate=true;
 }
 
 /** Original equirectangular dusk gradient, used in rough wet-surface reflections. */

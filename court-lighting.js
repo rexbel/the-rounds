@@ -20,12 +20,12 @@ export function clearArchitecturalGlass(material){
  const prior=material.onBeforeCompile;
  material.onBeforeCompile=shader=>{
   prior?.call(material,shader);
-  // A face-on pane is almost clear; at grazing angles the real environment
-  // reflection appears more pronounced. Avoid a flat gray curtain over the lobby.
+  // Thin dielectric approximation: clear through the center, visibly
+  // reflective at grazing angles, without a linear gray veil across the lobby.
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',
-  '#include <normal_fragment_begin>\n float roundsGlassFacing=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);\n diffuseColor.a=mix(.24,.062,roundsGlassFacing);');
+  '#include <normal_fragment_begin>\n float roundsGlassFacing=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);\n diffuseColor.a=.050+.190*pow(1.-roundsGlassFacing,3.);');
  };
- material.customProgramCacheKey=()=> 'rounds architectural fresnel glass golden v2';
- material.transparent=true;material.opacity=.135;material.depthWrite=false;material.roughness=.10;
- material.metalness=.045;material.envMapIntensity=.88;material.needsUpdate=true;
+ material.customProgramCacheKey=()=> 'rounds architectural fresnel glass d1b optical v3';
+ material.transparent=true;material.opacity=.135;material.depthWrite=false;material.roughness=.16;
+ material.metalness=0;material.envMapIntensity=.72;material.needsUpdate=true;
 }
