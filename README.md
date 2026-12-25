@@ -56,9 +56,9 @@ Open the local URL Vite prints. For a production build, serve `dist/` at the roo
 
 **Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-![Actual circular public entry stage](docs/screenshots/phase-public-circular-entry.png)
+![Historical circular public entry stage](docs/screenshots/phase-public-circular-entry.png)
 
-*Actual native 1440 × 810 WebGL canvas capture of the public circular stage. The original public clinician and directory stand on a charcoal deck with brass and cyan inlay, against a near-black void. The HTML menu was separately inspected in the native browser; it is not included in this canvas capture.*
+*Historical actual native 1440 × 810 WebGL canvas capture of the preceding circular stage; the new warm overhead lamp and angled gold title await their fresh native capture. The original public clinician and directory stand on a charcoal deck with brass and cyan inlay, against a near-black void. The HTML menu was separately inspected in the native browser; it is not included in this canvas capture.*
 
 [Historical public control-room entry capture](docs/screenshots/phase-public-experience-entry.png), preserved from the previous exact runtime.
 
