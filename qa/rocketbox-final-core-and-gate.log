@@ -1,0 +1,2503 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-rounds@3.0.0-preview.1 test
+> npm run test:core && npm run qa:motion
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-rounds@3.0.0-preview.1 test:core
+> node test-assets.mjs && node test-physics.mjs && node test-camera.mjs && node test-geometry.mjs && node test-player-motion.mjs && node test-locomotion.mjs && node test-guided-motion.mjs && node test-npc-behavior.mjs && node test-b1.mjs && node test-b1-assets.mjs && node test-k1-directory.mjs && node test-k1-pointer.mjs && node test-b21-assets.mjs && node test-rounds-staff.mjs --require-asset && node test-golden-assets.mjs && node test-golden-lighting.mjs --require-asset && node test-playable-doctor.mjs && node test-playable-doctor-motion.mjs && node test-playable-runtime.mjs --require-asset && node test-rocketbox-motion.mjs --require-asset
+
+{
+  worldMarkers: [
+    'refArrival',
+    'refDoor',
+    'refReception',
+    'refEnlace',
+    'refCareWing'
+  ],
+  hospitalMeshes: 63,
+  hospitalTriangles: 120243,
+  avatarMeshes: 17,
+  avatarSkinnedMeshes: 17,
+  avatarTriangles: 47876,
+  avatarSize: [ 0.7845019355791618, 2.082891597447027, 0.42677874191611354 ],
+  bones: 13,
+  rawCombinedBytes: 7893392
+}
+{
+  landscapeMeshes: 18,
+  landscapeTriangles: 50556,
+  landscapeBounds: [
+    [ -10.713220596313477, 0.02500000037252903, -17.43552589416504 ],
+    [ 10.62890338897705, 6.054455757141113, 10.989999771118164 ]
+  ],
+  totalGeometryBytes: 9821476
+}
+{ courtIrradianceBytes: 196052 }
+{
+  urbanMeshes: 15,
+  urbanTriangles: 19364,
+  urbanBounds: [
+    [ -26.200000762939453, 0, -29.150001525878906 ],
+    [ 23.09999942779541, 15.645000457763672, 11.49244499206543 ]
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+Rapier route verified: street, sliding door opening, reception, clinical terminal.
+{
+  checked: 4464,
+  shortest: 2.8040735956856913,
+  failures: 0,
+  examples: []
+}
+{ tested: 1488, failures: 0, materials: [], examples: [] }
+Gameplay movement acceleration/braking verified at 30/60/120 Hz.
+Motion contract passed: 13 real joints, independent foot shoe weights 904 vertices
+{
+  "walkResults": [
+    {
+      "label": "60 Hz straight",
+      "cadence": 121,
+      "plantContactFrames": 444,
+      "maxPlantErrorM": 1.7144777042972038e-7,
+      "maxFloorPenetrationM": 0.00016312672898630143,
+      "lockedAnchorMovementM": 0,
+      "cycles": 6,
+      "steadyReachFailures": 0
+    },
+    {
+      "label": "30 Hz straight",
+      "cadence": 121,
+      "plantContactFrames": 224,
+      "maxPlantErrorM": 1.7017532346026273e-7,
+      "maxFloorPenetrationM": 0.00010579623322423681,
+      "lockedAnchorMovementM": 0,
+      "cycles": 6,
+      "steadyReachFailures": 0
+    },
+    {
+      "label": "variable dt rotated NPC .965 scale",
+      "cadence": 125.4,
+      "plantContactFrames": 347,
+      "maxPlantErrorM": 1.6521836529940348e-7,
+      "maxFloorPenetrationM": 0.00014829559343224052,
+      "lockedAnchorMovementM": 0,
+      "cycles": 7,
+      "steadyReachFailures": 0
+    }
+  ],
+  "turns": {
+    "maxFloorPenetrationM": 0.0001666105841142962,
+    "maxPlantErrorM": 1.6795801237707884e-7,
+    "safetyReleaseFrames": 18
+  },
+  "pivots": [
+    {
+      "label": "60 Hz slow 18 degrees/s",
+      "frames": 367,
+      "steps": 8,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 6.951634016602337e-8,
+      "maxFloorPenetrationM": 1.4742403835199536e-7,
+      "maxIdleGapM": 0.005481598507261885
+    },
+    {
+      "label": "30 Hz moderate 90 degrees",
+      "frames": 57,
+      "steps": 4,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 6.652746591997833e-8,
+      "maxFloorPenetrationM": 1.4964453358412566e-7,
+      "maxIdleGapM": 0.000580470170826012
+    },
+    {
+      "label": "60 Hz abrupt 180 degrees",
+      "frames": 91,
+      "steps": 4,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 1.008281145113168e-7,
+      "maxFloorPenetrationM": 1.4962405174567817e-7,
+      "maxIdleGapM": 6.938893903907228e-18
+    }
+  ],
+  "stopMetrics": {
+    "steps": 2,
+    "maxLockedAnchorMovementM": 0,
+    "maxPlantErrorM": 1.425617516107393e-7,
+    "maxFloorPenetrationM": 0.0001458029645623471
+  },
+  "facingTests": [
+    {
+      "yaw": 0,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999940624406198,
+      "minToeTravelDot": 0.999100321114231
+    },
+    {
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999940624406198,
+      "minToeTravelDot": 0.9991003145099789
+    },
+    {
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999940624406198,
+      "minToeTravelDot": 0.9991003216858646
+    },
+    {
+      "yaw": -1.5707963267948966,
+      "scale": 0.965,
+      "minFaceTravelDot": 0.999992329587728,
+      "minToeTravelDot": 0.9990995082361879
+    }
+  ],
+  "temporalStaff": [
+    {
+      "speed": 0.55,
+      "stanceN": 219,
+      "swingN": 141,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 29,
+      "toeLast": 61,
+      "kneeForwardMin": 0.09792032508833426,
+      "maxPhaseTransitionAnkleDeltaM": 0.009238107733093859,
+      "maxFlatPhaseJumpM": 0.00916665248933013,
+      "maxSkinnedSolePhaseJumpM": 0.010546510755196872
+    },
+    {
+      "speed": 0.91,
+      "stanceN": 214,
+      "swingN": 144,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 32,
+      "toeLast": 60,
+      "kneeForwardMin": 0.08393294428553588,
+      "maxPhaseTransitionAnkleDeltaM": 0.0153072349253911,
+      "maxFlatPhaseJumpM": 0.015165082539294161,
+      "maxSkinnedSolePhaseJumpM": 0.017453676074269977
+    },
+    {
+      "speed": 1.13,
+      "stanceN": 226,
+      "swingN": 132,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 28,
+      "toeLast": 66,
+      "kneeForwardMin": 0.08580759449614739,
+      "maxPhaseTransitionAnkleDeltaM": 0.018985343699283952,
+      "maxFlatPhaseJumpM": 0.018831924318022608,
+      "maxSkinnedSolePhaseJumpM": 0.02129750312326288
+    }
+  ],
+  "rampStaff": [
+    {
+      "speed": 0.35,
+      "hz": 30,
+      "maxAnkle": 0.04231875424180558,
+      "maxSole": 0.04363925271540599,
+      "minY": 0.08883945434283487
+    },
+    {
+      "speed": 0.35,
+      "hz": 60,
+      "maxAnkle": 0.021100896647727848,
+      "maxSole": 0.021780576333854957,
+      "minY": 0.0888474431407397
+    },
+    {
+      "speed": 0.35,
+      "hz": 120,
+      "maxAnkle": 0.01040713105877099,
+      "maxSole": 0.010746320315971171,
+      "minY": 0.08884471588687709
+    },
+    {
+      "speed": 0.55,
+      "hz": 30,
+      "maxAnkle": 0.061032910654611534,
+      "maxSole": 0.06296787018030298,
+      "minY": 0.08884697334357794
+    },
+    {
+      "speed": 0.55,
+      "hz": 60,
+      "maxAnkle": 0.030779846607783577,
+      "maxSole": 0.03173138263340645,
+      "minY": 0.08883828828049886
+    },
+    {
+      "speed": 0.55,
+      "hz": 120,
+      "maxAnkle": 0.015119094966327556,
+      "maxSole": 0.015593705445761169,
+      "minY": 0.08883890692987848
+    },
+    {
+      "speed": 0.91,
+      "hz": 30,
+      "maxAnkle": 0.10340200036378837,
+      "maxSole": 0.1059826992432587,
+      "minY": 0.08884840910690067
+    },
+    {
+      "speed": 0.91,
+      "hz": 60,
+      "maxAnkle": 0.05116880131096673,
+      "maxSole": 0.052516883891693324,
+      "minY": 0.08884929470783601
+    },
+    {
+      "speed": 0.91,
+      "hz": 120,
+      "maxAnkle": 0.02545249708217863,
+      "maxSole": 0.02611953580225954,
+      "minY": 0.08885112784804142
+    }
+  ],
+  "collisionStop": "pass",
+  "turnInPlace": "pass",
+  "teleportReset": "pass",
+  "reducedMotion": "pass",
+  "cpuOnlyFiveActorsMs": {
+    "median": 0.052,
+    "p95": 0.087
+  }
+}
+using deprecated parameters for the initialization function; pass a single object instead
+Acceleration-aware guided route, patient room access and real return Guide, plus six off-route starts passed 5943 physics steps.
+using deprecated parameters for the initialization function; pass a single object instead
+{
+  "edges": 20,
+  "edgeMinimumM": 0.4076288998586834,
+  "separationM": 0.5949882507324241,
+  "sharedGuideSteps": 2370,
+  "sharedGuideMinSeparationM": 0.8921555487860713,
+  "visitorYieldMinM": 1.2559968871164804,
+  "reports": [
+    {
+      "label": "30Hz",
+      "role": "rounds",
+      "min": 0.3329090099197317,
+      "xMin": -7.0652079582214355,
+      "xMax": -4.639598369598389,
+      "zMin": 3.05,
+      "zMax": 9.216573715209961,
+      "distance": 63.676163231353506,
+      "idle": 111.33333333332958,
+      "moving": 68.69999999999867,
+      "changes": 36,
+      "lastMode": "dwell",
+      "maxSpeed": 1.1300144067037823,
+      "maxStep": 0.03766714689012608,
+      "visits": [
+        "door",
+        "garden",
+        "bench",
+        "court",
+        "door",
+        "lamp",
+        "bench",
+        "court",
+        "door",
+        "garden",
+        "lamp",
+        "door",
+        "bench"
+      ]
+    },
+    {
+      "label": "30Hz",
+      "role": "consultant",
+      "min": 0.38186909264356966,
+      "xMin": 4.805013656616211,
+      "xMax": 7.496336460113525,
+      "zMin": 4.45,
+      "zMax": 9.11931037902832,
+      "distance": 41.30669813517006,
+      "idle": 123.26666666666223,
+      "moving": 56.766666666666005,
+      "changes": 33,
+      "lastMode": "dwell",
+      "maxSpeed": 0.9100112485128241,
+      "maxStep": 0.0303337082837608,
+      "visits": [
+        "sign",
+        "court",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "court",
+        "sign",
+        "garden",
+        "east",
+        "sign",
+        "garden"
+      ]
+    },
+    {
+      "label": "60Hz",
+      "role": "rounds",
+      "min": 0.33070994732150216,
+      "xMin": -7.065257549285889,
+      "xMax": -4.640092372894287,
+      "zMin": 3.05,
+      "zMax": 9.216391563415527,
+      "distance": 63.646974600477776,
+      "idle": 110.91666666666165,
+      "moving": 69.0833333333307,
+      "changes": 36,
+      "lastMode": "dwell",
+      "maxSpeed": 1.130022481556911,
+      "maxStep": 0.018833708025948522,
+      "visits": [
+        "door",
+        "garden",
+        "bench",
+        "court",
+        "door",
+        "lamp",
+        "bench",
+        "court",
+        "door",
+        "garden",
+        "lamp",
+        "door",
+        "bench"
+      ]
+    },
+    {
+      "label": "60Hz",
+      "role": "consultant",
+      "min": 0.3762940951111718,
+      "xMin": 4.805611610412598,
+      "xMax": 7.496217250823975,
+      "zMin": 4.45,
+      "zMax": 9.119318962097168,
+      "distance": 41.32299891958994,
+      "idle": 122.89999999999431,
+      "moving": 57.09999999999804,
+      "changes": 33,
+      "lastMode": "dwell",
+      "maxSpeed": 0.9100273081874563,
+      "maxStep": 0.01516712180312427,
+      "visits": [
+        "sign",
+        "court",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "court",
+        "sign",
+        "garden"
+      ]
+    },
+    {
+      "label": "120Hz",
+      "role": "rounds",
+      "min": 0.3280320770237473,
+      "xMin": -7.076474666595459,
+      "xMax": -4.640308380126953,
+      "zMin": 3.05,
+      "zMax": 9.216110229492188,
+      "distance": 60.496182945477806,
+      "idle": 112.89166666670258,
+      "moving": 67.10833333333281,
+      "changes": 38,
+      "lastMode": "move",
+      "maxSpeed": 1.1300526609681065,
+      "maxStep": 0.009417105508067555,
+      "visits": [
+        "door",
+        "garden",
+        "bench",
+        "court",
+        "door",
+        "lamp",
+        "court",
+        "bench",
+        "door",
+        "lamp",
+        "garden",
+        "door",
+        "bench"
+      ]
+    },
+    {
+      "label": "120Hz",
+      "role": "consultant",
+      "min": 0.3804013989002799,
+      "xMin": 4.806033134460449,
+      "xMax": 7.496180534362793,
+      "zMin": 4.45,
+      "zMax": 9.119168281555176,
+      "distance": 41.29184657825529,
+      "idle": 122.81666666671047,
+      "moving": 57.18333333333073,
+      "changes": 33,
+      "lastMode": "dwell",
+      "maxSpeed": 0.9100545955484399,
+      "maxStep": 0.0075837882962369995,
+      "visits": [
+        "sign",
+        "court",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "court",
+        "sign",
+        "garden"
+      ]
+    },
+    {
+      "label": "variable",
+      "role": "rounds",
+      "min": 0.3529728812216371,
+      "xMin": -7.071628093719482,
+      "xMax": -4.6388325691223145,
+      "zMin": 3.05,
+      "zMax": 9.201863288879395,
+      "distance": 52.296236335677754,
+      "idle": 122.60600000000291,
+      "moving": 57.3999999999994,
+      "changes": 33,
+      "lastMode": "dwell",
+      "maxSpeed": 1.1300330018820903,
+      "maxStep": 0.11300038614796572,
+      "visits": [
+        "door",
+        "garden",
+        "bench",
+        "court",
+        "garden",
+        "bench",
+        "lamp",
+        "door",
+        "garden",
+        "lamp",
+        "door",
+        "bench"
+      ]
+    },
+    {
+      "label": "variable",
+      "role": "consultant",
+      "min": 0.38486165420510915,
+      "xMin": 4.802990436553955,
+      "xMax": 7.496553897857666,
+      "zMin": 4.45,
+      "zMax": 9.11986255645752,
+      "distance": 37.02497402757704,
+      "idle": 128.43700000000322,
+      "moving": 51.56899999999945,
+      "changes": 33,
+      "lastMode": "dwell",
+      "maxSpeed": 0.9100318957517733,
+      "maxStep": 0.0910004039516097,
+      "visits": [
+        "sign",
+        "court",
+        "east",
+        "garden",
+        "court",
+        "sign",
+        "garden",
+        "east",
+        "sign",
+        "garden",
+        "east",
+        "court"
+      ]
+    }
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+{
+  entryState: 'pass',
+  mapLandmarks: 5,
+  mapRoomBounds: 4,
+  proximityAndOcclusion: 'pass',
+  actualRapierKioskEgress: 'pass',
+  cameraSweeps: 1728,
+  minCamera: 3.520915782577488
+}
+{
+  "arrival": {
+    "bytes": 796796,
+    "triangles": 23408,
+    "meshes": 20,
+    "materials": 20,
+    "min": [
+      -2.3499999046325684,
+      -0.29999999701976776,
+      -2.3499999046325684
+    ],
+    "max": [
+      2.3499999046325684,
+      1.9979999959468842,
+      2.3499999046325684
+    ]
+  },
+  "directory": {
+    "bytes": 293172,
+    "triangles": 6868,
+    "meshes": 9,
+    "materials": 9,
+    "min": [
+      -0.6000000238418579,
+      0,
+      -0.23000000417232513
+    ],
+    "max": [
+      0.6000000536441803,
+      1.800000011920929,
+      0.23000000417232513
+    ]
+  },
+  "totalBytes": 1089968,
+  "totalTriangles": 30276,
+  "clearMapFaceRays": 121,
+  "clearIntroSpawnRays": 81,
+  "physicalDirectoryCameraRays": [
+    {
+      "width": 1440,
+      "height": 810,
+      "visible": 121,
+      "minX": -0.29160296079227416,
+      "maxX": -0.1050978415245575,
+      "minY": 0.10999201238449768,
+      "maxY": 0.3898147145230038
+    },
+    {
+      "width": 390,
+      "height": 700,
+      "visible": 121,
+      "minX": -0.5551952151386182,
+      "maxX": -0.22011274252215796,
+      "minY": 0.046729601421377866,
+      "maxY": 0.19725268388369196
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "visible": 121,
+      "minX": -0.5918556226823994,
+      "maxX": -0.243067836035241,
+      "minY": 0.034201877149521574,
+      "maxY": 0.1651903994282155
+    }
+  ]
+}
+{
+  directoryFlow: 'pass',
+  beforeStartNeverGuides: 'pass',
+  suspendedResumeRestores: 'pass',
+  responsiveProjectionCases: 4,
+  singleMap: 'pass'
+}
+visible projections 12
+{
+  visibleSpawnProjections: 12,
+  proxyWall: 'rejected',
+  realForeground: 'rejected',
+  backface: 'rejected',
+  far: 'rejected',
+  drag: 'rejected',
+  transparentGlass: 'pass',
+  nearE: 'unchanged'
+}
+{
+  "hero": {
+    "bytes": 1567088,
+    "triangles": 47876,
+    "meshes": 17,
+    "bounds": [
+      [
+        -0.3923584627606395,
+        0.00899969131029733,
+        -0.20005873547053968
+      ],
+      [
+        0.3921434728185223,
+        2.091891288757324,
+        0.22672000644557389
+      ]
+    ]
+  },
+  "staff": {
+    "bytes": 1642316,
+    "triangles": 39918,
+    "meshes": 19,
+    "vertices": 22936,
+    "weights": 22936,
+    "bounds": [
+      [
+        -0.3890387530654468,
+        0.00899969131029733,
+        -0.2000587240744878
+      ],
+      [
+        0.3888355648636546,
+        2.0974645614624023,
+        0.22672000644557389
+      ]
+    ],
+    "eyes": 370,
+    "front": [
+      -0.008330242956868914,
+      0,
+      0.9999653029241963
+    ]
+  },
+  "soleReport": [
+    {
+      "name": "Shoe sole",
+      "vertices": 456,
+      "min": [
+        -0.23150801014192465,
+        0.00899969131029733,
+        -0.11399999680546499
+      ],
+      "max": [
+        0.23150801014192465,
+        0.136328400545984,
+        0.22672000644557389
+      ]
+    },
+    {
+      "name": "Leather shoes",
+      "vertices": 448,
+      "min": [
+        -0.22750800185735498,
+        0.03299969284743332,
+        -0.10999999595777527
+      ],
+      "max": [
+        0.22750800185735498,
+        0.1639997105505961,
+        0.2215200082283918
+      ]
+    }
+  ],
+  "skinTexture": true
+}
+{
+  "validation": {
+    "size": [
+      0.7778743179291014,
+      2.088464870152105,
+      0.42677873052006166
+    ],
+    "forward": [
+      -0.008330242956868914,
+      0,
+      0.9999653029241963
+    ],
+    "skinCount": 22936,
+    "shoeVertices": 904,
+    "eyeCount": 370,
+    "sole": [
+      {
+        "count": 228,
+        "minY": 0.00899969131029733,
+        "minZ": -0.11399999805954464,
+        "maxZ": 0.22672000519149424
+      },
+      {
+        "count": 228,
+        "minY": 0.00899969131029733,
+        "minZ": -0.11399999805954464,
+        "maxZ": 0.22672000519149424
+      }
+    ]
+  },
+  "actualDeformedSolesAndFace": [
+    {
+      "old": {
+        "hz": 30,
+        "minY": 0.08831970637067818,
+        "maxGap": 0.09941557632386157,
+        "minFaceDot": 0.9998784600550432,
+        "maxPlantError": 1.4540107954124814e-7,
+        "movingSamples": 158
+      },
+      "current": {
+        "hz": 30,
+        "minY": 0.08831970637067818,
+        "maxGap": 0.09941557632386157,
+        "minFaceDot": 0.999804342880013,
+        "maxPlantError": 1.4540107954124814e-7,
+        "movingSamples": 158
+      }
+    },
+    {
+      "old": {
+        "hz": 60,
+        "minY": 0.08831415061652705,
+        "maxGap": 0.09351135263717168,
+        "minFaceDot": 0.999877733702651,
+        "maxPlantError": 1.4574551599528566e-7,
+        "movingSamples": 316
+      },
+      "current": {
+        "hz": 60,
+        "minY": 0.08831415061652705,
+        "maxGap": 0.09351135263717168,
+        "minFaceDot": 0.9997965995571778,
+        "maxPlantError": 1.4574551599528566e-7,
+        "movingSamples": 316
+      }
+    },
+    {
+      "old": {
+        "hz": 120,
+        "minY": 0.08831256110572613,
+        "maxGap": 0.09182211562246582,
+        "minFaceDot": 0.9999388821712216,
+        "maxPlantError": 1.464544159225344e-7,
+        "movingSamples": 631
+      },
+      "current": {
+        "hz": 120,
+        "minY": 0.08831256110572613,
+        "maxGap": 0.09182211562246582,
+        "minFaceDot": 0.999796403475687,
+        "maxPlantError": 1.464544159225344e-7,
+        "movingSamples": 631
+      }
+    }
+  ],
+  "missingMalformedTimeoutAndLateDisposal": "pass"
+}
+{
+  "triangles": 25854,
+  "vertices": 26052,
+  "bytes": 1057452,
+  "meshCount": 9,
+  "meshes": [
+    {
+      "object": "Golden_bough_bark",
+      "material": "Golden bough bark",
+      "verts": 718,
+      "min": [
+        -5.853478908538818,
+        4.066521167755127,
+        7.117093086242676
+      ],
+      "max": [
+        7.45855712890625,
+        5.3178534507751465,
+        11.031380653381348
+      ]
+    },
+    {
+      "object": "Golden_canopy_broadleaf",
+      "material": "Golden canopy broadleaf",
+      "verts": 10304,
+      "min": [
+        -6.139797687530518,
+        4.054999828338623,
+        7.1494460105896
+      ],
+      "max": [
+        7.714293479919434,
+        5.605528831481934,
+        11.33897876739502
+      ]
+    },
+    {
+      "object": "Golden_understory_leaf",
+      "material": "Golden understory leaf",
+      "verts": 1848,
+      "min": [
+        -10.389245986938477,
+        0.7626779675483704,
+        5.459262371063232
+      ],
+      "max": [
+        10.42627239227295,
+        1.3496959209442139,
+        8.453961372375488
+      ]
+    },
+    {
+      "object": "Golden_natural_stem",
+      "material": "Golden natural stem",
+      "verts": 360,
+      "min": [
+        -10.167031288146973,
+        0.6570794582366943,
+        5.659383773803711
+      ],
+      "max": [
+        10.096224784851074,
+        1.380000114440918,
+        8.170029640197754
+      ]
+    },
+    {
+      "object": "Golden_hydrangea_bloom",
+      "material": "Golden hydrangea bloom",
+      "verts": 8400,
+      "min": [
+        -10.315007209777832,
+        1.1274685859680176,
+        5.516622543334961
+      ],
+      "max": [
+        10.233134269714355,
+        1.536232829093933,
+        8.289979934692383
+      ]
+    },
+    {
+      "object": "Golden_hydrangea_pollen",
+      "material": "Golden hydrangea pollen",
+      "verts": 1800,
+      "min": [
+        -10.300271987915039,
+        1.1570281982421875,
+        5.526151657104492
+      ],
+      "max": [
+        10.224891662597656,
+        1.5281643867492676,
+        8.270015716552734
+      ]
+    },
+    {
+      "object": "Golden_entrance_glazing_dark_gasket",
+      "material": "Golden entrance glazing dark gasket",
+      "verts": 192,
+      "min": [
+        -5.013999938964844,
+        0.029999999329447746,
+        -0.10949999839067459
+      ],
+      "max": [
+        5.013999938964844,
+        4.849999904632568,
+        0.16200000047683716
+      ]
+    },
+    {
+      "object": "Golden_entrance_bronze_detail",
+      "material": "Golden entrance bronze detail",
+      "verts": 1360,
+      "min": [
+        -4.992499828338623,
+        0.029999999329447746,
+        -0.10700000077486038
+      ],
+      "max": [
+        4.992499828338623,
+        4.982495307922363,
+        3.334362030029297
+      ]
+    },
+    {
+      "object": "Golden_entrance_warm_cove",
+      "material": "Golden entrance warm cove",
+      "verts": 1070,
+      "min": [
+        -4.934999942779541,
+        4.777500152587891,
+        -0.11699999868869781
+      ],
+      "max": [
+        4.934999942779541,
+        4.948635101318359,
+        3.3153271675109863
+      ]
+    }
+  ],
+  "totalRawBytes": 1769688,
+  "sha256": "5e9d67d13e0b65e9342042cdd51e0c256f6459c0948ca94966f77616246e2b76",
+  "fieldSHA": "9b9e8292a46b392f24a08fc52ba6dffc2376c78f8567083d279b2adb93b6b4d8"
+}
+Optional Golden Entrance art unavailable Error: expected optional missing
+    at Object.loadAsync (<checkout>/test-golden-lighting.mjs:6:65)
+    at loadGoldenDetails (<checkout>/golden-lighting.js:11:206)
+    at <checkout>/test-golden-lighting.mjs:6:20
+Unexpected Golden Entrance visual; original canopy retained
+Golden Entrance optional-art success/missing/deadline/disposal passed
+Actual Golden Entrance mesh passes runtime role/bounds/material guard
+{
+  "hero": {
+    "bytes": 1567088,
+    "triangles": 47876,
+    "meshes": 17,
+    "bounds": [
+      [
+        -0.3923584627606395,
+        0.00899969131029733,
+        -0.20005873547053968
+      ],
+      [
+        0.3921434728185223,
+        2.091891288757324,
+        0.22672000644557389
+      ]
+    ]
+  },
+  "staff": {
+    "bytes": 1768420,
+    "triangles": 42406,
+    "meshes": 18,
+    "vertices": 24064,
+    "weights": 24064,
+    "bounds": [
+      [
+        -0.3908495119497233,
+        0.00899969131029733,
+        -0.20001827876378447
+      ],
+      [
+        0.3906398864373521,
+        2.0934646129608154,
+        0.22672000644557389
+      ]
+    ],
+    "eyes": 370,
+    "front": [
+      -0.008330243458475434,
+      0,
+      0.9999653029200176
+    ]
+  },
+  "soleReport": [
+    {
+      "name": "Shoe sole",
+      "vertices": 456,
+      "min": [
+        -0.23150801014192465,
+        0.00899969131029733,
+        -0.11399999680546499
+      ],
+      "max": [
+        0.23150801014192465,
+        0.136328400545984,
+        0.22672000644557389
+      ]
+    },
+    {
+      "name": "Leather shoes",
+      "vertices": 448,
+      "min": [
+        -0.22750800185735498,
+        0.03299969284743332,
+        -0.10999999595777527
+      ],
+      "max": [
+        0.22750800185735498,
+        0.1639997105505961,
+        0.2215200082283918
+      ]
+    }
+  ],
+  "skinTexture": true
+}
+Motion contract passed: 13 real joints, independent foot shoe weights 904 vertices
+{
+  "walkResults": [
+    {
+      "label": "60 Hz straight",
+      "cadence": 121,
+      "plantContactFrames": 444,
+      "maxPlantErrorM": 1.7144777042972038e-7,
+      "maxFloorPenetrationM": 0.00016312672898630143,
+      "lockedAnchorMovementM": 0,
+      "cycles": 6,
+      "steadyReachFailures": 0
+    },
+    {
+      "label": "30 Hz straight",
+      "cadence": 121,
+      "plantContactFrames": 224,
+      "maxPlantErrorM": 1.7017532346026273e-7,
+      "maxFloorPenetrationM": 0.00010579623322423681,
+      "lockedAnchorMovementM": 0,
+      "cycles": 6,
+      "steadyReachFailures": 0
+    },
+    {
+      "label": "variable dt rotated NPC .965 scale",
+      "cadence": 125.4,
+      "plantContactFrames": 347,
+      "maxPlantErrorM": 1.6521836529940348e-7,
+      "maxFloorPenetrationM": 0.00014829559343224052,
+      "lockedAnchorMovementM": 0,
+      "cycles": 7,
+      "steadyReachFailures": 0
+    }
+  ],
+  "turns": {
+    "maxFloorPenetrationM": 0.0001666105841142962,
+    "maxPlantErrorM": 1.6795801237707884e-7,
+    "safetyReleaseFrames": 18
+  },
+  "pivots": [
+    {
+      "label": "60 Hz slow 18 degrees/s",
+      "frames": 367,
+      "steps": 8,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 6.951634016602337e-8,
+      "maxFloorPenetrationM": 1.4742403835199536e-7,
+      "maxIdleGapM": 0.005481598507261885
+    },
+    {
+      "label": "30 Hz moderate 90 degrees",
+      "frames": 57,
+      "steps": 4,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 6.652746591997833e-8,
+      "maxFloorPenetrationM": 1.4964453358412566e-7,
+      "maxIdleGapM": 0.000580470170826012
+    },
+    {
+      "label": "60 Hz abrupt 180 degrees",
+      "frames": 91,
+      "steps": 4,
+      "maxLockedAnchorMovementM": 0,
+      "maxPlantErrorM": 1.008281145113168e-7,
+      "maxFloorPenetrationM": 1.4962405174567817e-7,
+      "maxIdleGapM": 6.938893903907228e-18
+    }
+  ],
+  "stopMetrics": {
+    "steps": 2,
+    "maxLockedAnchorMovementM": 0,
+    "maxPlantErrorM": 1.425617516107393e-7,
+    "maxFloorPenetrationM": 0.0001458029645623471
+  },
+  "facingTests": [
+    {
+      "yaw": 0,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999114108610725,
+      "minToeTravelDot": 0.999100321114231
+    },
+    {
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999114108610725,
+      "minToeTravelDot": 0.9991003145099789
+    },
+    {
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "minFaceTravelDot": 0.9999114108610725,
+      "minToeTravelDot": 0.9991003216858646
+    },
+    {
+      "yaw": -1.5707963267948966,
+      "scale": 0.965,
+      "minFaceTravelDot": 0.9999047716445526,
+      "minToeTravelDot": 0.9990995082361879
+    }
+  ],
+  "temporalStaff": [
+    {
+      "speed": 0.55,
+      "stanceN": 219,
+      "swingN": 141,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 29,
+      "toeLast": 61,
+      "kneeForwardMin": 0.09792032508833426,
+      "maxPhaseTransitionAnkleDeltaM": 0.009238107733093859,
+      "maxFlatPhaseJumpM": 0.00916665248933013,
+      "maxSkinnedSolePhaseJumpM": 0.010546510755196872
+    },
+    {
+      "speed": 0.91,
+      "stanceN": 214,
+      "swingN": 144,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 32,
+      "toeLast": 60,
+      "kneeForwardMin": 0.08393294428553588,
+      "maxPhaseTransitionAnkleDeltaM": 0.0153072349253911,
+      "maxFlatPhaseJumpM": 0.015165082539294161,
+      "maxSkinnedSolePhaseJumpM": 0.017453676074269977
+    },
+    {
+      "speed": 1.13,
+      "stanceN": 226,
+      "swingN": 132,
+      "swingBack": 0,
+      "stanceForward": 0,
+      "heelFirst": 28,
+      "toeLast": 66,
+      "kneeForwardMin": 0.08580759449614739,
+      "maxPhaseTransitionAnkleDeltaM": 0.018985343699283952,
+      "maxFlatPhaseJumpM": 0.018831924318022608,
+      "maxSkinnedSolePhaseJumpM": 0.02129750312326288
+    }
+  ],
+  "rampStaff": [
+    {
+      "speed": 0.35,
+      "hz": 30,
+      "maxAnkle": 0.04231875424180558,
+      "maxSole": 0.04363925271540599,
+      "minY": 0.08883945434283487
+    },
+    {
+      "speed": 0.35,
+      "hz": 60,
+      "maxAnkle": 0.021100896647727848,
+      "maxSole": 0.021780576333854957,
+      "minY": 0.0888474431407397
+    },
+    {
+      "speed": 0.35,
+      "hz": 120,
+      "maxAnkle": 0.01040713105877099,
+      "maxSole": 0.010746320315971171,
+      "minY": 0.08884471588687709
+    },
+    {
+      "speed": 0.55,
+      "hz": 30,
+      "maxAnkle": 0.061032910654611534,
+      "maxSole": 0.06296787018030298,
+      "minY": 0.08884697334357794
+    },
+    {
+      "speed": 0.55,
+      "hz": 60,
+      "maxAnkle": 0.030779846607783577,
+      "maxSole": 0.03173138263340645,
+      "minY": 0.08883828828049886
+    },
+    {
+      "speed": 0.55,
+      "hz": 120,
+      "maxAnkle": 0.015119094966327556,
+      "maxSole": 0.015593705445761169,
+      "minY": 0.08883890692987848
+    },
+    {
+      "speed": 0.91,
+      "hz": 30,
+      "maxAnkle": 0.10340200036378837,
+      "maxSole": 0.1059826992432587,
+      "minY": 0.08884840910690067
+    },
+    {
+      "speed": 0.91,
+      "hz": 60,
+      "maxAnkle": 0.05116880131096673,
+      "maxSole": 0.052516883891693324,
+      "minY": 0.08884929470783601
+    },
+    {
+      "speed": 0.91,
+      "hz": 120,
+      "maxAnkle": 0.02545249708217863,
+      "maxSole": 0.02611953580225954,
+      "minY": 0.08885112784804142
+    }
+  ],
+  "collisionStop": "pass",
+  "turnInPlace": "pass",
+  "teleportReset": "pass",
+  "reducedMotion": "pass",
+  "cpuOnlyFiveActorsMs": {
+    "median": 0.053,
+    "p95": 0.149
+  }
+}
+{
+  "actual": {
+    "vertices": 24064,
+    "eyeCount": 370,
+    "shoeVertices": 904,
+    "coatCount": 5063,
+    "forward": [
+      -0.008330243458475434,
+      0,
+      0.9999653029200176
+    ],
+    "size": [
+      0.7814893983870754,
+      2.084464921650518,
+      0.42673828520935836
+    ],
+    "bounds": [
+      [
+        -0.3908495119497233,
+        0.00899969131029733,
+        -0.20001827876378447
+      ],
+      [
+        0.3906398864373521,
+        2.0934646129608154,
+        0.22672000644557389
+      ]
+    ]
+  },
+  "validationMs": 24.578753000000006,
+  "legacyFallback": "pass",
+  "wrongRole": "pass",
+  "negativeActualBindFaceSoleWeights": "pass",
+  "optionalMissingMalformedDeadlineDisposal": "pass"
+}
+{
+  "actual": {
+    "joints": 80,
+    "vertices": 13031,
+    "eyeCount": 370,
+    "coatCount": 2222,
+    "soleCount": 252,
+    "torsoCount": 130,
+    "forward": [
+      -0.007067969612221571,
+      0,
+      0.99997502159082
+    ],
+    "size": [
+      1.5709556737738875,
+      2.1225431460620174,
+      0.43429392485431173
+    ],
+    "bounds": [
+      [
+        -0.7854776513405752,
+        1.4513717916386781e-7,
+        -0.1943874003745832
+      ],
+      [
+        0.7854780224333122,
+        2.1225432911991966,
+        0.23990652447972852
+      ]
+    ],
+    "neutralSize": [
+      0.7288878332104922,
+      2.1055433682900078,
+      0.4179298377629176
+    ],
+    "neutralBounds": [
+      [
+        -0.3661752656954673,
+        0.0029999588675981848,
+        -0.17802334371040535
+      ],
+      [
+        0.36271256751502484,
+        2.108543327157606,
+        0.23990649405251224
+      ]
+    ]
+  },
+  "walk": [
+    {
+      "hz": 30,
+      "speed": 0.35,
+      "pen": 0,
+      "err": 5.592912471970185e-8,
+      "face": 0.9997754113936649,
+      "toe": 0.9741725921407643,
+      "jump": 0.03230151522263574,
+      "unreach": 0,
+      "contactN": 119,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7394014089552731
+    },
+    {
+      "hz": 30,
+      "speed": 0.55,
+      "pen": 0,
+      "err": 6.886595378425238e-8,
+      "face": 0.9994871262774129,
+      "toe": 0.9738149038325283,
+      "jump": 0.031209270837171774,
+      "unreach": 0,
+      "contactN": 119,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.74753916866774
+    },
+    {
+      "hz": 30,
+      "speed": 1.13,
+      "pen": 0,
+      "err": 8.452485138019603e-8,
+      "face": 0.9991069754553046,
+      "toe": 0.9733519864257805,
+      "jump": 0.051719300099901,
+      "unreach": 0,
+      "contactN": 117,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7549773585489978
+    },
+    {
+      "hz": 30,
+      "speed": 1.45,
+      "pen": 0,
+      "err": 1.5745540214024389e-7,
+      "face": 0.9990820584685941,
+      "toe": 0.9733538138712772,
+      "jump": 0.06979282457442675,
+      "unreach": 0,
+      "contactN": 120,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7541724640020393
+    },
+    {
+      "hz": 60,
+      "speed": 0.35,
+      "pen": 0,
+      "err": 1.2851491129071423e-7,
+      "face": 0.9997645913740482,
+      "toe": 0.9741724194544167,
+      "jump": 0.015353501848358816,
+      "unreach": 0,
+      "contactN": 241,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7394528820289017
+    },
+    {
+      "hz": 60,
+      "speed": 0.55,
+      "pen": 0,
+      "err": 1.42409253518734e-7,
+      "face": 0.9994677378801284,
+      "toe": 0.9738137876738117,
+      "jump": 0.017270546035687603,
+      "unreach": 0,
+      "contactN": 239,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7473786694271716
+    },
+    {
+      "hz": 60,
+      "speed": 1.13,
+      "pen": 0,
+      "err": 1.8163814340004778e-7,
+      "face": 0.9990675521578795,
+      "toe": 0.9733530777414041,
+      "jump": 0.023931316717835816,
+      "unreach": 0,
+      "contactN": 241,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7550170946387516
+    },
+    {
+      "hz": 60,
+      "speed": 1.45,
+      "pen": 0,
+      "err": 1.9850075728131653e-7,
+      "face": 0.9990375970179645,
+      "toe": 0.9733518628001755,
+      "jump": 0.03489515218657073,
+      "unreach": 0,
+      "contactN": 239,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7550372228768332
+    },
+    {
+      "hz": 120,
+      "speed": 0.35,
+      "pen": 0,
+      "err": 1.5485952946905194e-7,
+      "face": 0.9997590186451214,
+      "toe": 0.9741724206289346,
+      "jump": 0.0066437652752304645,
+      "unreach": 0,
+      "contactN": 478,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.739430475901846
+    },
+    {
+      "hz": 120,
+      "speed": 0.55,
+      "pen": 0,
+      "err": 1.7892023886854942e-7,
+      "face": 0.9994567916677843,
+      "toe": 0.9738136797539504,
+      "jump": 0.006594682847795883,
+      "unreach": 0,
+      "contactN": 475,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.747311896452098
+    },
+    {
+      "hz": 120,
+      "speed": 1.13,
+      "pen": 0,
+      "err": 2.1306284369440234e-7,
+      "face": 0.9990464800628405,
+      "toe": 0.9733518719450323,
+      "jump": 0.011777148756909106,
+      "unreach": 0,
+      "contactN": 473,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7552574367764565
+    },
+    {
+      "hz": 120,
+      "speed": 1.45,
+      "pen": 0,
+      "err": 2.575946056346022e-7,
+      "face": 0.9990142158468761,
+      "toe": 0.9733519017586153,
+      "jump": 0.013987296155770497,
+      "unreach": 0,
+      "contactN": 479,
+      "anchorDrift": 0,
+      "maxBodyWidth": 0.7552717974254388
+    }
+  ],
+  "pivots": [
+    {
+      "hz": 30,
+      "angle": 1.5707963267948966,
+      "steps": 4,
+      "pen": 0,
+      "err": 9.09366026591963e-8
+    },
+    {
+      "hz": 30,
+      "angle": 3.141592653589793,
+      "steps": 4,
+      "pen": 0,
+      "err": 1.0266663573510611e-7
+    },
+    {
+      "hz": 60,
+      "angle": 1.5707963267948966,
+      "steps": 5,
+      "pen": 0,
+      "err": 9.09901239331248e-8
+    },
+    {
+      "hz": 60,
+      "angle": 3.141592653589793,
+      "steps": 4,
+      "pen": 0,
+      "err": 1.0453102763821343e-7
+    },
+    {
+      "hz": 120,
+      "angle": 1.5707963267948966,
+      "steps": 5,
+      "pen": 0,
+      "err": 9.101522869531769e-8
+    },
+    {
+      "hz": 120,
+      "angle": 3.141592653589793,
+      "steps": 4,
+      "pen": 0,
+      "err": 1.0454334671890392e-7
+    }
+  ],
+  "optionalFallbackAndNegative": "pass",
+  "reduced": "relaxed neutral not A bind"
+}
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-rounds@3.0.0-preview.1 qa:motion
+> node qa/release-check.mjs
+
+
+=== semantic scoring mutation controls PASS ===
+Semantic gate: correct geometry-facing travel passes; inverted/sideways/NPC-only/idle/missing/invalid mutations fail; stationary pivots and truly idle scenarios pass.
+
+=== actual geometry + shared-world NPC motion PASS ===
+Bind anatomical directions [ -0.007067970389973731, 0, 0.9999750215853227 ] [
+  [ 0.3219110402901854, 0, 0.9467699203815523 ],
+  [ -0.3219102039158039, 0, 0.9467702047566166 ]
+]
+Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
+Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
+{
+  "root": "<checkout>",
+  "invertVisual": false,
+  "invertRoundsVisual": false,
+  "invertPlayerVisual": false,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": 0.9990904709715274,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467844688208842,
+      "pass": true
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": 0.9991163190579975,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575139780508,
+      "pass": true
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": 0.9991036824653509,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575105941281,
+      "pass": true
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": 0.9991036836169409,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575082726043,
+      "pass": true
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": 0.9992341368590779,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702037184512,
+      "pass": true
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": 0.9991536994328963,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702062480116,
+      "pass": true
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": 0.9991171811068765,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9468533092498039,
+      "pass": true
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": 0.9992422526016843,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702107143905,
+      "pass": true
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": 0.9991576303165555,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702120693595,
+      "pass": true
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": 0.9991254433909398,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702127412115,
+      "pass": true
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9838788759303817,
+      "pass": true
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9999999987436204,
+      "pass": true
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": 0.9966025230183473,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9979645079259999,
+      "pass": true
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": 0.9953769737859585,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9979811210558223,
+      "pass": true
+    }
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== actual player KCC reverse / collision PASS ===
+abrupt-reverse samples 300 wrong-way 0 []
+collision-deflection samples 300 wrong-way 0 []
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== semantic score from actual player trace PASS ===
+{
+  "status": "PASS",
+  "policy": {
+    "minimumMovingSpeedMps": 0.25,
+    "maxSampleGapS": 0.25,
+    "minCoverageM": 0.65,
+    "minCoverageS": 0.7,
+    "forwardDotTarget": 0.7071067811865476,
+    "minAlignedTravelFraction": 0.92,
+    "backwardDot": -0.2,
+    "backwardRunS": 0.2,
+    "backwardRunM": 0.08,
+    "wrongWaySampleDot": -0.35,
+    "maxPlausibleSpeedMps": 2.8,
+    "stationaryTravelLimitM": 0.15,
+    "maxGapFraction": 0.05
+  },
+  "actors": [
+    {
+      "actor": "player",
+      "travelM": 7.6195445601337655,
+      "movingS": 5.599999999999996,
+      "alignedM": 7.6195445601337655,
+      "backwardM": 0,
+      "sideM": 0,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0,
+      "maxBackwardRunM": 0,
+      "intervals": 336,
+      "allIntervals": 598,
+      "sampleGaps": 0,
+      "scenarios": [
+        "abrupt-reverse",
+        "collision-deflection"
+      ],
+      "alignedTravelFraction": 1
+    }
+  ],
+  "failures": [],
+  "visualReview": "REQUIRED: assess front/side/back playback for toe roll, knee bend, foot slide, upper body, intersections and motion intent. Numeric PASS is not release approval."
+}
+
+=== actual heading / shared KCC guide and room egress PASS ===
+steps 6330 blocked []
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== actual KCC collision recovery with new input PASS ===
+abrupt-reverse samples 300 wrong-way 0 []
+collision-deflection samples 300 wrong-way 0 []
+collision-recovery samples 300 wrong-way 0 []
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== actual skinned feet / acceleration transitions PASS ===
+{
+  "dir": "<checkout>",
+  "reports": [
+    {
+      "speed": 0.35,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.04225,
+      "maxSole": 0.04418,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.35,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.02112,
+      "maxSole": 0.02208,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.35,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.01042,
+      "maxSole": 0.0109,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.55,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.0613,
+      "maxSole": 0.06397,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.55,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.03087,
+      "maxSole": 0.0322,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.55,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.01519,
+      "maxSole": 0.01585,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.91,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.1036,
+      "maxSole": 0.10735,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.91,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.05135,
+      "maxSole": 0.05319,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 0.91,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.02554,
+      "maxSole": 0.02645,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 1.45,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.16145,
+      "maxSole": 0.1662,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 1.45,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.0805,
+      "maxSole": 0.08284,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 1.45,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.03978,
+      "maxSole": 0.04095,
+      "minGround": 0.083,
+      "violations": 0,
+      "examples": []
+    }
+  ]
+}
+
+=== negative control: deliberately inverted visual asset (must fail) PASS ===
+Bind anatomical directions [ -0.007067970389973731, 0, 0.9999750215853227 ] [
+  [ 0.3219110402901854, 0, 0.9467699203815523 ],
+  [ -0.3219102039158039, 0, 0.9467702047566166 ]
+]
+Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
+Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
+{
+  "root": "<checkout>",
+  "invertVisual": true,
+  "invertRoundsVisual": false,
+  "invertPlayerVisual": false,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": -0.9999860892396804,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9310658730542122,
+      "pass": false
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": -0.9999844559294779,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745729910048,
+      "pass": false
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": -0.9999844559272012,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745721018817,
+      "pass": false
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": -0.9999844559347553,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745721019088,
+      "pass": false
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": -0.9999943331643109,
+      "negativeSamples": 48,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.600000000000001,
+      "toeMedian": -0.9336222585753989,
+      "pass": false
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": -0.9999874503261564,
+      "negativeSamples": 144,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6333333333333337,
+      "toeMedian": -0.9318530163547845,
+      "pass": false
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": -0.9999875298971179,
+      "negativeSamples": 287,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6166666666666623,
+      "toeMedian": -0.9319906484288086,
+      "pass": false
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": -0.999982967010569,
+      "negativeSamples": 46,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.400000000000001,
+      "toeMedian": -0.9243456215119231,
+      "pass": false
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": -0.9999898658374016,
+      "negativeSamples": 138,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4333333333333345,
+      "toeMedian": -0.9313076258743019,
+      "pass": false
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": -0.9999875298971179,
+      "negativeSamples": 275,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.416666666666663,
+      "toeMedian": -0.9316457461696155,
+      "pass": false
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9838788759303797,
+      "pass": false
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9999999987436206,
+      "pass": false
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": -0.999915645719377,
+      "negativeSamples": 1216,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 7.299999999999982,
+      "toeMedian": -0.9960933666708175,
+      "pass": false
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": -0.9999823338290248,
+      "negativeSamples": 962,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 7.549999999999981,
+      "toeMedian": -0.9960726855576219,
+      "pass": false
+    }
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== negative control: deliberately inverted actual standalone rounds visual (must fail only rounds) PASS ===
+Bind anatomical directions [ -0.007067970389973731, 0, 0.9999750215853227 ] [
+  [ 0.3219110402901854, 0, 0.9467699203815523 ],
+  [ -0.3219102039158039, 0, 0.9467702047566166 ]
+]
+Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
+Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
+{
+  "root": "<checkout>",
+  "invertVisual": false,
+  "invertRoundsVisual": true,
+  "invertPlayerVisual": false,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": 0.9990904709715274,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467844688208842,
+      "pass": true
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": 0.9991163190579975,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575139780508,
+      "pass": true
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": 0.9991036824653509,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575105941281,
+      "pass": true
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": 0.9991036836169409,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9480575082726043,
+      "pass": true
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": 0.9992341368590779,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702037184512,
+      "pass": true
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": 0.9991536994328963,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702062480116,
+      "pass": true
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": 0.9991171811068765,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9468533092498039,
+      "pass": true
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": 0.9992422526016843,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702107143905,
+      "pass": true
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": 0.9991576303165555,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702120693595,
+      "pass": true
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": 0.9991254433909398,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9467702127412115,
+      "pass": true
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9838788759303817,
+      "pass": true
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9999999987436204,
+      "pass": true
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": -0.999915645719377,
+      "negativeSamples": 1216,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 7.299999999999982,
+      "toeMedian": -0.9960933666708175,
+      "pass": false
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": 0.9953769737859585,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9979811210558223,
+      "pass": true
+    }
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== negative control: deliberately inverted actual playable hero (must fail only player) PASS ===
+Bind anatomical directions [ -0.007067970389973731, 0, 0.9999750215853227 ] [
+  [ 0.3219110402901854, 0, 0.9467699203815523 ],
+  [ -0.3219102039158039, 0, 0.9467702047566166 ]
+]
+Runtime model rounds rounds-staff [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8646422129874878, 0, -0.5023881403059789 ]
+Runtime model consultant legacy-doctor [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
+{
+  "root": "<checkout>",
+  "invertVisual": false,
+  "invertRoundsVisual": false,
+  "invertPlayerVisual": true,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": -0.9999860892396804,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9310658730542122,
+      "pass": false
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": -0.9999844559294779,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745729910048,
+      "pass": false
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": -0.9999844559272012,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745721018817,
+      "pass": false
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": -0.9999844559347553,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9313745721019088,
+      "pass": false
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": -0.9999943331643109,
+      "negativeSamples": 48,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.600000000000001,
+      "toeMedian": -0.9336222585753989,
+      "pass": false
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": -0.9999874503261564,
+      "negativeSamples": 144,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6333333333333337,
+      "toeMedian": -0.9318530163547845,
+      "pass": false
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": -0.9999875298971179,
+      "negativeSamples": 287,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6166666666666623,
+      "toeMedian": -0.9319906484288086,
+      "pass": false
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": -0.999982967010569,
+      "negativeSamples": 46,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.400000000000001,
+      "toeMedian": -0.9243456215119231,
+      "pass": false
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": -0.9999898658374016,
+      "negativeSamples": 138,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4333333333333345,
+      "toeMedian": -0.9313076258743019,
+      "pass": false
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": -0.9999875298971179,
+      "negativeSamples": 275,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.416666666666663,
+      "toeMedian": -0.9316457461696155,
+      "pass": false
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9838788759303817,
+      "pass": true
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": 0.9999999987436204,
+      "pass": true
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": 0.9966025230183473,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9979645079259999,
+      "pass": true
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": 0.9953769737859585,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9979811210558223,
+      "pass": true
+    }
+  ]
+}
+using deprecated parameters for the initialization function; pass a single object instead
+
+=== independent B1 entry, map and kiosk mutation controls PASS ===
+{
+  "dir": "<checkout>",
+  "reports": [
+    {
+      "name": "Entry fail-closed missing resource and unknown ID",
+      "pass": true,
+      "heldCases": 7,
+      "failedCases": 7
+    },
+    {
+      "name": "Shared map landmarks against independent authored anchor fixture",
+      "pass": true,
+      "landmarks": 5,
+      "negativeControls": 2
+    },
+    {
+      "name": "Accessible list mounted from canonical campus landmarks",
+      "pass": true,
+      "labels": [
+        "Entrance",
+        "Reception / Career",
+        "Enlace evidence room",
+        "Patient room / care context · explore on foot",
+        "Campus directory · explore on foot"
+      ]
+    },
+    {
+      "name": "Actual HUD updates correct position, heading, route and region",
+      "pass": true,
+      "samples": 20,
+      "negativeControls": 3
+    },
+    {
+      "name": "Physical directory Canvas reflects independent world axes and same labels",
+      "pass": true,
+      "directions": 4
+    },
+    {
+      "name": "Directory actual camera proxy and LOS positive / injected occluder mutation",
+      "pass": true,
+      "cameraProxy": true,
+      "physicsOccluderNegativeControl": true
+    },
+    {
+      "name": "Actual new GLBs match budget, world footprint and display anchor",
+      "pass": true,
+      "bytes": 1089968,
+      "triangles": 30276,
+      "displayRays": 121,
+      "localBounds": [
+        [
+          -0.6000000238418579,
+          0,
+          -0.23000000417232513
+        ],
+        [
+          0.6000000536441803,
+          1.800000011920929,
+          0.23000000417232513
+        ]
+      ]
+    },
+    {
+      "name": "Actual guarded player KCC: kiosk impassable from four sides, recovers when steered clear",
+      "pass": true,
+      "results": [
+        {
+          "side": [
+            -3.4,
+            9.5
+          ],
+          "contact": 8.82509994506836,
+          "boundary": 8.790000000000001,
+          "recoveryM": 1.6475250829023833
+        },
+        {
+          "side": [
+            -3.4,
+            7
+          ],
+          "contact": 7.674764633178711,
+          "boundary": 7.71,
+          "recoveryM": 1.6402831232845099
+        },
+        {
+          "side": [
+            -4.9,
+            8.25
+          ],
+          "contact": -4.345210075378418,
+          "boundary": -4.31,
+          "recoveryM": 1.7399940490722656
+        },
+        {
+          "side": [
+            -2,
+            8.25
+          ],
+          "contact": -2.4548940658569336,
+          "boundary": -2.4899999999999998,
+          "recoveryM": 1.739999771118164
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
+using deprecated parameters for the initialization function; pass a single object instead
+
+{
+  "status": "AUTOMATED_PASS",
+  "results": [
+    {
+      "test": "semantic scoring mutation controls",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "actual geometry + shared-world NPC motion",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "actual player KCC reverse / collision",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "semantic score from actual player trace",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "actual heading / shared KCC guide and room egress",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "actual KCC collision recovery with new input",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "actual skinned feet / acceleration transitions",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    },
+    {
+      "test": "negative control: deliberately inverted visual asset (must fail)",
+      "status": "PASS",
+      "exit": 1,
+      "recommendedFix": null
+    },
+    {
+      "test": "negative control: deliberately inverted actual standalone rounds visual (must fail only rounds)",
+      "status": "PASS",
+      "exit": 1,
+      "recommendedFix": null
+    },
+    {
+      "test": "negative control: deliberately inverted actual playable hero (must fail only player)",
+      "status": "PASS",
+      "exit": 1,
+      "recommendedFix": null
+    },
+    {
+      "test": "independent B1 entry, map and kiosk mutation controls",
+      "status": "PASS",
+      "exit": 0,
+      "recommendedFix": null
+    }
+  ],
+  "nativeVisualReview": "REQUIRED (front/side/rear, normal-speed footage, target GPU and owner approval)"
+}
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

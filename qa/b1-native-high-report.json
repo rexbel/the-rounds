@@ -1,0 +1,269 @@
+{
+  "variant": "candidate",
+  "started": "2026-12-24T21:15:17.266Z",
+  "completedModes": [
+    {
+      "mode": "high",
+      "segments": [
+        {
+          "mode": "arrival",
+          "start": 2,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 404,
+          "sampleMilliseconds": 6713.4,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 19.4
+        },
+        {
+          "mode": "reception",
+          "start": 3,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 246,
+          "sampleMilliseconds": 4081.4,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 18.9
+        },
+        {
+          "mode": "station",
+          "start": 4,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 575,
+          "sampleMilliseconds": 9560.6,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.7,
+          "p95InterDrawMs": 18.7
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "size": [
+          2150,
+          1078
+        ],
+        "cssViewport": [
+          1920,
+          963
+        ],
+        "pixelRatio": 1.12
+      }
+    }
+  ],
+  "checks": [
+    "Entry résumé and case shortcuts",
+    "Honest entry progress 100 only when start ready",
+    "Entry direct résumé usable",
+    "Entry résumé focus restored",
+    "Entry direct case usable",
+    "Reduced entry selected",
+    "Begin on reduced motion cuts immediately",
+    "Manual High selected",
+    "Physical map location accurate",
+    "Accessible destinations in shared map",
+    "Directory close restores valid focus",
+    "M key opens same map",
+    "Map pauses actual guide motion",
+    "Closing map resumes route",
+    "high reception profile",
+    "Opaque modal render paced",
+    "high invented fact rejection",
+    "high review unavailable after rejected fact",
+    "high source quote verified",
+    "high human review",
+    "high direct resume access",
+    "Patient room reached via actual key input",
+    "Guide returned from patient room",
+    "Reduced motion accepted",
+    "Reduced motion preserved through reset",
+    "Normal motion restored"
+  ],
+  "captures": [
+    {
+      "name": "high-directory",
+      "bytes": 4495372
+    },
+    {
+      "name": "high-arrival",
+      "bytes": 4580458
+    },
+    {
+      "name": "high-reception",
+      "bytes": 4611522
+    },
+    {
+      "name": "high-handoff",
+      "bytes": 4210937
+    },
+    {
+      "name": "high-patient-room",
+      "bytes": 2878067
+    }
+  ],
+  "error": null,
+  "method": "Main renderer.render return-to-return cadence during guided movement. Does not measure GPU utilization or composited presentation.",
+  "modalDraws": 1,
+  "egress": {
+    "position": [
+      6.516302108764648,
+      0.08,
+      -10.576854705810547
+    ],
+    "segment": {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 676,
+      "sampleMilliseconds": 11249.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19
+    }
+  },
+  "success": true,
+  "ended": "2026-12-24T21:16:24.976Z",
+  "gpu": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      2150,
+      1078
+    ],
+    "cssViewport": [
+      1920,
+      963
+    ],
+    "pixelRatio": 1.12
+  },
+  "allSegments": [
+    {
+      "mode": "arrival",
+      "start": 1,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 115,
+      "sampleMilliseconds": 1964.6,
+      "mainFPS": 58,
+      "p50InterDrawMs": 16.5,
+      "p95InterDrawMs": 19.7
+    },
+    {
+      "mode": "arrival",
+      "start": 2,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 404,
+      "sampleMilliseconds": 6713.4,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19.4
+    },
+    {
+      "mode": "reception",
+      "start": 3,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 246,
+      "sampleMilliseconds": 4081.4,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 18.9
+    },
+    {
+      "mode": "station",
+      "start": 4,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 575,
+      "sampleMilliseconds": 9560.6,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.7,
+      "p95InterDrawMs": 18.7
+    },
+    {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 676,
+      "sampleMilliseconds": 11249.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 19
+    }
+  ],
+  "active": null,
+  "state": {
+    "guided": false,
+    "mode": "none",
+    "stage": 0,
+    "xyz": [
+      0,
+      0.07999999821186066,
+      9.800000190734863
+    ],
+    "bearing": 0.26000000000000006,
+    "speed": 0,
+    "reduced": true,
+    "staff": [
+      {
+        "role": "desk",
+        "position": [
+          -5.6,
+          0.08,
+          -6.55
+        ],
+        "yaw": 0,
+        "mode": "desk"
+      },
+      {
+        "role": "desk",
+        "position": [
+          9.8,
+          0.08,
+          -7.7
+        ],
+        "yaw": 0,
+        "mode": "desk"
+      },
+      {
+        "role": "rounds",
+        "position": [
+          -6.211938381195068,
+          0.08,
+          9.189593315124512
+        ],
+        "yaw": -1.158358507880446,
+        "mode": "move"
+      },
+      {
+        "role": "consultant",
+        "position": [
+          7.393713474273682,
+          0.08,
+          6.337735176086426
+        ],
+        "yaw": 6.329115818686103,
+        "mode": "dwell"
+      }
+    ],
+    "quality": "high",
+    "ready": true
+  }
+}

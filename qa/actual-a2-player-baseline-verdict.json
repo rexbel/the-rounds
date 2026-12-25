@@ -1,0 +1,59 @@
+{
+  "status": "FAIL",
+  "policy": {
+    "minimumMovingSpeedMps": 0.25,
+    "maxSampleGapS": 0.25,
+    "minCoverageM": 0.65,
+    "minCoverageS": 0.7,
+    "forwardDotTarget": 0.7071067811865476,
+    "minAlignedTravelFraction": 0.92,
+    "backwardDot": -0.2,
+    "backwardRunS": 0.2,
+    "backwardRunM": 0.08,
+    "wrongWaySampleDot": -0.35,
+    "maxPlausibleSpeedMps": 2.8,
+    "stationaryTravelLimitM": 0.15,
+    "maxGapFraction": 0.05
+  },
+  "actors": [
+    {
+      "actor": "player",
+      "travelM": 13.500140171086352,
+      "movingS": 9.866666666666593,
+      "alignedM": 13.423270599176144,
+      "backwardM": 0.010277748107910156,
+      "sideM": 0.0665918238022983,
+      "idleTravelM": 0,
+      "turnTravelM": 0,
+      "maxBackwardRunS": 0.033333333333333215,
+      "maxBackwardRunM": 0.010277748107910156,
+      "intervals": 592,
+      "allIntervals": 598,
+      "sampleGaps": 0,
+      "scenarios": [
+        "abrupt-reverse",
+        "collision-deflection"
+      ],
+      "alignedTravelFraction": 0.9943060167571561
+    }
+  ],
+  "failures": [
+    {
+      "code": "WRONG_WAY_TRANSLATION",
+      "actor": "player",
+      "detail": {
+        "scenario": "abrupt-reverse",
+        "samples": [
+          {
+            "t": 2.25,
+            "speedMps": 0.26000976562500094,
+            "dot": -0.6867138913077777
+          }
+        ],
+        "count": 1
+      },
+      "recommendedFix": "Brake before a heading reversal; turn in place until the anatomy faces travel, then accelerate. A state label cannot excuse significant unintended reverse travel."
+    }
+  ],
+  "visualReview": "REQUIRED: assess front/side/back playback for toe roll, knee bend, foot slide, upper body, intersections and motion intent. Numeric PASS is not release approval."
+}

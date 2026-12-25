@@ -1,0 +1,23 @@
+{
+  "main.js": "a4b52207a2f1b59710b5ca8405f8f892564588591cfa6dd2d87cfad41d24ef33",
+  "player-motion.js": "391c84c5523787db8e8dcdf3382192d01bda33b73d1d49f2e803337ac9f31c86",
+  "npc-behavior.js": "2a9d6b31ab3a32a2303f5ad3290de1b2238fa5147f0ea08ed3571244ea2b4859",
+  "facing.js": "87f3a13b3ab6a1ab65abd8c1dd6a7295d04ac575627d4f31b7115a20424b4ad7",
+  "locomotion.js": "1977c14678c638b20217ad3a895472b0bd5158eda4a7b33771f4a2bcd242128b",
+  "public/models/doctor.glb": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12",
+  "entry-experience.js": "b435737f1417405907f51f955986360fae95382b0b68d0c826bf3f04fc693119",
+  "campus-map.js": "8f11e596fa3f7e489069ed87ffe06183487a0c2961bdd19e45abf580fab7bdf2",
+  "world-interactions.js": "c2e556f693c47b8a3b97313224b953160150290c73651122c0408db8c6922ab8",
+  "index.html": "522839b814d5fb708cdbe67a0a8dacbf9ed482e159e2cd098193e23fc25ca1d5",
+  "style.css": "6b7320992c75a0a2c109a6a65488d8b3c18647d2f3a2697c810d7578ad8dec22",
+  "camera-rig.js": "7b09655f2c4c539e6bd1c4c9b3c9fa46c862ddf9175a29bf8aff856366677d3a",
+  "guide-route.js": "23ae4431a9843d768382b7f07d12d727b7a72c7733aaa9e9cb17b8e01d88e716",
+  "hud.js": "4ad6ff33c1e2e58928a9fbd7a3d12a878579a6d80ac7fdc7f73e869f32de2f2c",
+  "directory-flow.js": "1041549410ae47c552b7bf37d4fed6eece1c5fddb7f536bb85f1d5e60b6921b2",
+  "public/models/b1-arrival.glb": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3",
+  "public/models/b1-directory.glb": "e6ec8d394c90a2c8f28430a905d0bd03c03364fb670939d1460dd99123c671f2",
+  "rounds-staff.js": "7eb175c3c91f117635b6c4e05d51f285d0924d0cc64b92822d7667fd35017882",
+  "public/models/rounds-staff.glb": "f71ab5f06aba30e5f473633032e3ba09f566bf5567a82c3302dd78aee308df41",
+  "variant": "B2.1 rounds staff candidate",
+  "collector": "simulation clock + root Euler and actual skinned anatomy"
+}

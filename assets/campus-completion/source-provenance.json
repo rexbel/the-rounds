@@ -1,0 +1,35 @@
+{
+  "bed": {
+    "license": "CC0 1.0",
+    "source_page": "https://grab3d.com/models/furniture/hospital-bed/",
+    "download": "https://grab3d.com/dl/hospital-bed/hospital-bed-light.glb",
+    "license_url": "https://grab3d.com/dl/hospital-bed/LICENSE.txt",
+    "manifest_url": "https://grab3d.com/dl/hospital-bed/manifest.json",
+    "provenance": "Original scripted Blender model; AI-assisted code, NO generative AI geometry or textures. Asset-specific CC0 notice and metadata included."
+  },
+  "woven_normal": {
+    "license": "CC0 1.0",
+    "source_page": "https://ambientcg.com/view?id=Fabric036",
+    "download": "https://ambientcg.com/get?file=Fabric036_1K-JPG.zip",
+    "license_url": "https://docs.ambientcg.com/license/",
+    "provenance": "AmbientCG clean smooth woven fabric, original NormalGL downloaded and packed at 512 for runtime."
+  },
+  "files": {
+    "grab3d-LICENSE.txt": {
+      "sha256": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921",
+      "bytes": 760
+    },
+    "Fabric036_1K-JPG_NormalGL.jpg": {
+      "sha256": "b9c2153b5f78b8d1ee0529b5d8e3174fa25accb4131e425aa18b808efede4feb",
+      "bytes": 2521262
+    },
+    "grab3d-manifest.json": {
+      "sha256": "5783b8fe55e99e74f3ee96060ca16636b48352f1dc8a3ea756d301a23f600b00",
+      "bytes": 2062
+    },
+    "grab3d-hospital-bed-light.glb": {
+      "sha256": "4f6ccb47a6f75d6e75fbcaf19a35636e81584c0af77a68e1972ba315e436a510",
+      "bytes": 788864
+    }
+  }
+}

@@ -1,0 +1,144 @@
+Bind anatomical directions [ 0, 0, 1 ] [
+  [ -0.06655479152683078, 0, 0.9977827718119913 ],
+  [ 0.0665547915268298, 0, 0.9977827718119914 ]
+]
+Runtime clone rounds [ 0, 2.105485230770936, 0, 'XYZ' ] [ 0.8604271971637045, 0, -0.5095733886115048 ]
+Runtime clone consultant [ 0, -2.876162296940873, 0, 'XYZ' ] [ -0.2623245778575566, 0, -0.9649796971189886 ]
+{
+  "root": "<checkout>",
+  "invertVisual": true,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": -0.9999999775336756,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9969750077791156,
+      "pass": false
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": -0.9999999087352047,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9969915526631244,
+      "pass": false
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": -0.9999999087352061,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9969915526631273,
+      "pass": false
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": -0.9999997754799129,
+      "negativeSamples": 49,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4499999999999993,
+      "toeMedian": -0.9969915526631269,
+      "pass": false
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": -0.9999996476468458,
+      "negativeSamples": 48,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.600000000000001,
+      "toeMedian": -0.9971111250064975,
+      "pass": false
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": -0.9999999716235202,
+      "negativeSamples": 144,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6333333333333337,
+      "toeMedian": -0.997017126740893,
+      "pass": false
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": -0.9999998931984299,
+      "negativeSamples": 287,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.6166666666666623,
+      "toeMedian": -0.9970244703585383,
+      "pass": false
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": -0.9999999610196108,
+      "negativeSamples": 46,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.400000000000001,
+      "toeMedian": -0.9971991065327054,
+      "pass": false
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": -0.999999973083871,
+      "negativeSamples": 138,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.4333333333333345,
+      "toeMedian": -0.9969879696938329,
+      "pass": false
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": -0.9999998931984299,
+      "negativeSamples": 275,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 2.416666666666663,
+      "toeMedian": -0.9970060554335254,
+      "pass": false
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9838788759303766,
+      "pass": false
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9999999987436207,
+      "pass": false
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": -0.9998758466183154,
+      "negativeSamples": 1216,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 7.299999999999982,
+      "toeMedian": -0.9960933666708175,
+      "pass": false
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": -0.9999823338290248,
+      "negativeSamples": 962,
+      "negativeFraction": 1,
+      "maxBackwardRunS": 7.549999999999981,
+      "toeMedian": -0.9960726855576219,
+      "pass": false
+    }
+  ]
+}

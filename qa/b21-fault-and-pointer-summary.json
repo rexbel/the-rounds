@@ -1,0 +1,9 @@
+{
+  "type": "observed native browser fault and pointer checks, recorded manually from actual test UI and local server log",
+  "cleanMainSha256": "a4b52207a2f1b59710b5ca8405f8f892564588591cfa6dd2d87cfad41d24ef33",
+  "missing404": {"pass": true,"readySeconds":0.4,"actualVariant":"legacy-doctor","jacket":false,"vertices":26147,"mapResume":true},
+  "wrongRoleHttp200": {"pass":true,"readySeconds":0.4,"actualVariant":"legacy-doctor","jacket":false,"vertices":26147,"response":"original hero GLB under optional rounds URL"},
+  "delayedSuccessHttp200": {"pass":true,"requestDelaySeconds":8,"optionalDeadlineSeconds":6,"observedAwaitStartSeconds":6.3,"loadingProgressBeforeDeadline":86,"startDisabledBeforeDeadline":true,"resumeDuringPreparedLoad":true,"actualServerLog":"GET /models/rounds-staff.glb HTTP/1.1 200 at 18:05:59 after request sequence 18:05:51","beginObservedAfterLateSuccess":true,"actualVariant":"legacy-doctor","jacket":false,"vertices":26147},
+  "farKiosk": {"pass":true,"viewportCss":[747,933],"freshSpawnNoMovement":true,"actualProjectedMapFaceClick":[52,516],"mapOpened":true,"location":"Arrival court · Facing N · 11 m away","mapResumeOpened":true,"nestedCloseFocus":"map-resume","mapCloseFocus":"map-toggle","negativeAdjacentClick":[147,489],"negativeMapStayedClosed":true,"note":"Original reported coordinates differ from current viewport projection; actual visible kiosk face spans approximately x=0..89,y=470..557, so test targeted visible face. Click at old coordinate correctly misses current projected face."},
+  "cleanup":{"temporaryTabsClosed":true,"viewportReset":true,"dedicatedPortsStopped":[18786,18787,18788,18789,18790],"sourceRestored":true}
+}

@@ -1,4 +1,6 @@
+import {DIRECTORY} from './campus-map.js';
 import RAPIER from '@dimforge/rapier3d-compat'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import {retiredPhysicsBoxes,interiorPhysicsBoxes} from './interior-layout.js';
 await RAPIER.init();let source=fs.readFileSync('main.js','utf8');let world,controller,playerBody,playerCollider,doorCollider,pos={x:0,y:.08,z:9.8};
 const setup=source.slice(source.indexOf('function collider('),source.indexOf('function move('));
 eval(setup+'\nsetupPhysics();');

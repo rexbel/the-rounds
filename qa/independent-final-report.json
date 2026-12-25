@@ -1,0 +1,107 @@
+{
+  "dir": "<checkout>",
+  "reports": [
+    {
+      "name": "Entry fail-closed missing resource and unknown ID",
+      "pass": true,
+      "heldCases": 7,
+      "failedCases": 7
+    },
+    {
+      "name": "Shared map landmarks against independent authored anchor fixture",
+      "pass": true,
+      "landmarks": 5,
+      "negativeControls": 2
+    },
+    {
+      "name": "Accessible list mounted from canonical campus landmarks",
+      "pass": true,
+      "labels": [
+        "Entrance",
+        "Reception / Career",
+        "Enlace evidence room",
+        "Patient room / care context · explore on foot",
+        "Campus directory · explore on foot"
+      ]
+    },
+    {
+      "name": "Actual HUD updates correct position, heading, route and region",
+      "pass": true,
+      "samples": 20,
+      "negativeControls": 3
+    },
+    {
+      "name": "Physical directory Canvas reflects independent world axes and same labels",
+      "pass": true,
+      "directions": 4
+    },
+    {
+      "name": "Directory actual camera proxy and LOS positive / injected occluder mutation",
+      "pass": true,
+      "cameraProxy": true,
+      "physicsOccluderNegativeControl": true
+    },
+    {
+      "name": "Actual new GLBs match budget, world footprint and display anchor",
+      "pass": true,
+      "bytes": 1480008,
+      "triangles": 37980,
+      "displayRays": 121,
+      "localBounds": [
+        [
+          -0.6000000238418579,
+          0,
+          -0.23000000417232513
+        ],
+        [
+          0.6000000536441803,
+          1.800000011920929,
+          0.23000000417232513
+        ]
+      ]
+    },
+    {
+      "name": "Actual guarded player KCC: kiosk impassable from four sides, recovers when steered clear",
+      "pass": true,
+      "results": [
+        {
+          "side": [
+            -3.4,
+            9.5
+          ],
+          "contact": 8.82509994506836,
+          "boundary": 8.790000000000001,
+          "recoveryM": 1.6475250829023833
+        },
+        {
+          "side": [
+            -3.4,
+            7
+          ],
+          "contact": 7.674764633178711,
+          "boundary": 7.71,
+          "recoveryM": 1.6402831232845099
+        },
+        {
+          "side": [
+            -4.9,
+            8.25
+          ],
+          "contact": -4.345210075378418,
+          "boundary": -4.31,
+          "recoveryM": 1.7399940490722656
+        },
+        {
+          "side": [
+            -2,
+            8.25
+          ],
+          "contact": -2.4548940658569336,
+          "boundary": -2.4899999999999998,
+          "recoveryM": 1.739999771118164
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "motionSourceInputs": 35,
+  "visualSourceInputs": 39,
+  "actualIntroAndWorldHeroVertices": 13031,
+  "actualHeroJoints": 80,
+  "preservedNPCs": 4,
+  "actualGoldenMeshes": 9,
+  "actualGoldenTriangles": 25854,
+  "nativeWorkflowChecks": 48
+}

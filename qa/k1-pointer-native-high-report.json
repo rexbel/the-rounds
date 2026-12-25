@@ -1,0 +1,284 @@
+{
+  "variant": "candidate",
+  "started": "2026-12-24T22:13:24.082Z",
+  "completedModes": [
+    {
+      "mode": "high",
+      "segments": [
+        {
+          "mode": "arrival",
+          "start": 2,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 396,
+          "sampleMilliseconds": 6720.4,
+          "mainFPS": 58.8,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 20.6
+        },
+        {
+          "mode": "reception",
+          "start": 3,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 246,
+          "sampleMilliseconds": 4081.8,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.6,
+          "p95InterDrawMs": 18.2
+        },
+        {
+          "mode": "station",
+          "start": 4,
+          "quality": [
+            "high"
+          ],
+          "mainFrames": 575,
+          "sampleMilliseconds": 9566,
+          "mainFPS": 60,
+          "p50InterDrawMs": 16.7,
+          "p95InterDrawMs": 18.9
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "size": [
+          2150,
+          1015
+        ],
+        "cssViewport": [
+          1920,
+          963
+        ],
+        "pixelRatio": 1.12
+      }
+    }
+  ],
+  "checks": [
+    "Entry résumé and case shortcuts",
+    "Physical intro kiosk face is projected",
+    "Prestart planned map has no live movement or Guide",
+    "Entry directory is an isolated accessible dialog",
+    "Hidden prestart Guide cannot activate gameplay",
+    "Intro kiosk directly opens résumé",
+    "Résumé closes to same directory and invoking focus",
+    "Directory close restores intro kiosk, no Begin",
+    "Entry E shortcut accessible",
+    "Honest entry progress 100 only when start ready",
+    "Entry direct résumé usable",
+    "Entry résumé focus restored",
+    "Entry direct case usable",
+    "Reduced entry selected",
+    "Begin on reduced motion cuts immediately",
+    "Manual High selected",
+    "Physical map location accurate",
+    "World kiosk View résumé",
+    "World kiosk résumé returns to map",
+    "Accessible destinations in shared map",
+    "Directory close restores valid focus",
+    "Repeat kiosk interaction opens same map",
+    "M key opens same map",
+    "Map pauses actual guide motion",
+    "Guide remains paused and preserved through nested résumé",
+    "Closing map resumes route",
+    "high reception profile",
+    "Opaque modal render paced",
+    "high invented fact rejection",
+    "high review unavailable after rejected fact",
+    "high source quote verified",
+    "high human review",
+    "high direct resume access",
+    "Patient room reached via actual key input",
+    "Guide returned from patient room",
+    "Reduced motion accepted",
+    "Reduced motion preserved through reset",
+    "Normal motion restored",
+    "Context loss while nested résumé restores planned directory, no live guide",
+    "Loss restores fallback directory focus and Start disabled"
+  ],
+  "captures": [
+    {
+      "name": "high-directory",
+      "bytes": 4246987
+    },
+    {
+      "name": "high-arrival",
+      "bytes": 4344187
+    },
+    {
+      "name": "high-reception",
+      "bytes": 4303683
+    },
+    {
+      "name": "high-handoff",
+      "bytes": 3981140
+    },
+    {
+      "name": "high-patient-room",
+      "bytes": 2658916
+    }
+  ],
+  "error": null,
+  "method": "Main renderer.render return-to-return cadence during guided movement. Does not measure GPU utilization or composited presentation.",
+  "modalDraws": 1,
+  "egress": {
+    "position": [
+      6.51629638671875,
+      0.08,
+      -10.576974868774414
+    ],
+    "segment": {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 640,
+      "sampleMilliseconds": 10642.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.7,
+      "p95InterDrawMs": 18.2
+    }
+  },
+  "contextLoss": "intentional test passed",
+  "success": true,
+  "ended": "2026-12-24T22:14:28.132Z",
+  "gpu": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      2150,
+      1015
+    ],
+    "cssViewport": [
+      1920,
+      963
+    ],
+    "pixelRatio": 1.12
+  },
+  "allSegments": [
+    {
+      "mode": "arrival",
+      "start": 1,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 92,
+      "sampleMilliseconds": 2199.8,
+      "mainFPS": 41.4,
+      "p50InterDrawMs": 18.4,
+      "p95InterDrawMs": 21.3
+    },
+    {
+      "mode": "arrival",
+      "start": 2,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 396,
+      "sampleMilliseconds": 6720.4,
+      "mainFPS": 58.8,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 20.6
+    },
+    {
+      "mode": "reception",
+      "start": 3,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 246,
+      "sampleMilliseconds": 4081.8,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.6,
+      "p95InterDrawMs": 18.2
+    },
+    {
+      "mode": "station",
+      "start": 4,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 575,
+      "sampleMilliseconds": 9566,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.7,
+      "p95InterDrawMs": 18.9
+    },
+    {
+      "mode": "station",
+      "start": 5,
+      "quality": [
+        "high"
+      ],
+      "mainFrames": 640,
+      "sampleMilliseconds": 10642.9,
+      "mainFPS": 60,
+      "p50InterDrawMs": 16.7,
+      "p95InterDrawMs": 18.2
+    }
+  ],
+  "active": null,
+  "state": {
+    "guided": false,
+    "mode": "none",
+    "stage": 0,
+    "xyz": [
+      0,
+      0.07999999821186066,
+      9.800000190734863
+    ],
+    "bearing": 0.26000000000000006,
+    "speed": 0,
+    "reduced": false,
+    "staff": [
+      {
+        "role": "desk",
+        "position": [
+          -5.6,
+          0.08,
+          -6.55
+        ],
+        "yaw": 0,
+        "mode": "desk"
+      },
+      {
+        "role": "desk",
+        "position": [
+          9.8,
+          0.08,
+          -7.7
+        ],
+        "yaw": 0,
+        "mode": "desk"
+      },
+      {
+        "role": "rounds",
+        "position": [
+          -4.706706523895264,
+          0.08,
+          6.28401517868042
+        ],
+        "yaw": 0.07266029594932029,
+        "mode": "move"
+      },
+      {
+        "role": "consultant",
+        "position": [
+          5.885119915008545,
+          0.08,
+          5.089382648468018
+        ],
+        "yaw": 7.754109517470988,
+        "mode": "move"
+      }
+    ],
+    "quality": "high",
+    "ready": true
+  }
+}

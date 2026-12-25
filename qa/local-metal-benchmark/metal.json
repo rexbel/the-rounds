@@ -1,0 +1,39 @@
+{
+  "mode": "metal",
+  "blender": "4.5.18 LTS",
+  "scene_device": "GPU",
+  "devices": [
+    {
+      "name": "Apple M4 Pro",
+      "type": "CPU",
+      "id": "CPU"
+    },
+    {
+      "name": "Apple M4 Pro (GPU - 16 cores)",
+      "type": "METAL",
+      "id": "METAL_Apple M4 Pro (GPU - 16 cores)"
+    }
+  ],
+  "active": [
+    {
+      "name": "Apple M4 Pro (GPU - 16 cores)",
+      "type": "METAL"
+    }
+  ],
+  "elapsed_seconds": 29.818363375030458,
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "seed": 42,
+  "adaptive": false,
+  "denoise": false,
+  "source": "approved playable-doctor.blend f098219a97776e418f7842fc6c6b5301a288d71c4caa2fb567357adb55e113ca",
+  "camera": [
+    3.2,
+    -5,
+    2.3
+  ],
+  "lens": 50
+}

@@ -1,50 +1,108 @@
 # The Rounds · After Hours
 
-**An interactive 3D hospital portfolio and open development journal by Rex Belgarde.** The project explores clinical product design, evidence-first AI, and how to build game-like web experiences with a reproducible Three.js, Rapier and Blender pipeline.
+**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-[![Actual Blue Hour three-quarter arrival, High quality on Apple M4 Pro](https://raw.githubusercontent.com/rexbel/the-rounds/v3/blue-hour/docs/screenshots/04-three-quarter-arrival.webp)](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/visual-archive.md)
+![Actual native courtyard and authored clinician from the Rocketbox milestone](docs/screenshots/rocketbox-game.png)
 
-*Actual native browser render from the current Blue Hour benchmark, not a concept image.*
+*Actual WebGL capture of the authored clinician and Golden Entrance exterior, retained by the completed campus. This is a running scene, not the aspirational concept image.*
+
+[Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
 ## Why
 
-A portfolio should show how its builder thinks. The Rounds turns a clinical/product career into a spatial story: a recognizable hospital, a clinician, and project exhibits encountered through exploration. The Enlace exercise shows the core principle, evidence before action: reject a fabricated fact, verify a source quote and record fictional human review. The exercise is synthetic and local; it does not provide medical advice or perform a real clinical action.
+A portfolio should demonstrate how its builder thinks, not simply present a collection of dashboards. The Rounds makes a clinical and product career explorable as a hospital campus. A visitor moves through an actual 3D world, discovers projects, and can examine the reasoning behind them. That same commitment to evidence extends to the development process: every major visual or interaction milestone has an editable source, a verification method, and recorded results, including experiments that failed.
 
-## What
+The central principle is **evidence before action**. At the Enlace exhibit, a fictional source note must support an extracted claim before the visitor records a human review. The experience does not call a live model, advise a patient, change an order, or perform a clinical action.
 
-The project is a staged, original browser game-like portfolio. Blue Hour includes an arrival court, illuminated hospital, reception and Enlace case. The character moves through physical colliders with a wall-aware camera, in-world wayfinding, direct accessible résumé and evidence access, and adaptive rendering. Original Blender files and generation scripts are part of the repository, not just compiled models.
+## Explore the campus
 
-## How to recreate it
+| Destination | Experience |
+| --- | --- |
+| Arrival courtyard | Start at the bronze directory, explore the hospital, choose a guided route, or access the résumé directly. |
+| Reception | Career story, medical and health technology product background. |
+| Enlace / Care Transitions | A fictional source-quote verification exercise and explicit human review. |
+| Teaching Ward / Crowd Dx | A collaborative diagnostic-clue prototype using fictional examples. |
+| Product Operations / MOLT | An illustrative editorial hierarchy and workspace design study, not a clinical product. |
+| Innovation Lab / LandingPad | A historical travel disruption recovery example with ranked alternatives and human approval boundaries. No live bookings. |
 
-**Current working branch:** [`v3/blue-hour`](https://github.com/rexbel/the-rounds/tree/v3/blue-hour). The default `main` retains the historical V2 runtime intentionally; this landing README is the archive index. No runtime files were merged from V3 to main.
+![Actual guided arrival in the Teaching Ward, with the new authored bed](docs/screenshots/campus-crowd-dx.png)
+
+| Product Operations / MOLT | Innovation Lab / LandingPad |
+| --- | --- |
+| ![Actual campus MOLT exhibit](docs/screenshots/campus-molt.png) | ![Actual campus LandingPad exhibit](docs/screenshots/campus-landingpad.png) |
+
+*These are actual native browser captures of the completed campus and real project markers. Reading a project directly never awards a physical visit; discovery requires reaching the actual exhibit. Core rounds completion requires physical Enlace review. [Campus implementation and evidence](docs/campus-completion.md).*
+
+## Run it
+
+Use Node.js 22.12+ (tested with Node 24), npm, and a WebGL-capable browser. The compiled glTF models are included, so no Blender installation, API key, model service, or patient data is required to explore the app.
 
 ```sh
-git clone --branch v3/blue-hour https://github.com/rexbel/the-rounds.git
+git clone https://github.com/rexbel/the-rounds.git
 cd the-rounds
 npm ci
-npm run test
+npm test
 npm run build
 npm run dev
 ```
 
-Use the local URL printed by Vite. The models are included and no API keys or patient data are needed. For the exact verified runtime, use [checkpoint ee72262](https://github.com/rexbel/the-rounds/tree/ee7226224a5a51fbb7e68c85780605f4b16559e0). The complete generation and validation procedure lives in the documentation below.
+Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus runtime; earlier checkpoints are preserved in the milestone history below.
+
+**Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
+
+![Actual authored clinician and campus directory on the introduction stage](docs/screenshots/rocketbox-intro.png)
+
+## How it works
+
+| Layer | Approach |
+| --- | --- |
+| Runtime | Three.js / WebGL, Vite, bundled glTF with original and openly licensed adapted geometry. |
+| Movement and collision | Rapier kinematic control, acceleration/braking, constrained routes, measured displacement-driven pose and distinct staff behavior. |
+| Character | An adapted authored 80-joint playable clinician, original face/groom, explicit dielectric cloth/material properties and planted-foot support. Other actors retain their validated rigs. |
+| Camera | Physical blockers, safe alternative bearings, clamped interpolation, real geometry line-of-sight and depth silhouette fallback. |
+| Environment | Blender-authored geometry, mapped material textures, spatial irradiance, CC0 HDRI and wet pavement reflections. The campus alternate adds role-specific furniture and physical signs. |
+| Interaction | One shared directory dataset, in-world markers, DOM dialogs, deterministic local exercises, explicit direct/physical discovery separation and accessible state/focus handling. |
+| Verification | Automated asset/rig checks, actual Rapier movement and camera tests, native browser captures, source-bound positive and deliberately failing negative controls. |
+
+[Architecture background](docs/architecture.md) · [Completed campus integration](docs/campus-completion.md) · [Authored clinician and motion](docs/rocketbox-hero-runtime.md)
+
+## Verification and reproduction
+
+The current archived Campus Completion qualification passed **78 actual native workflow checks** (48 original + 30 campus), 39 exact runtime/source/asset hashes, three mounted physical project destinations and 35,696 added role triangles. The actual authored player has 80 joints. Recorded motion covered 6,411 anatomical samples across three moving actors; all measured travel was direction-aligned with zero backwards distance. Same-hash missing/wrong-role campus assets and false physical visit stamps must fail the release gate despite graceful fallback behavior.
+
+Re-run the automated regression suite and the exact recorded native evidence:
+
+```sh
+npm ci
+npm test
+npm run build
+gzip -dc qa/evidence/native-campus-final.json.gz > /tmp/rounds-campus-motion.json
+npm run qa:campus-release -- /tmp/rounds-campus-motion.json
+```
+
+The native verifier checks actual mounted geometry, marker directions, collision proxies, actor and material identity, physical visit state, and the required original and campus workflow checks. The recorded capture is evidence from the specified build and hardware, not a promise about every device. [Full current test report and negative controls](docs/campus-completion.md) · [Independent motion QA](docs/game-quality-gate.md) · [Native collector](qa/native-campus-collector/native-test/CAMPUS-QA.md).
+
+**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. Some ceiling moiré, stylized anatomy and foreground occlusion remain; the aspirational concept is not an achieved photorealistic score or a claimed 90% match.
 
 ## Knowledge archive
 
-| Read | What's inside |
+Each milestone records why it changed, what was delivered, how to reproduce it, and the actual validation and limitations. The standalone source archives preserve earlier runnable snapshots; the latest source is on the default branch.
+
+| Milestone | Record |
 | --- | --- |
-| [Current source and README](https://github.com/rexbel/the-rounds/tree/v3/blue-hour) | Why, what, how, controls and stack |
-| [Reproduce the build](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/reproduce.md) | Environment, exact commands, edit-ready meshes and asset hashes |
-| [Architecture](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/architecture.md) | Movement, camera, rendering, interactions and state boundaries |
-| [Visual archive](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/visual-archive.md) | Concept versus actual hardware screenshots through the iterations |
-| [Decision log](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/decision-log.md) | Motivation, implementation changes, failures, rollback checkpoints |
-| [Verification and benchmarks](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/verification.md) | Deterministic tests, native GPU results, limitations |
-| [Asset provenance](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/asset-register.md) | Original art and applicable third-party credits |
-| [Living Hospital Phase A proposal](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/living-hospital-plan.md) | Natural motion and authentic room planning; approved for an isolated preview |
-| [V2 historical baseline](docs/V2-baseline.md) | Original baseline README and its historical test scope |
+| V2 original baseline | [Historical baseline](docs/V2-baseline.md) · [Original source](https://github.com/rexbel/the-rounds/tree/d6317392f51260cffbaaa04fdf1e718bdec726c4) |
+| V3 Blue Hour | [Visual evolution](docs/visual-archive.md) · [Historical reproduction](docs/reproduce.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/v3/blue-hour) |
+| A3 Living Hospital | [Motion and interiors](docs/phase-a3-accepted.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-a/living-hospital-a3) |
+| B1 Night Shift / K1 | [Entry and map](docs/phase-b1-entry-and-map.md), [physical kiosk selection](docs/k1-visible-kiosk-pointer.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/night-shift-b1) |
+| B2.1 Clinician | [Independent role-specific art and motion](docs/b2-1-rounds-staff.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/realistic-clinician-b21) |
+| Golden Entrance | [Actual visual comparison, subjective rubric, and limits](docs/golden-entrance-visual-gate.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/golden-entrance) |
+| Rocketbox clinician | [Authored model, exact runtime and physical motion](docs/rocketbox-release.md) · [Local art pipeline](docs/local-art-pipeline.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/rocketbox-clinician) |
+| Campus completion | [Room assets and portfolio discovery](docs/campus-completion.md) · [Verified source archive](https://github.com/rexbel/the-rounds/tree/phase-c/campus-completion) |
 
-## Status
+The [local Blender / Metal benchmark](docs/local-art-pipeline.md) documents the actual workflow change, source asset choices, rejected modeling attempts, and a verified 4.79× GPU rendering speedup in one warmed fixed scene. [Decision log](docs/decision-log.md), [design plan](docs/The_Rounds_V3_Design_and_Build_Plan.md), [Phase B plan](docs/phase-b-design-plan.md), and [contributing guide](CONTRIBUTING.md) preserve the reasoning and development history. Earlier verification documents describe historical checkpoints, not current release authorization.
 
-Native Chrome on an Apple M4 Pro Mac mini rendered the current guided route at about 60 submissions/s in High quality. That is a specific hardware/viewport result, not a mobile or device-wide claim. The next approved iteration is **Living Hospital Phase A** (natural motion and believable reception-to-Enlace interiors); it is being developed as a separate preview, not yet a released feature.
+## Sources, attribution and reuse
 
-Built with inspiration from [Bruno Simon's portfolio](https://github.com/brunosimon/folio-2025) as an architectural reference. Original visual assets and controls; no real patient records. The public repo has not yet selected a general project reuse license. Please review the [asset register](https://github.com/rexbel/the-rounds/blob/v3/blue-hour/docs/asset-register.md) before redistributing content; existing third-party notices remain applicable.
+The original environment and project interaction designs are documented in the [asset register](docs/asset-register.md). Bruno Simon's [portfolio architecture](https://github.com/brunosimon/folio-2025) was studied as a design and implementation reference; his art, branding and audio were not reused. The authored clinician adapts [Microsoft Rocketbox](assets/rocketbox/README.md), with its pinned [MIT license and notice](assets/rocketbox/LICENSE.md); other documented sources include CC0 MakeHuman/MPFB anatomy, Poly Haven lighting, [Grab3D's hospital bed and ambientCG fabric normal](assets/campus-completion/source-provenance.json), all retained with source and licensing evidence. The editable Blender copies have neutralized filepath metadata with [native semantic verification](qa/archive-blender-verification/README.md), preserving geometry, packed textures and runtime fingerprints.
+
+The repository is public for learning and reproducibility but does not currently grant a blanket reuse license for original project code or art. Individual third-party assets and libraries retain their own license terms. No music, real patient data, private project source, clinical advice or live booking functionality is included. Publishing the repository does not imply deployment of a public portfolio Site.

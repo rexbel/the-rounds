@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: project workflow stale input main.js
++ actual - expected
+
++ '92fb6120ff2348475839420ff3c809c75cc4ea81438f21bf244351ba91bdbe23'
+- '6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5'
+
+    at <checkout>/qa/verify-campus-release.mjs:15:189
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '92fb6120ff2348475839420ff3c809c75cc4ea81438f21bf244351ba91bdbe23',
+  expected: '6566cce50b3e8ef6f19e74df3098c9229bf8cf7647da702a3ea5533505fc3dd5',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

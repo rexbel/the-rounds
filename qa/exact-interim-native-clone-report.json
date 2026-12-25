@@ -1,0 +1,144 @@
+Bind anatomical directions [ 0, 0, 1 ] [
+  [ -0.06655479152683078, 0, 0.9977827718119913 ],
+  [ 0.0665547915268298, 0, 0.9977827718119914 ]
+]
+Runtime clone rounds [ -3.141592653589793, 2.105485230770936, -3.141592653589793, 'XYZ' ] [ 0.8604271971637045, 0, 0.5095733886115048 ]
+Runtime clone consultant [ -3.141592653589793, -2.876162296940873, -3.141592653589793, 'XYZ' ] [ -0.2623245778575618, 0, 0.964979697118987 ]
+{
+  "root": "<checkout>/interim-exact",
+  "invertVisual": false,
+  "report": [
+    {
+      "label": "player north",
+      "samples": 49,
+      "p10Face": 0.999994447262288,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977834904484773,
+      "pass": true
+    },
+    {
+      "label": "player south",
+      "samples": 49,
+      "p10Face": 0.9999941124820843,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9978460437538638,
+      "pass": true
+    },
+    {
+      "label": "player east",
+      "samples": 49,
+      "p10Face": 0.9999941860999131,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.997846044116521,
+      "pass": true
+    },
+    {
+      "label": "player west",
+      "samples": 49,
+      "p10Face": 0.9999941124952733,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9978460432860495,
+      "pass": true
+    },
+    {
+      "label": "player right angle 10Hz",
+      "samples": 48,
+      "p10Face": 0.9999517477965736,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977827720183101,
+      "pass": true
+    },
+    {
+      "label": "player right angle 30Hz",
+      "samples": 144,
+      "p10Face": 0.9999958624449926,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977827720864388,
+      "pass": true
+    },
+    {
+      "label": "player right angle 60Hz",
+      "samples": 287,
+      "p10Face": 0.9999859659293407,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977841695097254,
+      "pass": true
+    },
+    {
+      "label": "player reverse 10Hz",
+      "samples": 46,
+      "p10Face": 0.9999538309783187,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977827720116366,
+      "pass": true
+    },
+    {
+      "label": "player reverse 30Hz",
+      "samples": 138,
+      "p10Face": 0.999995697712725,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.9977827720277294,
+      "pass": true
+    },
+    {
+      "label": "player reverse 60Hz",
+      "samples": 275,
+      "p10Face": 0.9999850122155289,
+      "negativeSamples": 0,
+      "negativeFraction": 0,
+      "maxBackwardRunS": 0,
+      "toeMedian": 0.997782772116759,
+      "pass": true
+    },
+    {
+      "label": "desk reception",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9838788759303766,
+      "pass": false
+    },
+    {
+      "label": "desk nurse",
+      "samples": 1,
+      "faceToPhysicalWorktop": -0.9999999987436207,
+      "pass": false
+    },
+    {
+      "label": "staff rounds",
+      "samples": 1216,
+      "p10Face": -0.9971455287845106,
+      "negativeSamples": 952,
+      "negativeFraction": 0.7828947368421053,
+      "maxBackwardRunS": 5.4999999999999885,
+      "toeMedian": -0.9026071519901939,
+      "pass": false
+    },
+    {
+      "label": "staff consultant",
+      "samples": 962,
+      "p10Face": -0.9957954266122703,
+      "negativeSamples": 615,
+      "negativeFraction": 0.6392931392931392,
+      "maxBackwardRunS": 4.549999999999992,
+      "toeMedian": -0.505058681532751,
+      "pass": false
+    }
+  ]
+}

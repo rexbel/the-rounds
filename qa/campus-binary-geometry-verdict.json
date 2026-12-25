@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "baseHash": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+  "campusHash": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+  "originalBinaryPrefix": 6252492,
+  "old": 120243,
+  "kept": 117496,
+  "removed": 2747,
+  "added": 35696,
+  "full": 153192,
+  "addedNodes": 34,
+  "draws": 35,
+  "changedPrimitives": 9,
+  "actualRefs": 11,
+  "actualValidatedProjects": 3,
+  "negative": "base fallback and three rotated signs rejected"
+}

@@ -1,0 +1,868 @@
+{
+  "sha256": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36",
+  "base_sha256": "9ea2caa020c5d8632301ceda9084a608285c582c665b6b924ac3f4183120c2a7",
+  "bytes": 8713580,
+  "base_binary_prefix_identical": 6252492,
+  "base_node_count": 68,
+  "base_original_triangles": 120243,
+  "retired_exact_triangles": 2747,
+  "retained_original_triangles": 117496,
+  "added_triangles": 35696,
+  "added_draw_primitives": 35,
+  "new_mesh_nodes": 34,
+  "refs": {
+    "refArrival": {
+      "point": [
+        0.0,
+        0.07999999821186066,
+        9.800000190734863
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refDoor": {
+      "point": [
+        0.0,
+        0.07999999821186066,
+        -1.2000000476837158
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refReception": {
+      "point": [
+        -3.450000047683716,
+        0.07999999821186066,
+        -3.799999952316284
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refEnlace": {
+      "point": [
+        6.5,
+        0.07999999821186066,
+        -10.819999694824219
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refCareWing": {
+      "point": [
+        6.5,
+        0.07999999821186066,
+        -7.400000095367432
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refCrowdDx": {
+      "point": [
+        9.25,
+        0.07999999821186066,
+        -14.25
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refCrowdDxSign": {
+      "point": [
+        7.869999885559082,
+        1.6399999856948853,
+        -15.850000381469727
+      ],
+      "forward": [
+        1.0000001343588565,
+        0.0,
+        -1.3435885648505064e-07
+      ]
+    },
+    "refMolt": {
+      "point": [
+        9.793999671936035,
+        0.07999999821186066,
+        -5.09499979019165
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refMoltSign": {
+      "point": [
+        9.800000190734863,
+        0.8199999928474426,
+        -6.204999923706055
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refLandingPad": {
+      "point": [
+        -6.056000232696533,
+        0.07999999821186066,
+        -11.99899959564209
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "refLandingPadSign": {
+      "point": [
+        -7.449999809265137,
+        1.149999976158142,
+        -12.0
+      ],
+      "forward": [
+        1.0000001343588565,
+        0.0,
+        -1.3435885648505064e-07
+      ]
+    }
+  },
+  "role_bounds": {
+    "ward": [
+      [
+        7.704999923706055,
+        0.07999999821186066,
+        -17.812999590710408
+      ],
+      [
+        11.579999804496765,
+        3.118792059195907,
+        -12.541999811010687
+      ]
+    ],
+    "molt": [
+      [
+        8.810000389814377,
+        0.6396060223298373,
+        -6.629999965429306
+      ],
+      [
+        10.156499236822128,
+        1.4449999630451202,
+        -6.21099996220046
+      ]
+    ],
+    "landingpad": [
+      [
+        -8.209999918937683,
+        0.08099999837577343,
+        -13.024999976158142
+      ],
+      [
+        -7.451500064693391,
+        1.5849998891353607,
+        -10.975000023841858
+      ]
+    ]
+  },
+  "new_nodes": [
+    {
+      "node": "hospital-bed_backrest",
+      "role": "ward",
+      "triangles": 3068,
+      "world_bounds": [
+        [
+          9.650187808064064,
+          0.7422624859875029,
+          -17.479577091219888
+        ],
+        [
+          10.723988010247735,
+          1.4148168012227629,
+          -16.6323542064887
+        ]
+      ],
+      "materials": [
+        "Teaching ward hospital-bed_backrest_pbr"
+      ]
+    },
+    {
+      "node": "hospital-bed_body",
+      "role": "ward",
+      "triangles": 10081,
+      "world_bounds": [
+        [
+          9.506295398779844,
+          0.07999999821186066,
+          -17.688583312814675
+        ],
+        [
+          10.813866174276406,
+          1.3405285423961146,
+          -15.092583052045203
+        ]
+      ],
+      "materials": [
+        "Teaching ward hospital-bed_body_pbr",
+        "Teaching ward CC0 woven teal linen"
+      ]
+    },
+    {
+      "node": "Teaching ward folded privacy curtain",
+      "role": "ward",
+      "triangles": 6496,
+      "world_bounds": [
+        [
+          7.704999923706055,
+          0.945988118648529,
+          -14.34499454498291
+        ],
+        [
+          8.256898880004883,
+          2.8400211334228516,
+          -14.23691177368164
+        ]
+      ],
+      "materials": [
+        "Teaching ward CC0 woven privacy textile"
+      ]
+    },
+    {
+      "node": "Teaching ward fixture batch Teaching ward matte clinical enamel",
+      "role": "ward",
+      "triangles": 376,
+      "world_bounds": [
+        [
+          8.739999890327454,
+          1.7125000581145287,
+          -17.800999587401748
+        ],
+        [
+          11.579999804496765,
+          1.9175000563263893,
+          -17.741000808775425
+        ]
+      ],
+      "materials": [
+        "Teaching ward matte clinical enamel"
+      ]
+    },
+    {
+      "node": "Teaching ward fixture batch Teaching ward satin brushed steel",
+      "role": "ward",
+      "triangles": 836,
+      "world_bounds": [
+        [
+          8.227499723434448,
+          1.008999547255498,
+          -17.812999590710408
+        ],
+        [
+          11.288999795913696,
+          2.416000033960379,
+          -13.33099980786012
+        ]
+      ],
+      "materials": [
+        "Teaching ward satin brushed steel"
+      ]
+    },
+    {
+      "node": "Teaching ward fixture batch Teaching ward dark graphite polymer",
+      "role": "ward",
+      "triangles": 368,
+      "world_bounds": [
+        [
+          9.051999922841787,
+          1.79200004688526,
+          -17.747999226720385
+        ],
+        [
+          11.26799988746643,
+          1.8480001176235676,
+          -17.73399921688312
+        ]
+      ],
+      "materials": [
+        "Teaching ward dark graphite polymer"
+      ]
+    },
+    {
+      "node": "Teaching ward fixture batch Teaching ward muted teal signage en",
+      "role": "ward",
+      "triangles": 280,
+      "world_bounds": [
+        [
+          9.083000302314758,
+          1.689499965609296,
+          -17.743500065905977
+        ],
+        [
+          10.660000113770366,
+          1.8500000568199921,
+          -17.13349931919892
+        ]
+      ],
+      "materials": [
+        "Teaching ward muted teal signage enamel"
+      ]
+    },
+    {
+      "node": "Teaching ward warm task light diffuser",
+      "role": "ward",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          9.179999828338623,
+          2.314499903470278,
+          -17.725499893538654
+        ],
+        [
+          11.139999866485596,
+          2.385499905794859,
+          -17.6984998928383
+        ]
+      ],
+      "materials": [
+        "Teaching ward warm opal task light"
+      ]
+    },
+    {
+      "node": "Teaching ward fixture batch Teaching ward black elastomer",
+      "role": "ward",
+      "triangles": 564,
+      "world_bounds": [
+        [
+          8.732499999925494,
+          1.6879999795928597,
+          -17.14599938970059
+        ],
+        [
+          8.897500112652779,
+          1.703999980352819,
+          -17.133999389596283
+        ]
+      ],
+      "materials": [
+        "Teaching ward black elastomer"
+      ]
+    },
+    {
+      "node": "Teaching ward doorway lettering",
+      "role": "ward",
+      "triangles": 176,
+      "world_bounds": [
+        [
+          9.850303590297699,
+          3.0403920402817586,
+          -12.541999821544422
+        ],
+        [
+          10.947903633117676,
+          3.118792059195907,
+          -12.541999811010687
+        ]
+      ],
+      "materials": [
+        "Teaching ward warm white lettering"
+      ]
+    },
+    {
+      "node": "Teaching ward doorway context",
+      "role": "ward",
+      "triangles": 214,
+      "world_bounds": [
+        [
+          10.075582087039948,
+          2.9350048988574993,
+          -12.54199981917796
+        ],
+        [
+          10.725682139396667,
+          2.9735049075469897,
+          -12.541999814005143
+        ]
+      ],
+      "materials": [
+        "Teaching ward warm white lettering"
+      ]
+    },
+    {
+      "node": "Crowd Dx wall exhibit plaque",
+      "role": "ward",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          7.789999809116125,
+          1.4099999815225601,
+          -16.360000371932983
+        ],
+        [
+          7.859999809414148,
+          1.8699999898672104,
+          -15.34000039100647
+        ]
+      ],
+      "materials": [
+        "Teaching ward muted teal signage enamel"
+      ]
+    },
+    {
+      "node": "Crowd Dx plaque title",
+      "role": "ward",
+      "triangles": 105,
+      "world_bounds": [
+        [
+          7.864999771118164,
+          1.6829200275242329,
+          -16.18954035639763
+        ],
+        [
+          7.864999771118164,
+          1.766920030117035,
+          -15.515980392694473
+        ]
+      ],
+      "materials": [
+        "Teaching ward warm white lettering"
+      ]
+    },
+    {
+      "node": "Crowd Dx plaque subtitle",
+      "role": "ward",
+      "triangles": 277,
+      "world_bounds": [
+        [
+          7.866000175476074,
+          1.555786051787436,
+          -16.18239638209343
+        ],
+        [
+          7.866000175476074,
+          1.5879860538989305,
+          -15.51765039563179
+        ]
+      ],
+      "materials": [
+        "Teaching ward warm white lettering"
+      ]
+    },
+    {
+      "node": "MOLT exhibit batch Exhibit bright readable type",
+      "role": "molt",
+      "triangles": 240,
+      "world_bounds": [
+        [
+          9.045132398605347,
+          0.6396060223298373,
+          -6.46799987405543
+        ],
+        [
+          10.156499236822128,
+          1.401813104837636,
+          -6.21099996220046
+        ]
+      ],
+      "materials": [
+        "Exhibit bright readable type"
+      ]
+    },
+    {
+      "node": "MOLT exhibit batch Exhibit satin steel",
+      "role": "molt",
+      "triangles": 376,
+      "world_bounds": [
+        [
+          8.930000379681587,
+          1.0734999608248472,
+          -6.629999965429306
+        ],
+        [
+          9.270000383257866,
+          1.2160000205039978,
+          -6.449999958276749
+        ]
+      ],
+      "materials": [
+        "Exhibit satin steel"
+      ]
+    },
+    {
+      "node": "MOLT editorial display bezel",
+      "role": "molt",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          8.810000389814377,
+          1.1349999606609344,
+          -6.577500209212303
+        ],
+        [
+          9.390000373125076,
+          1.4449999630451202,
+          -6.482500210404396
+        ]
+      ],
+      "materials": [
+        "Exhibit graphite polymer"
+      ]
+    },
+    {
+      "node": "MOLT editorial display face",
+      "role": "molt",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          8.835000395774841,
+          1.1584999561309814,
+          -6.483000091742724
+        ],
+        [
+          9.365000367164612,
+          1.4214999675750732,
+          -6.475000091362745
+        ]
+      ],
+      "materials": [
+        "Exhibit ivory screen paper"
+      ]
+    },
+    {
+      "node": "MOLT editorial title bar",
+      "role": "molt",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          8.850000381469727,
+          1.354999991133809,
+          -6.474500122014433
+        ],
+        [
+          9.350000381469727,
+          1.4149999897927046,
+          -6.469500122126192
+        ]
+      ],
+      "materials": [
+        "Exhibit muted teal"
+      ]
+    },
+    {
+      "node": "MOLT exhibit batch Exhibit dark text",
+      "role": "molt",
+      "triangles": 518,
+      "world_bounds": [
+        [
+          8.918680161237717,
+          1.231999956528965,
+          -6.468500021700892
+        ],
+        [
+          9.277499660849571,
+          1.345993014329477,
+          -6.465500018799451
+        ]
+      ],
+      "materials": [
+        "Exhibit dark text"
+      ]
+    },
+    {
+      "node": "MOLT exhibit batch Exhibit soft document grey",
+      "role": "molt",
+      "triangles": 376,
+      "world_bounds": [
+        [
+          8.904000151902437,
+          1.2259999848902225,
+          -6.4730001946445554
+        ],
+        [
+          9.16100038588047,
+          1.303999986499548,
+          -6.469000194454566
+        ]
+      ],
+      "materials": [
+        "Exhibit soft document grey"
+      ]
+    },
+    {
+      "node": "MOLT screen workflow card ORDER",
+      "role": "molt",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          9.173999655991793,
+          1.2259999848902225,
+          -6.4730001946445554
+        ],
+        [
+          9.2959996573627,
+          1.303999986499548,
+          -6.469000194454566
+        ]
+      ],
+      "materials": [
+        "Exhibit desaturated accent"
+      ]
+    },
+    {
+      "node": "LandingPad lab walnut worktop",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -8.209999918937683,
+          0.8524999842047691,
+          -13.024999976158142
+        ],
+        [
+          -7.489999890327454,
+          0.9274999871850014,
+          -10.975000023841858
+        ]
+      ],
+      "materials": [
+        "Lab warm walnut authored matte"
+      ]
+    },
+    {
+      "node": "LandingPad exhibit batch Lab dark walnut edge",
+      "role": "landingpad",
+      "triangles": 376,
+      "world_bounds": [
+        [
+          -8.117500245571136,
+          0.26999998092651367,
+          -12.975000023841858
+        ],
+        [
+          -7.485999885946512,
+          0.8784999810159206,
+          -11.024999976158142
+        ]
+      ],
+      "materials": [
+        "Lab dark walnut edge"
+      ]
+    },
+    {
+      "node": "LandingPad exhibit batch Exhibit graphite polymer",
+      "role": "landingpad",
+      "triangles": 1316,
+      "world_bounds": [
+        [
+          -8.142499655485153,
+          0.08500000834465027,
+          -12.912500113248825
+        ],
+        [
+          -7.475000202655792,
+          1.5849998891353607,
+          -11.035000324249268
+        ]
+      ],
+      "materials": [
+        "Exhibit graphite polymer"
+      ]
+    },
+    {
+      "node": "LandingPad exhibit batch Exhibit satin steel",
+      "role": "landingpad",
+      "triangles": 5264,
+      "world_bounds": [
+        [
+          -8.1574996560812,
+          0.08099999837577343,
+          -12.927500113844872
+        ],
+        [
+          -7.542500138282776,
+          1.2300000190734863,
+          -11.072499871253967
+        ]
+      ],
+      "materials": [
+        "Exhibit satin steel"
+      ]
+    },
+    {
+      "node": "LandingPad brass table accent",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -7.48999987449497,
+          0.8620000127702951,
+          -12.9549999833107
+        ],
+        [
+          -7.473999873735011,
+          0.8860000129789114,
+          -11.0450000166893
+        ]
+      ],
+      "materials": [
+        "Exhibit warm brass trim"
+      ]
+    },
+    {
+      "node": "LandingPad matte display surface",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -7.474999935366213,
+          0.9874999821186066,
+          -12.537500023841858
+        ],
+        [
+          -7.46099993493408,
+          1.5524999797344208,
+          -11.462499976158142
+        ]
+      ],
+      "materials": [
+        "Exhibit ivory screen paper"
+      ]
+    },
+    {
+      "node": "LandingPad exhibit batch Exhibit muted teal",
+      "role": "landingpad",
+      "triangles": 376,
+      "world_bounds": [
+        [
+          -8.019999921321869,
+          0.9300000071525574,
+          -12.964999735355377
+        ],
+        [
+          -7.456000110600144,
+          1.5340000092983246,
+          -11.4825000166893
+        ]
+      ],
+      "materials": [
+        "Exhibit muted teal"
+      ]
+    },
+    {
+      "node": "LandingPad screen title",
+      "role": "landingpad",
+      "triangles": 108,
+      "world_bounds": [
+        [
+          -7.454999923706055,
+          1.466825008392334,
+          -12.236025035381317
+        ],
+        [
+          -7.454999923706055,
+          1.5193250123411417,
+          -11.76607495546341
+        ]
+      ],
+      "materials": [
+        "Exhibit bright readable type"
+      ]
+    },
+    {
+      "node": "LandingPad exhibit batch Exhibit dark text",
+      "role": "landingpad",
+      "triangles": 1649,
+      "world_bounds": [
+        [
+          -7.454999923706055,
+          1.0441849827766418,
+          -12.399817943572998
+        ],
+        [
+          -7.451500064693391,
+          1.4202489731833339,
+          -11.586658596992493
+        ]
+      ],
+      "materials": [
+        "Exhibit dark text"
+      ]
+    },
+    {
+      "node": "LandingPad synthetic card DISRUPTION",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -7.4640000383369625,
+          1.1375000104308128,
+          -11.828499585390091
+        ],
+        [
+          -7.456000037956983,
+          1.3425000086426735,
+          -11.55149957537651
+        ]
+      ],
+      "materials": [
+        "Exhibit warning amber"
+      ]
+    },
+    {
+      "node": "LandingPad synthetic card OPTIONS",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -7.4640000383369625,
+          1.1375000104308128,
+          -12.13850000500679
+        ],
+        [
+          -7.456000037956983,
+          1.3425000086426735,
+          -11.86149999499321
+        ]
+      ],
+      "materials": [
+        "Exhibit desaturated accent"
+      ]
+    },
+    {
+      "node": "LandingPad synthetic card APPROVAL",
+      "role": "landingpad",
+      "triangles": 188,
+      "world_bounds": [
+        [
+          -7.4640000383369625,
+          1.1375000104308128,
+          -12.44850042462349
+        ],
+        [
+          -7.456000037956983,
+          1.3425000086426735,
+          -12.171500414609909
+        ]
+      ],
+      "materials": [
+        "Exhibit soft document grey"
+      ]
+    }
+  ]
+}

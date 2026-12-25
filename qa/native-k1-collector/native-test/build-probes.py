@@ -1,0 +1,19 @@
+from pathlib import Path
+import hashlib,json,sys,shutil
+root=Path(__file__).resolve().parent.parent;mode=sys.argv[1]
+names=['main.js','player-motion.js','npc-behavior.js','facing.js','locomotion.js','public/models/doctor.glb','entry-experience.js','campus-map.js','world-interactions.js','index.html','style.css','camera-rig.js','guide-route.js','hud.js','directory-flow.js','public/models/b1-arrival.glb','public/models/b1-directory.glb']
+meta={x:hashlib.sha256((root/x).read_bytes()).hexdigest() for x in names};meta['variant']='Phase B1 K1 shared directory candidate';meta['collector']='simulation clock + root Euler and actual skinned anatomy'
+s=(root/'main.js').read_text();(root/'native-test'/'source-hashes.json').write_text(json.dumps(meta,indent=2));(root/'native-test'/'clean-main.js').write_text(s)
+if mode=='trace':
+ (root/'facing-trace.js').write_text('const BUILD_METADATA='+json.dumps(meta)+';\n'+(root/'native-test'/'facing-trace.js').read_text())
+ s="import {traceBefore,traceAfter} from './facing-trace.js';\n"+s
+ old=' if(dirty||(!modal&&active';assert s.count(old)==1
+ s=s.replace(old," const trace=traceBefore(renderer,camera,doctor,rig,npcs,{ready,stage,guided:guided.length>0,reduced,speed:actualSpeed,simClock:clock,dt});\n if(trace||dirty||(!modal&&active").replace('renderer.render(scene,camera);lastDraw','renderer.render(scene,camera);traceAfter(renderer);lastDraw')
+else:
+ shutil.copy2(root/'native-test'/'qa-probe.js',root/'qa-probe.js')
+ s="import {recordQARender,recordQAEntry} from './qa-probe.js';\n"+s
+ old='entryView.render(entry.progress,reduced);updateEntryDirectoryTarget(entryView.directoryProjection());entryDirty=false';assert s.count(old)==1
+ s=s.replace(old,'entryView.render(entry.progress,reduced);updateEntryDirectoryTarget(entryView.directoryProjection());recordQAEntry(renderer,{phase:entry.phase});entryDirty=false')
+ old='renderer.render(scene,camera);lastDraw';assert s.count(old)==1
+ s=s.replace(old,"renderer.render(scene,camera);recordQARender(renderer,{guided:guided.length>0,mode,stage,xyz:pos.toArray(),bearing:actualBearing,speed:actualSpeed,reduced,staff:npcs.map(n=>({role:n.behavior?.role||'desk',position:n.rig.root.position.toArray(),yaw:n.rig.root.rotation.y,mode:n.behavior?.mode||'desk'})),quality:quality?'high':'low',ready});lastDraw")
+(root/'main.js').write_text(s)

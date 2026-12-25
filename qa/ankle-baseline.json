@@ -1,0 +1,386 @@
+{
+  "dir": "<checkout>",
+  "reports": [
+    {
+      "speed": 0.35,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.35133,
+      "maxSole": 0.35123,
+      "minGround": 0.08884,
+      "violations": 5,
+      "examples": [
+        {
+          "t": 1.6333,
+          "foot": 0,
+          "ankle": 0.35133,
+          "sole": 0.35123,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6031644769831952,
+          "priorPhase": 0.5891503786044596,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.8333,
+          "foot": 1,
+          "ankle": 0.26129,
+          "sole": 0.26127,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.607669222700648,
+          "priorPhase": 0.5936552086849117,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 4.0333,
+          "foot": 0,
+          "ankle": 0.26335,
+          "sole": 0.26339,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6121737272100767,
+          "priorPhase": 0.5981597131960625,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.35,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.35414,
+      "maxSole": 0.35414,
+      "minGround": 0.08885,
+      "violations": 5,
+      "examples": [
+        {
+          "t": 1.65,
+          "foot": 0,
+          "ankle": 0.35414,
+          "sole": 0.35414,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6051037444487023,
+          "priorPhase": 0.5980966954357547,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.8333,
+          "foot": 1,
+          "ankle": 0.25599,
+          "sole": 0.25597,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6026015015813327,
+          "priorPhase": 0.5955944945733295,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 4.0167,
+          "foot": 0,
+          "ankle": 0.25492,
+          "sole": 0.25488,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6000989990849879,
+          "priorPhase": 0.5930919920779808,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.35,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.34966,
+      "maxSole": 0.34966,
+      "minGround": 0.08884,
+      "violations": 5,
+      "examples": [
+        {
+          "t": 1.6417,
+          "foot": 0,
+          "ankle": 0.34966,
+          "sole": 0.34966,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6006412959325238,
+          "priorPhase": 0.5971377677050367,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.8333,
+          "foot": 1,
+          "ankle": 0.25707,
+          "sole": 0.25707,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6016426144749296,
+          "priorPhase": 0.5981391109708821,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 4.025,
+          "foot": 0,
+          "ankle": 0.2589,
+          "sole": 0.2589,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6026436154829179,
+          "priorPhase": 0.5991401119794144,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.55,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.30897,
+      "maxSole": 0.30904,
+      "minGround": 0.08889,
+      "violations": 4,
+      "examples": [
+        {
+          "t": 1.2333,
+          "foot": 0,
+          "ankle": 0.30897,
+          "sole": 0.30904,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6158223191860794,
+          "priorPhase": 0.5963638118552702,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 3.8,
+          "foot": 1,
+          "ankle": 0.14557,
+          "sole": 0.1456,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6136310795073185,
+          "priorPhase": 0.594179266952057,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 4.6667,
+          "foot": 0,
+          "ankle": 0.15107,
+          "sole": 0.15123,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6193782059441053,
+          "priorPhase": 0.5999263933888443,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.55,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.2937,
+      "maxSole": 0.29358,
+      "minGround": 0.08884,
+      "violations": 7,
+      "examples": [
+        {
+          "t": 1.2167,
+          "foot": 0,
+          "ankle": 0.2937,
+          "sole": 0.29358,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6006035048740823,
+          "priorPhase": 0.5908731049708775,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.0833,
+          "foot": 1,
+          "ankle": 0.14173,
+          "sole": 0.14173,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.606378483117164,
+          "priorPhase": 0.5966525749833542,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.9333,
+          "foot": 0,
+          "ankle": 0.13395,
+          "sole": 0.13387,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6023997147407246,
+          "priorPhase": 0.5926738084622105,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.55,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.29583,
+      "maxSole": 0.29582,
+      "minGround": 0.08885,
+      "violations": 7,
+      "examples": [
+        {
+          "t": 1.225,
+          "foot": 0,
+          "ankle": 0.29583,
+          "sole": 0.29582,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6027319793900948,
+          "priorPhase": 0.5978667818085467,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.0833,
+          "foot": 1,
+          "ankle": 0.13971,
+          "sole": 0.13971,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.603645054399461,
+          "priorPhase": 0.5987821002613075,
+          "locked": false,
+          "priorLocked": true
+        },
+        {
+          "t": 2.9417,
+          "foot": 0,
+          "ankle": 0.13762,
+          "sole": 0.13763,
+          "mode": "start",
+          "prevMode": "start",
+          "phase": 0.6045292405231147,
+          "priorPhase": 0.5996662873838581,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.91,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.15875,
+      "maxSole": 0.15902,
+      "minGround": 0.08894,
+      "violations": 1,
+      "examples": [
+        {
+          "t": 0.9333,
+          "foot": 0,
+          "ankle": 0.15875,
+          "sole": 0.15902,
+          "mode": "walk",
+          "prevMode": "walk",
+          "phase": 0.6241778339457796,
+          "priorPhase": 0.5973938804563326,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.91,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.17506,
+      "maxSole": 0.17492,
+      "minGround": 0.08886,
+      "violations": 1,
+      "examples": [
+        {
+          "t": 0.9167,
+          "foot": 0,
+          "ankle": 0.17506,
+          "sole": 0.17492,
+          "mode": "walk",
+          "prevMode": "walk",
+          "phase": 0.6054160344485706,
+          "priorPhase": 0.5919926947128745,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 0.91,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.19862,
+      "maxSole": 0.19858,
+      "minGround": 0.08886,
+      "violations": 1,
+      "examples": [
+        {
+          "t": 0.9167,
+          "foot": 0,
+          "ankle": 0.19862,
+          "sole": 0.19858,
+          "mode": "walk",
+          "prevMode": "walk",
+          "phase": 0.6027619991571137,
+          "priorPhase": 0.596045669000658,
+          "locked": false,
+          "priorLocked": true
+        }
+      ]
+    },
+    {
+      "speed": 1.45,
+      "hz": 30,
+      "frames": 271,
+      "maxAnkle": 0.15121,
+      "maxSole": 0.1546,
+      "minGround": 0.08885,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 1.45,
+      "hz": 60,
+      "frames": 540,
+      "maxAnkle": 0.14306,
+      "maxSole": 0.14319,
+      "minGround": 0.08885,
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "speed": 1.45,
+      "hz": 120,
+      "frames": 1080,
+      "maxAnkle": 0.15859,
+      "maxSole": 0.15841,
+      "minGround": 0.08884,
+      "violations": 0,
+      "examples": []
+    }
+  ]
+}
