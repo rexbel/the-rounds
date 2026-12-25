@@ -1,5 +1,7 @@
 # Architecture: a playable clinical product story
 
+> **Historical Blue Hour checkpoint:** This document records the earlier V3 source and validation. For the current default-branch campus, follow the [README](../README.md) and [campus completion evidence](campus-completion.md).
+
 ## Why the world comes first
 
 A recruiter can open Resume immediately or opt into a spatial story. The hospital provides orientation, recognizable destinations and context: care starts with people, evidence is inspectable, and a human remains responsible. The project is an interactive portfolio and research artifact, not a hospital simulator with live clinical services.

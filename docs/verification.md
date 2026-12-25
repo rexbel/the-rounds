@@ -1,5 +1,7 @@
 # Verification and performance
 
+> **Historical Blue Hour checkpoint:** This document records the earlier V3 source and validation. For the current default-branch campus, follow the [README](../README.md) and [campus completion evidence](campus-completion.md).
+
 ## Current verified release
 
 Runtime checkpoint: [ee72262](https://github.com/rexbel/the-rounds/tree/ee7226224a5a51fbb7e68c85780605f4b16559e0).

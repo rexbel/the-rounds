@@ -1,165 +1,108 @@
 # The Rounds · After Hours
 
-**A playable hospital portfolio exploring clinical product design, evidence-first AI, and reproducible game-like web development.**
+**A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-![Actual Blue Hour three-quarter arrival, captured in Chrome on Apple M4 Pro](docs/screenshots/04-three-quarter-arrival.webp)
+![Actual native courtyard and authored clinician from the Rocketbox milestone](docs/screenshots/rocketbox-game.png)
 
-*Actual WebGL screenshot from the verified Blue Hour release, not a generated mockup. [See the visual evolution](docs/visual-archive.md).*
+*Actual WebGL capture of the authored clinician and Golden Entrance exterior, retained by the completed campus. This is a running scene, not the aspirational concept image.*
+
+[Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
 ## Why
 
-A portfolio should demonstrate how its builder thinks, not just present a collection of dashboards. The Rounds turns Rex Belgarde's clinical and product perspective into an explorable, original hospital campus. The visitor is a clinician moving through an environment that makes the work legible: reception is the career story, the care wing contextualizes a clinical problem, and a fictional evidence review demonstrates a human decision boundary.
+A portfolio should demonstrate how its builder thinks, not simply present a collection of dashboards. The Rounds makes a clinical and product career explorable as a hospital campus. A visitor moves through an actual 3D world, discovers projects, and can examine the reasoning behind them. That same commitment to evidence extends to the development process: every major visual or interaction milestone has an editable source, a verification method, and recorded results, including experiments that failed.
 
-The design principle is **evidence before action**. In the Enlace exercise, an invented fact is rejected; an exact quote is verifiable; a human records review. This local demonstration is a synthetic case, not a medical device, model accuracy claim, real patient workflow, or clinical advice.
+The central principle is **evidence before action**. At the Enlace exhibit, a fictional source note must support an extracted claim before the visitor records a human review. The experience does not call a live model, advise a patient, change an order, or perform a clinical action.
 
-## What is here
+## Explore the campus
 
-- A playable street, illuminated atrium, reception and Enlace terminal; direct project and résumé access without 3D navigation.
-- Original Blender-authored architecture, landscape and skinned doctor, glTF runtime models, physical collisions and a camera that avoids walls.
-- Local lighting, baked contact shadows and irradiance, wet pavement reflections, a compact HUD, accessible controls, and a lower-quality fallback.
-- An intentionally public engineering and design archive: the original art benchmark, changes that worked, failures that informed decisions, editable assets, scripts, and verified tests.
+| Destination | Experience |
+| --- | --- |
+| Arrival courtyard | Start at the bronze directory, explore the hospital, choose a guided route, or access the résumé directly. |
+| Reception | Career story, medical and health technology product background. |
+| Enlace / Care Transitions | A fictional source-quote verification exercise and explicit human review. |
+| Teaching Ward / Crowd Dx | A collaborative diagnostic-clue prototype using fictional examples. |
+| Product Operations / MOLT | An illustrative editorial hierarchy and workspace design study, not a clinical product. |
+| Innovation Lab / LandingPad | A historical travel disruption recovery example with ranked alternatives and human approval boundaries. No live bookings. |
 
-**Current release:** Blue Hour (V3) on this branch, at runtime checkpoint [ee72262](https://github.com/rexbel/the-rounds/tree/ee7226224a5a51fbb7e68c85780605f4b16559e0). The default `main` branch retains the earlier V2 prototype as a historical baseline. The next Living Hospital Phase A iteration (motion and authentic interiors) is approved for an isolated preview, not part of this published checkpoint.
+![Actual guided arrival in the Teaching Ward, with the new authored bed](docs/screenshots/campus-crowd-dx.png)
 
-## Recreate the running experience
+| Product Operations / MOLT | Innovation Lab / LandingPad |
+| --- | --- |
+| ![Actual campus MOLT exhibit](docs/screenshots/campus-molt.png) | ![Actual campus LandingPad exhibit](docs/screenshots/campus-landingpad.png) |
+
+*These are actual native browser captures of the completed campus and real project markers. Reading a project directly never awards a physical visit; discovery requires reaching the actual exhibit. Core rounds completion requires physical Enlace review. [Campus implementation and evidence](docs/campus-completion.md).*
+
+## Run it
+
+Use Node.js 22.12+ (tested with Node 24), npm, and a WebGL-capable browser. The compiled glTF models are included, so no Blender installation, API key, model service, or patient data is required to explore the app.
 
 ```sh
-git clone --branch v3/blue-hour https://github.com/rexbel/the-rounds.git
+git clone https://github.com/rexbel/the-rounds.git
 cd the-rounds
 npm ci
-npm run test
+npm test
 npm run build
 npm run dev
 ```
 
-Open the local URL printed by Vite. No API keys or patient data are needed. The prebuilt GLBs are included; Blender is not required to run it.
+Open the local URL Vite prints. For a production build, serve `dist/` at the root of a static HTTP server; do not open the HTML as a local file. The prebuilt assets use root-relative paths. The default branch contains the completed campus runtime; earlier checkpoints are preserved in the milestone history below.
 
-**Controls:** WASD or arrows, drag to orbit, E or tap to interact, Guide me for the route, Map, Resume, Restart, quality and reduced-motion controls. The fictional evidence review is available through the accessible portfolio even if 3D cannot start.
+**Controls:** Move with WASD or arrow keys, hold Shift to walk faster, drag to orbit the camera, E or tap the visible action to interact. Choose Guide me for a route. Use Map, Resume, Restart, quality settings, and reduced motion as needed. The directory and accessible portfolio expose direct reading paths even when 3D fails. Optional hospital/model assets validate before mounting, and safe fallback paths retain the original experience rather than pretending the enhanced geometry loaded.
 
-## How it's built
+![Actual authored clinician and campus directory on the introduction stage](docs/screenshots/rocketbox-intro.png)
 
-| Layer | Tool / approach |
+## How it works
+
+| Layer | Approach |
 | --- | --- |
-| Runtime | Three.js / WebGL, Vite, glTF + skinned models |
-| Navigation | Rapier kinematic capsule, collision-resolved displacement, sliding entrance |
-| Camera | Authored occluder proxies, clear alternate bearings, clamped interpolation, depth silhouette fallback |
-| Art | Original Blender geometry, materials and editable source; mapped material/window/foliage atlases |
-| Lighting | Baked contact shading and spatial irradiance, CC0 HDRI, cached planar wet reflections |
-| Interaction | Deterministic local evidence exercise, DOM dialogs and direct accessible résumé |
-| Verification | Asset and rig checks, route simulation, camera sweep, exported-mesh sightline rays, real browser walkthrough |
+| Runtime | Three.js / WebGL, Vite, bundled glTF with original and openly licensed adapted geometry. |
+| Movement and collision | Rapier kinematic control, acceleration/braking, constrained routes, measured displacement-driven pose and distinct staff behavior. |
+| Character | An adapted authored 80-joint playable clinician, original face/groom, explicit dielectric cloth/material properties and planted-foot support. Other actors retain their validated rigs. |
+| Camera | Physical blockers, safe alternative bearings, clamped interpolation, real geometry line-of-sight and depth silhouette fallback. |
+| Environment | Blender-authored geometry, mapped material textures, spatial irradiance, CC0 HDRI and wet pavement reflections. The campus alternate adds role-specific furniture and physical signs. |
+| Interaction | One shared directory dataset, in-world markers, DOM dialogs, deterministic local exercises, explicit direct/physical discovery separation and accessible state/focus handling. |
+| Verification | Automated asset/rig checks, actual Rapier movement and camera tests, native browser captures, source-bound positive and deliberately failing negative controls. |
+
+[Architecture background](docs/architecture.md) · [Completed campus integration](docs/campus-completion.md) · [Authored clinician and motion](docs/rocketbox-hero-runtime.md)
+
+## Verification and reproduction
+
+The current archived Campus Completion qualification passed **78 actual native workflow checks** (48 original + 30 campus), 39 exact runtime/source/asset hashes, three mounted physical project destinations and 35,696 added role triangles. The actual authored player has 80 joints. Recorded motion covered 6,411 anatomical samples across three moving actors; all measured travel was direction-aligned with zero backwards distance. Same-hash missing/wrong-role campus assets and false physical visit stamps must fail the release gate despite graceful fallback behavior.
+
+Re-run the automated regression suite and the exact recorded native evidence:
+
+```sh
+npm ci
+npm test
+npm run build
+gzip -dc qa/evidence/native-campus-final.json.gz > /tmp/rounds-campus-motion.json
+npm run qa:campus-release -- /tmp/rounds-campus-motion.json
+```
+
+The native verifier checks actual mounted geometry, marker directions, collision proxies, actor and material identity, physical visit state, and the required original and campus workflow checks. The recorded capture is evidence from the specified build and hardware, not a promise about every device. [Full current test report and negative controls](docs/campus-completion.md) · [Independent motion QA](docs/game-quality-gate.md) · [Native collector](qa/native-campus-collector/native-test/CAMPUS-QA.md).
+
+**Performance and visual limits:** on an Apple M4 Pro Mac mini using native Chrome / ANGLE Metal, the recorded High route sustained roughly 53–60 render submissions/s for the core journey and 55–58/s for the new project routes. These are renderer submissions, not compositor frame rate or GPU utilization. Low mode deliberately throttles draws to preserve usability. Responsive portrait viewport tests passed; physical phone performance has not been measured. Some ceiling moiré, stylized anatomy and foreground occlusion remain; the aspirational concept is not an achieved photorealistic score or a claimed 90% match.
 
 ## Knowledge archive
 
-| Read next | What it answers |
+Each milestone records why it changed, what was delivered, how to reproduce it, and the actual validation and limitations. The standalone source archives preserve earlier runnable snapshots; the latest source is on the default branch.
+
+| Milestone | Record |
 | --- | --- |
-| [Design intent and architecture](docs/architecture.md) | Why this is a hospital, how the pieces work, what is deliberately excluded |
-| [Reproduction guide](docs/reproduce.md) | Exact checkpoint, commands, source-to-runtime model pipeline, asset fingerprints |
-| [Visual archive](docs/visual-archive.md) | Before/after native GPU screenshots and the aspirational reference |
-| [Decision log](docs/decision-log.md) | What changed, why, tradeoffs, what failed, and what's next |
-| [Verification and benchmarks](docs/verification.md) | Test method, native Mac mini measurements, limitations and acceptance gates |
-| [Asset register](docs/asset-register.md) | Original materials, third-party attribution, licensing and reconstruction limits |
-| [Living Hospital Phase A proposal](docs/living-hospital-plan.md) | Approved research-based next step, not a released feature |
-| [V3 design and build plan](docs/The_Rounds_V3_Design_and_Build_Plan.md) | The original architectural reference matrix and acceptance plan |
-| [Look development notes](docs/blue-hour-lookdev.md) | Detailed art, lighting and source-generation history |
-| [Contributing](CONTRIBUTING.md) | How to make a change another person can reproduce |
+| V2 original baseline | [Historical baseline](docs/V2-baseline.md) · [Original source](https://github.com/rexbel/the-rounds/tree/d6317392f51260cffbaaa04fdf1e718bdec726c4) |
+| V3 Blue Hour | [Visual evolution](docs/visual-archive.md) · [Historical reproduction](docs/reproduce.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/v3/blue-hour) |
+| A3 Living Hospital | [Motion and interiors](docs/phase-a3-accepted.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-a/living-hospital-a3) |
+| B1 Night Shift / K1 | [Entry and map](docs/phase-b1-entry-and-map.md), [physical kiosk selection](docs/k1-visible-kiosk-pointer.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/night-shift-b1) |
+| B2.1 Clinician | [Independent role-specific art and motion](docs/b2-1-rounds-staff.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/realistic-clinician-b21) |
+| Golden Entrance | [Actual visual comparison, subjective rubric, and limits](docs/golden-entrance-visual-gate.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/golden-entrance) |
+| Rocketbox clinician | [Authored model, exact runtime and physical motion](docs/rocketbox-release.md) · [Local art pipeline](docs/local-art-pipeline.md) · [Archive branch](https://github.com/rexbel/the-rounds/tree/phase-b/rocketbox-clinician) |
+| Campus completion | [Room assets and portfolio discovery](docs/campus-completion.md) · [Verified source archive](https://github.com/rexbel/the-rounds/tree/phase-c/campus-completion) |
 
-## Performance and boundaries
+The [local Blender / Metal benchmark](docs/local-art-pipeline.md) documents the actual workflow change, source asset choices, rejected modeling attempts, and a verified 4.79× GPU rendering speedup in one warmed fixed scene. [Decision log](docs/decision-log.md), [design plan](docs/The_Rounds_V3_Design_and_Build_Plan.md), [Phase B plan](docs/phase-b-design-plan.md), and [contributing guide](CONTRIBUTING.md) preserve the reasoning and development history. Earlier verification documents describe historical checkpoints, not current release authorization.
 
-On Rex's physical Mac mini, Apple M4 Pro (16 GPU cores, 48 GB unified memory), the latest tested Chrome WebGL High route held approximately 60 rendered submissions/s with p95 inter-draw intervals of 18.0–20.2 ms at a 2150×1078 render canvas. The lower tier and actual phone performance are not yet validated. The visual target remains aspirational; no numeric similarity claim is made.
+## Sources, attribution and reuse
 
-Inspired by [Bruno Simon's portfolio](https://github.com/brunosimon/folio-2025) as an architectural reference, not copied art, branding or code. The repo currently has no general project reuse license; see the [asset register](docs/asset-register.md) before redistributing code or material. Third-party packages and CC0 assets retain their respective licenses. No audio or patient data.
+The original environment and project interaction designs are documented in the [asset register](docs/asset-register.md). Bruno Simon's [portfolio architecture](https://github.com/brunosimon/folio-2025) was studied as a design and implementation reference; his art, branding and audio were not reused. The authored clinician adapts [Microsoft Rocketbox](assets/rocketbox/README.md), with its pinned [MIT license and notice](assets/rocketbox/LICENSE.md); other documented sources include CC0 MakeHuman/MPFB anatomy, Poly Haven lighting, [Grab3D's hospital bed and ambientCG fabric normal](assets/campus-completion/source-provenance.json), all retained with source and licensing evidence. The editable Blender copies have neutralized filepath metadata with [native semantic verification](qa/archive-blender-verification/README.md), preserving geometry, packed textures and runtime fingerprints.
 
-## Accepted Phase A3 archive
-
-The [Living Hospital A3 motion baseline](docs/phase-a3-accepted.md) records the rationale, editable assets, native QA evidence, and the separately approved Phase B design plan. This archive branch is not a deployment or change to the stable portfolio.
-
-## Phase B1 · The Night Shift source archive
-
-![Actual B1 K1 entry scene](docs/screenshots/phase-k1-entry-ready.png)
-
-![Actual B1 K1 directory in the playable world](docs/screenshots/phase-k1-high-directory.webp)
-
-### Phase B1 preview: The Night Shift
-
-Separate design review built from the accepted Phase A3 motion baseline. The original arrival scene stages actual resource loads, supports direct résumé/case access, truthful loading/fallback, a nonblocking transition and reduced-motion path. The new bronze campus directory is a physical object linked to shared map landmarks, actual geometry and guide routes. Its in-world prompt requires proximity and line-of-sight; map pauses guidance while open, then resumes on close. The original doctor, hospital, landscape, NPC animation, case review and stable Phase A3 remain unchanged. See docs/phase-b1-entry-and-map.md, assets/b1-arrival-notes.md and the new test-b1 / test-b1-assets and independent QA gate.
-
-This is a private isolated review. No real patient data or hospital service is present.
-
-### K1 kiosk-first refinement
-
-The original miniature hospital relief was removed from the arrival stage; the world directory model is reused at authored GLB markers. Actual physical map face projection provides accessible keyboard/tap/click target before entry. The same directory dialog after Start shows real live location and has direct résumé access; before Start it shows only planned spawn and no Guide. Opening résumé from a directory suspends that same directory and restores focus to it on close; closing the map returns to the invoking kiosk and resumes prior Guide. Direct résumé and Enlace still work without WebGL. Existing world directory model, doctor and movement logic are unchanged.
-
-Verified installed engineering-owner and frontend-designer profiles coordinated explicit shared contract, two bounded implementation specialists, read-only QA and security assessments, root integration and exact automated/natively captured checks. A P1 loading context-loss guard and explicit invoking button focus fix were added through that review. See docs/phase-b1-k1-directory.md and test-k1-directory.mjs for details.
-
-### K1 direct kiosk selection correction
-
-The actual campus directory screen opens the same live map from the default arrival view without walking closer. Pointer selection uses the front screen plane, a six metre reach cap, scene occlusion, and a tap threshold; the walk-up E prompt retains its original proximity rule. See [why, implementation, and reproducible regression](docs/k1-visible-kiosk-pointer.md).
-
-## Knowledge archive and reproducibility
-
-The [accepted Phase A3 motion baseline](docs/phase-a3-accepted.md) is preserved. B1 adds the arrival and directory experience; [design and implementation notes](docs/phase-b1-entry-and-map.md), [K1 directory rationale](docs/phase-b1-k1-directory.md) and [the corrected direct kiosk interaction](docs/k1-visible-kiosk-pointer.md) record why, what, how, actual visual evidence and validation.
-
-Fresh checkout: `npm ci && npm test && npm run build`; use `npm run dev` to explore locally. Verify archived exact native motion with `gzip -dc qa/evidence/native-k1-pointer-final.json.gz > /tmp/rounds-k1-pointer.json` and `npm run qa:live -- /tmp/rounds-k1-pointer.json`. This source archive is not a production deployment, merge or release.
-
-## Phase B2.1 · Accepted courtyard clinician source archive
-
-![Actual native before/after staff review](docs/screenshots/phase-b21-actual-before-after.png)
-
-### Phase B2.1 anatomy-first character benchmark
-
-The first moving courtyard clinician now has original role-specific art fitted from pinned CC0 MPFB core anatomy, original tailored navy clothing/footwear and packed portable PBR detail. The hero and all other actors are unchanged. The distinct model keeps the exact 13 original joints, shoe geometry and movement contract, with an independently validated optional loader that safely retains the original if the model fails.
-
-[Actual exported asset review](docs/screenshots/The_Rounds_B21_Actual_Staff_Review.png) · [Actual native courtyard screenshot](docs/screenshots/phase-b21-high-arrival.png) · [B2.1 design, provenance and native QA](docs/b2-1-rounds-staff.md) · [Editable Blender rebuild and metrics](assets/rounds-staff-notes.md). No 3D.sk data is included.
-
-Fresh checkout: `npm ci && npm test && npm run build`; native evidence replay: `gzip -dc qa/evidence/native-b21-final.json.gz > /tmp/rounds-b21-native.json` then `npm run qa:live -- /tmp/rounds-b21-native.json`. The playable hero is unchanged in this snapshot; this is source archival, not production deployment.
-
-## Golden Entrance · Accepted environmental source archive
-
-![Actual native Golden before/after visual comparison](docs/screenshots/golden-native-before-after.png)
-
-### Golden Entrance, first visual benchmark
-
-The original concept remains the visual target. This isolated stage adds original slate materials and indirect court field, richer entrance bronze/glazing and collision-safe foreground foliage, while keeping B2.1 gameplay and chars unchanged. A reproducible matched actual browser shot and human art rubric establish an honest directional benchmark; no reference pixels ship. [Visual comparison and rubric](docs/golden-entrance-visual-gate.md), [runtime details](docs/golden-entrance-runtime.md) and [editable art/rebuild](assets/golden-entrance-notes.md). Run `npm run qa:visual` on the included exact native metadata; it checks provenance/comparability, not aesthetics.
-
-The human art-direction rubric moved from 49 to 60 points. This is a subjective directional comparison, not percent similarity or the original 90% target. The existing playable hero is unchanged. Rebuild using `npm ci && npm test && npm run build`; replay the complete positive gate with `gzip -dc qa/evidence/native-golden-final.json.gz >/tmp/golden-motion.json` and `npm run qa:golden-release -- /tmp/golden-motion.json`. The same-hash actual fallback `npm run qa:golden-release -- /tmp/golden-motion.json qa/golden-native-fallback-identity.json` must fail.
-
-No production release, hosting or merge is implied by this source archive.
-
-## Authored clinician · Accepted Rocketbox source archive
-
-![Actual native clinician matched body comparison](docs/screenshots/rocketbox-matched-body.png)
-
-![Actual native Rocketbox courtyard](docs/screenshots/rocketbox-game.png)
-
-### Historical playable-doctor prerequisite / fallback
-
-The improved anatomy is now applied specifically to the white coat avatar and introduction, not the navy rounds clinician's face. Original legacy source remains neutral for all other staff; all Golden Entrance art and gameplay remain intact. [Warm actual comparison](docs/screenshots/hero-compare-warm.png) · [Actual matched intro and game views](docs/screenshots/hero-compare-intro-game-back.png) · [Runtime and native validation](docs/playable-doctor-runtime.md) · [Editable anatomy and art provenance](assets/playable-doctor-notes.md). Reproduce with npm test/build and the current `qa:hero-release` gate; older Golden and B2 recorded proofs are historical, not current release authorization.
-### Authored clinician (Rocketbox)
-
-This isolated visual iteration adopts Microsoft Rocketbox's professionally authored medical geometry (MIT, pinned upstream commit) rather than trying to refine primitive body lofts. The white coat, more natural arms and legs, and actual V-neck scrub chest are combined with the approved original face/groom and generic badge. Existing playable doctor remains a same-journey fallback; legacy desk and consultant, navy rounds clinician, architecture, kiosk and Golden Entrance assets are retained. The full 80-joint rig is animated by a specific skin-contact-aware adapter. It is not the legacy 13-joint rig.
-
-[Source and editable model/rebuild](assets/rocketbox/README.md) · [Runtime integration](docs/rocketbox-hero-runtime.md) · [Release evidence](docs/rocketbox-release.md). The combined gate `npm run qa:rocketbox-release -- <native-trace.json>` requires real mounted new identity in both views, source-bound physical motion, and all 48 workflow checks. Historical `qa:hero-release` remains documentation for the previous iteration, not a release authorization for this one.
-
-[Local Blender / Metal art production workflow and actual benchmark](docs/local-art-pipeline.md): how the model and environment asset strategy changed, what failed, and how to recreate the verified 4.79× warm fixed-scene rendering comparison.
-
-Fresh checkout: `npm ci && npm test && npm run build`. Verify the actual accepted native telemetry with `gzip -dc qa/evidence/rocketbox-native-motion-telemetry.json.gz > /tmp/rocketbox-native-motion.json` and `npm run qa:rocketbox-release -- /tmp/rocketbox-native-motion.json`. Prior premium playable model is included for explicit fallback and historical reproducibility, not as a separate accepted release. This source archive is not a deployment or stable promotion.
-
-Public archive editable Blender filepath metadata was neutralized without altering geometry, rig, packed textures, GLBs or runtime. See [native Blender semantic verification](qa/archive-blender-verification/README.md).
-
-## Phase C · Campus completion source archive
-
-![Actual campus Crowd Dx teaching ward visit](docs/screenshots/campus-crowd-dx.png)
-
-![Actual campus Product Operations / MOLT exhibit](docs/screenshots/campus-molt.png)
-
-![Actual campus LandingPad lab exhibit](docs/screenshots/campus-landingpad.png)
-
-### Campus completion · The Night Shift
-
-The authored-clinician milestone now has three purposeful project destinations in the existing hospital: Teaching Ward / Crowd Dx (fictional clue collaboration), Product Operations / MOLT (generic editorial design study, not a clinical product), and the west Innovation Lab / LandingPad (nonclinical travel recovery). The original career reception and Enlace evidence-first case remain available. A shared directory always provides direct access; optionally guide the avatar to the actual physical plaque to discover each exhibit. Reading a project or reviewing the synthetic Enlace example before entry never awards a physical visit or completes the core rounds.
-
-[Art source and provenance](assets/campus-completion/README.md) · [Campus integration](docs/campus-completion.md) · [Local production workflow](docs/local-art-pipeline.md). The new opt-in hospital asset preserves the original hospital as a validated fallback, and all original other characters and Golden Entrance assets are unchanged. Verify with `npm run test`, `npm run build`, and `npm run qa:campus-release -- <native-motion.json>`; historical gates document the earlier milestones only.
-
-Fresh checkout: `npm ci && npm test && npm run build`; verify exact recorded native release evidence with `gzip -dc qa/evidence/native-campus-final.json.gz > /tmp/rounds-campus-native.json` and `npm run qa:campus-release -- /tmp/rounds-campus-native.json`. Source archive only; no stable merge or public Site deployment.
-
-The public campus editable Blender copies preserve original mesh and packed-image content with neutral filepath metadata; see [native Blender evidence](qa/archive-blender-verification/README.md#campus-completion-archive).
+The repository is public for learning and reproducibility but does not currently grant a blanket reuse license for original project code or art. Individual third-party assets and libraries retain their own license terms. No music, real patient data, private project source, clinical advice or live booking functionality is included. Publishing the repository does not imply deployment of a public portfolio Site.

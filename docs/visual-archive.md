@@ -1,5 +1,19 @@
 # Visual archive: from concept to real-time scene
 
+## Current campus source release
+
+![Authored clinician in retained Golden courtyard](screenshots/rocketbox-game.png)
+
+*Actual prior authored-clinician courtyard, retained by the completed campus.*
+
+![Actual teaching ward with Crowd Dx](screenshots/campus-crowd-dx.png)
+
+![Actual product operations exhibit](screenshots/campus-molt.png)
+
+![Actual innovation lab](screenshots/campus-landingpad.png)
+
+The final three images are actual completed-campus native captures, not concepts. See the [current acceptance evidence](campus-completion.md), [authored clinician](rocketbox-release.md), and [Golden entrance subjective comparison](golden-entrance-visual-gate.md). The archive below is historical.
+
 All runtime images below are actual canvas captures from native Chrome with Apple M4 Pro Metal on Rex's Mac mini, High quality, not generated UI images. Crops were not altered; WebP derivatives are resized proportionally for repository browsing. Raw captures are retained separately by the project owner.
 
 ## Target, not a screenshot

@@ -1,5 +1,7 @@
 # Reproduce the verified Blue Hour checkpoint
 
+> **Historical Blue Hour checkpoint:** This document records the earlier V3 source and validation. For the current default-branch campus, follow the [README](../README.md) and [campus completion evidence](campus-completion.md).
+
 ## 1. Run without Blender
 
 The release source snapshot is `ee7226224a5a51fbb7e68c85780605f4b16559e0`; documentation may be updated independently. For this exact runtime use:
