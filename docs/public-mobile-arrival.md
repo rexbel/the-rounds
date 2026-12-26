@@ -13,7 +13,7 @@ The previous mobile arrival used a desktop-biased stage composition. At a 390 ×
 - The stage monitor's actual projected clickable hotspot remains available alongside a stable, explicit directory button. No map opens automatically on mobile.
 - Touch targets are at least 44 CSS pixels where intended. Begin is full width, with direct reading/navigation available while the campus prepares.
 - Entry rendering may use a pixel ratio up to 1.5 in portrait and 1.3 in compact landscape, constrained to at most 1.25 million canvas pixels. The original world rendering budget is restored when the visitor begins or entry preparation falls back; the mobile entry enhancement does not raise the gameplay renderer budget.
-- No rendered model or environment asset changed; the 52-entry [visual-parity hash inventory](rendered-asset-manifest.json) is retained.
+- No rendered model or environment asset changed; the 52-entry [visual-parity hash inventory](public-v3-asset-digests.json) is retained.
 
 ## Measured release acceptance
 

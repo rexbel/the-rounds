@@ -1,7 +1,7 @@
 {
-  "description": "Verification inventory for the deployed public visual parity runtime. Opaque IDs avoid publishing an asset download list or discovery spoilers. This manifest does not grant asset redistribution rights.",
-  "asset_count": 55,
-  "total_bytes": 253889387,
+  "description": "Latest deployed public V17 render and audio verification inventory. Opaque IDs omit asset paths; historical releases retain separate immutable inventories. This verification inventory does not grant redistribution rights.",
+  "asset_count": 57,
+  "total_bytes": 255090618,
   "assets": [
     {
       "id": "render-06adecb884bb2bb7548e",
@@ -67,6 +67,11 @@
       "id": "render-5c09f712244c3322a507",
       "bytes": 8713580,
       "sha256": "5c09f712244c3322a5073d3ccf14fcbe00da5ed07f11b9ffab9dff3efb621f36"
+    },
+    {
+      "id": "render-5dc5cc78d6693c179a3c",
+      "bytes": 265447,
+      "sha256": "5dc5cc78d6693c179a3c284937254aa6dbfb15693d59d197e08e155a0a5a4cc0"
     },
     {
       "id": "render-5e9d67d13e0b65e93420",
@@ -137,6 +142,11 @@
       "id": "render-8b2dc90452746aaa27a6",
       "bytes": 19574648,
       "sha256": "8b2dc90452746aaa27a60828987a568601f2978afa01d629ce6d12464d6f2ae9"
+    },
+    {
+      "id": "render-8bed30ec56e475c3666b",
+      "bytes": 935784,
+      "sha256": "8bed30ec56e475c3666b44364ea1af56fee44d2f878866611f2f2b35c8ad658c"
     },
     {
       "id": "render-90ccc8316fcbb6e08768",

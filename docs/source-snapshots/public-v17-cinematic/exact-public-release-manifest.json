@@ -1,0 +1,108 @@
+{
+  "baseline": "8117b4daf884e303663603b656efdb939f8d77b7",
+  "release": "4a491cbf95ce7a7662739e0b2eb244b7839e4c94",
+  "source": {
+    "campus-project-ui.js": {
+      "bytes": 4738,
+      "sha256": "77b58950d67b805f849e8642f276fa865a5553264911052a7470cc0b2c43b68d"
+    },
+    "campus-projects.js": {
+      "bytes": 11588,
+      "sha256": "a8c1de3e5e2bf81918b65bcc489b0b2d3e3c99022dfa0e667301c399d8c31c4d"
+    },
+    "cinematic-floor-scenes.js": {
+      "bytes": 4150,
+      "sha256": "4059c5701763b1848e76224e3ae8a5dd459bfabbf173b3fe4c46a8e81b007dad"
+    },
+    "cinematic-score-source.js": {
+      "bytes": 2978,
+      "sha256": "9cd98c2d4c6a41dba2ce2441a71ce5e480e072a3138ce0a2413d47a66d09dae3"
+    },
+    "cinematic-tour.css": {
+      "bytes": 4978,
+      "sha256": "c9c93bafdeb84c2b61002d82b9fd7262b4e8d9c684462c36f8afddb1ae7c506d"
+    },
+    "cinematic-tour.js": {
+      "bytes": 4915,
+      "sha256": "15f1aecb61fd2e49a75645a7e128e84bf42c0a2f6e90bfabd7242e5e8e2d6569"
+    },
+    "control-navigation.js": {
+      "bytes": 7646,
+      "sha256": "8d473ae14b32eef1f96ece7c42737189768f22722fae42879c9ec44da62c7720"
+    },
+    "hidden-tardis.js": {
+      "bytes": 4490,
+      "sha256": "002b2c8ce13fa7d5c82e392bb4e73f3ebda9f99b06df011b8822fce033e54d3c"
+    },
+    "index.html": {
+      "bytes": 20233,
+      "sha256": "37018802618e6552f38d3a85fcf8da31f96770e00e4e2ea4bad553e7426e19df"
+    },
+    "main.js": {
+      "bytes": 147796,
+      "sha256": "c1d597437767c62e3ebdb3c7840b4060e2517dc638407dd171e7b7909fdfcc0c"
+    },
+    "package.json": {
+      "bytes": 1357,
+      "sha256": "7a5f9ce49427f623e9adb238fafc3c1c18cd3bd1d8167fca9bea51ffdc943929"
+    },
+    "portfolio-stories.js": {
+      "bytes": 4899,
+      "sha256": "24b14b9e8dbc660263cae6a0bdf6cc10351c394b556cda60f3de7640fd9d9cc3"
+    },
+    "project-actions.js": {
+      "bytes": 1475,
+      "sha256": "5a7111d2eec7c29bc0de2844c447b467b0d7d9c938eefc472e418ceb90b9d4dc"
+    },
+    "public/audio/campus-tour-score.mp3": {
+      "bytes": 265447,
+      "sha256": "5dc5cc78d6693c179a3c284937254aa6dbfb15693d59d197e08e155a0a5a4cc0"
+    },
+    "public/models/hidden-tardis-private.glb": {
+      "bytes": 935784,
+      "sha256": "8bed30ec56e475c3666b44364ea1af56fee44d2f878866611f2f2b35c8ad658c"
+    },
+    "quick-tour.js": {
+      "bytes": 3689,
+      "sha256": "e2b68f2c95446abe65784d9ec530a0327529795f134f3931dee08fe5473bd7fb"
+    },
+    "rendered-asset-manifest.json": {
+      "bytes": 10046,
+      "sha256": "db35ad856a6ef4b6e0954daeee1b0f2f3375ab429962308413eebc69802f79ff"
+    },
+    "style.css": {
+      "bytes": 49765,
+      "sha256": "c5d11e2075cf9fb6d369ed23fae2edbf7158d369eedecfd2115b68607192a426"
+    },
+    "test-cinematic-floor-scenes.mjs": {
+      "bytes": 5368,
+      "sha256": "ca01c17896d3aa6e0175efc90cfdb2c74b9f6b08c9d035dabba8c57d51f553db"
+    },
+    "test-cinematic-score-source.mjs": {
+      "bytes": 2526,
+      "sha256": "138e4a0a8358370636a6ab628bf4dd43fa6f21cbcf097614aa15245a472c9383"
+    },
+    "test-cinematic-tour.mjs": {
+      "bytes": 1579,
+      "sha256": "6b79a15a0e191cc5eaa0a2ab376690b00b71f459808b5b76eae39c27690198de"
+    },
+    "test-hidden-tardis.mjs": {
+      "bytes": 3353,
+      "sha256": "e21e7ef4e7a0429490857218489973b914248dc44053320f4867db5e6b3a9a9b"
+    },
+    "test-live-brief-link.mjs": {
+      "bytes": 1578,
+      "sha256": "1d41be5ff6ff3d30f6cd834fdb2ae04c29f873650d2b66a3cccb745fc48dc0ca"
+    },
+    "test-project-actions.mjs": {
+      "bytes": 2958,
+      "sha256": "426071939ba399a3d97685dcdcd504f8afdc5f3478adeb9bdcd017ae5d8bd6ea"
+    },
+    "tools/test-public-parity.mjs": {
+      "bytes": 3909,
+      "sha256": "92bd83ae015b4eb001e1ebada6c6facbe5adcc9cdd4b2946f31bd46e508dfdc1"
+    }
+  },
+  "public_compiled_js_sha256": "611b47e95543b961295423fd4f4048634e6167366d8e9f7ff8a9b2602cf580d8",
+  "static_bytes": 266764472
+}

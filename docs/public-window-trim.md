@@ -34,4 +34,4 @@ This is an incremental asset-level improvement, not a 90% visual similarity clai
 - JavaScript `index-C5eKCqOo.js`, SHA-256 `65d7d4c93f30876250a69d9fce80401ffabf48be62d1ada73d1fddc258062a66`.
 - CSS unchanged SHA-256 `a2ba909c79c6c985cb3aee6fe22a992a3adebd2fb9f9663a70399af1fe7c5de1`.
 - Donor GLB SHA-256 `77ccd8ec0abab941a5861fb76896f34e184b8a95dcf7e3b8e66967ac5ebb5cc0`. All three assets verified HTTP 200 and exact bytes.
-- Static output 263,479,826 bytes (251.27 MiB), below the 256 MiB limit. [Rendered asset verification inventory](rendered-asset-manifest.json).
+- Static output 263,479,826 bytes (251.27 MiB), below the 256 MiB limit. [Rendered asset verification inventory](public-v8-asset-digests.json).

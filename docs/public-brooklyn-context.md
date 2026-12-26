@@ -41,6 +41,6 @@ Native review receipts SHA-256 `b64ecfdd0cfb848e32e2d3209ed7649c8f70327e1ca690b6
 - Public V14 source commit: `99a3211a42dec7d7ef3230cc6a43365b5468c543`.
 - Existing [public portfolio](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), deployed 05:14:58 UTC with public access confirmed.
 - JavaScript `index-CnuHJJpF.js`, SHA-256 `4cc7f795c6b5b129bcde2e6810dba32c122a9814b4423ddf59851a2a02191e10`.
-- Static output 264,296,786 bytes (252.05 MiB), under 256 MiB; [54 rendered art hashes](rendered-asset-manifest.json). Previous 53 art files remain exact.
+- Static output 264,296,786 bytes (252.05 MiB), under 256 MiB; [54 rendered art hashes](public-v14-asset-digests.json). Previous 53 art files remain exact.
 
 The hosted source identifier is distinct from this independent original-art knowledge archive. This release is not an entire facade, entrance or campus redesign, and does not claim photorealistic similarity.

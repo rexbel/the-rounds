@@ -22,7 +22,7 @@ This is focused native desktop/browser-mobile verification, not physical phone h
 
 ## Asset verification and reproducibility
 
-The [rendered asset inventory](rendered-asset-manifest.json) records the exact SHA-256 and byte length for every verified render file. Opaque content-derived IDs intentionally omit filenames, discovery spoilers and direct download locations. The full runtime path map remains part of the separately authorized runtime source, not this public Git archive. The inventory does not provide or grant redistribution rights to third-party artwork; individual rights and attribution terms still apply.
+The [rendered asset inventory](public-v3-asset-digests.json) records the exact SHA-256 and byte length for every verified render file. Opaque content-derived IDs intentionally omit filenames, discovery spoilers and direct download locations. The full runtime path map remains part of the separately authorized runtime source, not this public Git archive. The inventory does not provide or grant redistribution rights to third-party artwork; individual rights and attribution terms still apply.
 
 For developers with authorized, locally available visual-parity source and optimized runtime assets, place those assets according to that source's runtime path manifest, run its locked dependency installation, retained tests and production build, then verify the resulting asset directory against the inventory before serving it as static files. The public archive does not include those additional runtime files, donor downloads, Blender authoring files or the separate source history. A local copy of this Git repository alone rebuilds the original edition, not the exact hosted parity release. Use the following verification snippet with an authorized built runtime directory containing the visual assets:
 
@@ -33,7 +33,7 @@ dist = pathlib.Path(sys.argv[1])
 expected = collections.Counter(
     (entry["sha256"], entry["bytes"])
     for entry in json.loads(pathlib.Path(
-        "docs/rendered-asset-manifest.json").read_text())["assets"]
+        "docs/public-v3-asset-digests.json").read_text())["assets"]
 )
 actual = collections.Counter()
 for folder in ("models", "environment"):
