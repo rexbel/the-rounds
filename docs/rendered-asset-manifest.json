@@ -1,7 +1,7 @@
 {
   "description": "Verification inventory for the deployed public visual parity runtime. Opaque IDs avoid publishing an asset download list or discovery spoilers. This manifest does not grant asset redistribution rights.",
-  "asset_count": 53,
-  "total_bytes": 251865899,
+  "asset_count": 55,
+  "total_bytes": 253889387,
   "assets": [
     {
       "id": "render-06adecb884bb2bb7548e",
@@ -102,6 +102,11 @@
       "id": "render-77ccd8ec0abab941a586",
       "bytes": 634644,
       "sha256": "77ccd8ec0abab941a5861fb76896f34e184b8a95dcf7e3b8e66967ac5ebb5cc0"
+    },
+    {
+      "id": "render-7ad5310ebc7ef39ce032",
+      "bytes": 793804,
+      "sha256": "7ad5310ebc7ef39ce0326ece0b6af89f7923240a9cba16958352d6a738605185"
     },
     {
       "id": "render-7b93e1bf6a26e89ec074",
@@ -237,6 +242,11 @@
       "id": "render-ed81112f3153563cc140",
       "bytes": 8058192,
       "sha256": "ed81112f3153563cc1408834c1492c54a72a01c55f6ea657e7ee038655f5ef43"
+    },
+    {
+      "id": "render-eea2b6abb07f5f681705",
+      "bytes": 1229684,
+      "sha256": "eea2b6abb07f5f6817054c246b901f11da2947bd8f41a5dc82ebcf8728a3d133"
     },
     {
       "id": "render-eee9908aa9b534530493",
