@@ -2,7 +2,7 @@
 
 [Open the live public portfolio](https://the-rounds-portfolio.rexbelgarde.chatgpt.site). The hosted public edition is a visual and functional parity release, not the earlier lean, original-art edition archived in this repository.
 
-**Subsequent release:** Public version 4 retains the identical 52 rendered assets and adds dedicated compact mobile arrival framing, typography and navigation. [Measured mobile arrival release and hosted fingerprints](public-mobile-arrival.md). Public version 5 keeps those exact rendered assets and improves mobile gameplay clarity with bounded, measured adaptive resolution and owned-character material tuning. [Mobile gameplay quality release, timing and fingerprints](public-mobile-gameplay-quality.md).
+**Subsequent release:** Public version 4 retains the identical 52 rendered assets and adds dedicated compact mobile arrival framing, typography and navigation. [Measured mobile arrival release and hosted fingerprints](public-mobile-arrival.md). Public version 5 keeps those exact rendered assets and improves mobile gameplay clarity with bounded, measured adaptive resolution and owned-character material tuning. [Mobile gameplay quality release, timing and fingerprints](public-mobile-gameplay-quality.md). Public version 6 adds six evidence-aware story cards and optional nonmusical sound while retaining all 52 rendered hashes. [Native story and sound behavior, test boundaries and release fingerprints](public-story-and-audio.md).
 
 ## Why and what changed
 
