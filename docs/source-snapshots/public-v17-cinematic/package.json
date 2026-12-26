@@ -1,0 +1,24 @@
+{
+  "name": "the-rounds",
+  "version": "3.0.0-preview.1",
+  "description": "Interactive clinical product portfolio, public runtime",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node tools/check-build.mjs",
+    "test": "node test-atrium-coffer-ceiling.mjs && node test-brooklyn-context.mjs && node test-mobile-high-safety.mjs && node test-compact-arrival.mjs && node test-quick-tour.mjs && node test-entrance-window-trim.mjs && node test-upper-entrance-bounce.mjs && node test-entrance-light-polish.mjs && node test-portfolio-stories.mjs && node test-mobile-world-quality.mjs && node test-arrival-framing.mjs && node tools/test-public-parity.mjs && node test-interaction-audio.mjs && node test-mobile-model-stream.mjs && node test-room-cancellation.mjs && node test-startup-visual-queue.mjs && node test-live-brief-link.mjs && node test-cinematic-tour.mjs && node test-cinematic-floor-scenes.mjs && node test-cinematic-score-source.mjs && node test-hidden-tardis.mjs && node test-project-actions.mjs",
+    "test:audio": "node test-interaction-audio.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  },
+  "private": true
+}

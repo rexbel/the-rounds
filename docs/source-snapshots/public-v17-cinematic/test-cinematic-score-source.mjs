@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {webcrypto} from 'node:crypto';
+import {createCinematicScoreSource,SCORE_BYTES,SCORE_PATH,SCORE_SECONDS,loopTarget,loopDrift} from './cinematic-score-source.js';
+assert(Math.abs(loopTarget(35)-1.850612)<1e-6);assert(loopDrift(SCORE_SECONDS-.05,.03,SCORE_SECONDS)<.081);assert(Math.abs(loopTarget(70,33)-4)<1e-6);assert(Math.abs(loopTarget(100,33)-1)<1e-6);
+const file=readFileSync('public/audio/campus-tour-score.mp3');assert.equal(file.length,SCORE_BYTES);
+let calls=0,created=0,revoked=0;const URLImpl={createObjectURL(b){assert.equal(b.size,SCORE_BYTES);assert.equal(b.type,'audio/mpeg');return 'blob:fake/'+(++created)},revokeObjectURL(){revoked++}};
+const fetchImpl=async(path,opts)=>{calls++;assert.equal(path,SCORE_PATH);assert.equal(opts.credentials,'same-origin');assert.equal(opts.redirect,'error');return new Response(file,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(file.length)}})};
+const source=createCinematicScoreSource({fetchImpl,URLImpl,cryptoImpl:webcrypto});assert.equal(calls,0);assert.equal(source.url,null);const p=source.load(),q=source.load();assert.equal(p,q);assert.equal(await p,'blob:fake/1');assert.equal(calls,1);assert.equal(await source.load(),'blob:fake/1');source.release();assert.equal(revoked,1);assert.equal(source.url,null);
+for(const [type,bytes,len] of [['text/html',file,file.length],['audio/mpeg',file.subarray(0,-1),file.length],['audio/mpeg',Buffer.alloc(SCORE_BYTES+1),null],['audio/mpeg',Buffer.alloc(SCORE_BYTES,1),SCORE_BYTES]]){const bad=createCinematicScoreSource({fetchImpl:async()=>new Response(bytes,{headers:{'Content-Type':type,...(len===null?{}:{'Content-Length':String(len)})}}),URLImpl,cryptoImpl:webcrypto});assert.equal(await bad.load(),null);assert.equal(bad.url,null)}assert.equal(created,1);
+let finish;const late=createCinematicScoreSource({fetchImpl:()=>new Promise(r=>finish=r),URLImpl,cryptoImpl:webcrypto});const pending=late.load();late.release();assert.equal(await pending,null);finish(new Response(file,{headers:{'Content-Type':'audio/mpeg'}}));await new Promise(r=>setTimeout(r,20));assert.equal(late.url,null);assert.equal(created,1);
+const timeout=createCinematicScoreSource({fetchImpl:()=>new Promise(()=>{}),URLImpl,cryptoImpl:webcrypto,timeoutMs:20});assert.equal(await timeout.load(),null);assert.equal(timeout.loading,false);
+console.log('Cinematic score source: exact bytes/hash/MIME, lazy, dedup, abort, cap, stale, timeout, revoke PASS');
