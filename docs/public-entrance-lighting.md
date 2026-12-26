@@ -15,7 +15,7 @@ The final candidate is intentionally a bounded polish pass. It does not introduc
 - Independently owned desktop hero exterior fill 0.32, smoothly fading to zero indoors. Existing mobile 0.42 fill is retained, and desktop anisotropy is unchanged. Shared fallback materials are not reconfigured.
 - Sixteen verified upper-window spill sources use a bounded front Brownstone-only response: maximum 2.4, not summed across panes. This localizes the masonry response and prevents an unbounded accumulation of light.
 
-There are no additional geometry buffers, draw calls, actual light objects, texture assets or network requests introduced by this change. The 52-entry [rendered-asset inventory](rendered-asset-manifest.json) remains unchanged; the complete static output is approximately 250.66 MiB, not an initial network payload.
+There are no additional geometry buffers, draw calls, actual light objects, texture assets or network requests introduced by this change. The 52-entry [rendered-asset inventory](public-v3-asset-digests.json) remains unchanged; the complete static output is approximately 250.66 MiB, not an initial network payload.
 
 ## Scope and measurable controls
 

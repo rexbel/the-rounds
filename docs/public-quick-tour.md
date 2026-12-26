@@ -46,6 +46,6 @@ These are native browser viewport measurements, not physical-phone benchmarks. N
 - Existing [public portfolio](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), anonymous HTTP 200 verified with Quick Tour.
 - JavaScript `index-CyBwXDT0.js`, SHA-256 `d3aeed609978546f8b2182e6405ee975421f44b9b33bd6aa5df627660535130f`.
 - CSS `index-Dj66Xupd.css`, SHA-256 `6a27edd70a2a9216f5bc7e1ac53489780085c6a8a1328ff0b93d24c1b8577f52`.
-- Both hosted asset fingerprints verified exact. Static output 263,487,938 bytes (251.28 MiB), within 256 MiB; [all 53 unchanged render asset hashes](rendered-asset-manifest.json).
+- Both hosted asset fingerprints verified exact. Static output 263,487,938 bytes (251.28 MiB), within 256 MiB; [all 53 unchanged render asset hashes](public-v8-asset-digests.json).
 
 The source identifier verifies the hosted public artifact rather than a commit in this separate original-art knowledge archive.

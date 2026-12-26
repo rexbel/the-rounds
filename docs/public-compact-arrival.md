@@ -34,6 +34,6 @@ These are native browser observations including mobile viewport emulation, not a
 - Existing [public portfolio](https://the-rounds-portfolio.rexbelgarde.chatgpt.site) anonymous root HTTP 200 verified.
 - JavaScript `index-DV435vlf.js`, SHA-256 `2acfb5b67ee15a4a21b7b78fb4608c4bda25def1365233df5a9eaca4881fca88`.
 - CSS `index-8Y-lNSnQ.css`, SHA-256 `d08fb0ff06a9aeae984617a8834c7ad44e584ee378c3bc767234218d8039eb52`.
-- Live JS/CSS exact HTTP 200; complete static output 263,490,970 bytes (251.28 MiB), within 256 MiB. [53 unchanged asset hashes](rendered-asset-manifest.json).
+- Live JS/CSS exact HTTP 200; complete static output 263,490,970 bytes (251.28 MiB), within 256 MiB. [53 unchanged asset hashes](public-v8-asset-digests.json).
 
 The source identifier verifies the hosted public artifact, not a commit in this separate original-art knowledge archive.

@@ -43,6 +43,6 @@ This is a bounded release readiness assessment, not proof of universal device co
 - Existing [The Rounds · After Hours](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), anonymous root HTTP 200 with expected Quick Tour and meta CSP verified.
 - JavaScript `index-C_e3h35M.js`, SHA-256 `5e2aecb4662d4c9ca6f3f422cf3f8ceb909a4409ca99fb23190037dfaa8689ed`.
 - CSS `index-8Y-lNSnQ.css`, SHA-256 unchanged `d08fb0ff06a9aeae984617a8834c7ad44e584ee378c3bc767234218d8039eb52`.
-- Both compiled files HTTP 200 with expected MIME and exact SHA. Complete static output 263,492,038 bytes (251.29 MiB), within the 256 MiB limit. [53 unchanged art hashes](rendered-asset-manifest.json).
+- Both compiled files HTTP 200 with expected MIME and exact SHA. Complete static output 263,492,038 bytes (251.29 MiB), within the 256 MiB limit. [53 unchanged art hashes](public-v8-asset-digests.json).
 
 The source identifier verifies the hosted public artifact and does not refer to a commit in this independent original-art archive.

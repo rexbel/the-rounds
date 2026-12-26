@@ -32,7 +32,7 @@ The optional experience is made from local, procedurally generated white noise s
 
 ## Verification and reproduction
 
-The original-art Git repository remains a standalone foundation; the hosted parity release requires separately authorized runtime source and optimized assets to rebuild exactly. The [asset inventory](rendered-asset-manifest.json) remains 52/52 byte-identical, totaling 251,231,255 bytes; the complete static outputs are approximately 250.66 MiB, not an initial download estimate.
+The original-art Git repository remains a standalone foundation; the hosted parity release requires separately authorized runtime source and optimized assets to rebuild exactly. The [asset inventory](public-v3-asset-digests.json) remains 52/52 byte-identical, totaling 251,231,255 bytes; the complete static outputs are approximately 250.66 MiB, not an initial download estimate.
 
 Public source and compiled privacy/security review passed. Deterministic unit tests cover default silence and absence of context creation, explicit opt-in, volume/gain and voice caps, actual-distance foot contacts, idle/teleport rejection, cue throttling, pause/mute/re-enable, hidden enable rejection, unsupported audio, failed graph creation/connection/start and stale resume. Pressure and negative controls check only actual successful events and bounded concurrent voices. Existing retained full core and motion tests, focused audio and story tests, and public source/compiled security review passed.
 

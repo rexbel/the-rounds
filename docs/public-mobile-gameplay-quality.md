@@ -16,7 +16,7 @@ The mobile arrival received clearer framing in the preceding release, but gamepl
 
 ## Evidence and scope
 
-The [visual-parity asset inventory](rendered-asset-manifest.json) remains 52/52 identical: 251,231,255 bytes of rendered art across all variants. The complete static output is approximately 250.64 MiB; this is not an initial network payload. The retained full reference core and motion suite passed after binding the fixture to the actual quality helper. Public parity, compact arrival and adaptive quality tests passed.
+The [visual-parity asset inventory](public-v3-asset-digests.json) remains 52/52 identical: 251,231,255 bytes of rendered art across all variants. The complete static output is approximately 250.64 MiB; this is not an initial network payload. The retained full reference core and motion suite passed after binding the fixture to the actual quality helper. Public parity, compact arrival and adaptive quality tests passed.
 
 Native public Auto gameplay was checked at a 390 × 844 CSS viewport on the Mac mini at the same arrival pose. The release showed clearer coat material, lettering, paving, railings and face than the previous Auto baseline (approximately 0.70–0.72 ratio). Manual High remains available as a comparison. The prior compact arrival and desktop composition remained visually unchanged. Native public route checks reached reception, B1 and roof, returned physically to campus, and encountered no observed input stall or shader/CSP errors. The native browser is an emulated mobile viewport, not physical iPhone hardware.
 
