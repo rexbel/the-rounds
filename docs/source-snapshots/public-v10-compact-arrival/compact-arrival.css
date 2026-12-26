@@ -1,0 +1,18 @@
+/* The arrival action tray is compact by default. Authored 3D stage and gameplay are unchanged. */
+#loading .entry-primary-actions{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.88fr);gap:5px}
+#loading .entry-primary-actions>#entry-controls-toggle{width:100%;min-width:44px;min-height:48px;font-size:.88rem;line-height:1.12;padding:5px 4px;gap:4px;color:#d4e4e5;border-color:#66828a;background:#10262f}
+#entry-controls-toggle .disclosure-mark{font-size:.82em;line-height:1;display:inline-block}
+#entry-controls-toggle[aria-expanded=true] .disclosure-mark{transform:rotate(180deg)}
+#loading[data-controls-expanded=false] .loading-card #load-text[data-ready=true]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+#loading[data-controls-expanded=false] .loading-card .load-track[data-ready=true]{display:none}
+#loading[data-controls-expanded=false] .loading-card .entry-links{margin:0}
+#loading[data-controls-expanded=false] .loading-card{gap:0}
+#loading[data-controls-expanded=false] #entry-monitor-hotspot[data-show-label=true]::after{content:"Navigation console";position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-size:.75rem;color:#ffe2a4;background:#102a34f5;padding:6px 9px;border:1px solid #e1b879ae;border-radius:4px;box-shadow:0 3px 15px #06192390}
+@media(max-width:760px){
+ #loading .entry-primary-actions>#begin-rounds,#loading .entry-primary-actions>#entry-quick-tour,#loading .entry-primary-actions>#entry-controls-toggle{min-height:48px;font-size:.88rem;line-height:1.15;padding:5px 4px}
+ #loading .entry-primary-actions>#begin-rounds span{display:none}
+}
+@media(max-width:1100px) and (max-height:500px) and (orientation:landscape){
+ #loading .entry-primary-actions>#begin-rounds,#loading .entry-primary-actions>#entry-quick-tour,#loading .entry-primary-actions>#entry-controls-toggle{font-size:.83rem;padding:5px 4px}
+ #loading .entry-primary-actions>#begin-rounds span{display:none}
+}

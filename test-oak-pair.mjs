@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {Group} from 'three';
+import {loadGeometry} from './test-gltf-loader.mjs';
+import {validateOakPair,prepareOakPair,loadOakPair} from './oak-pair.js';
+const pair=await loadGeometry('public/models/d3e-courtyard-oaks.glb');
+const roots={};for(const [role,file] of [['landscape','landscape.glb'],['golden','golden-entrance-details.glb'],['urban','urban-context.glb']])roots[role]=(await loadGeometry('public/models/'+file)).scene;
+const options={textures:false};assert.deepEqual(validateOakPair(pair,options),{ok:true,triangles:2550});
+const snapshot=()=>Object.values(roots).flatMap(root=>{let rows=[];root.traverse(o=>{if(o.isMesh)rows.push({name:o.name,owner:o,geometry:o.geometry,parent:o.parent});});return rows});
+const before=snapshot();assert(!prepareOakPair({...roots,golden:null},pair,options).ok);assert.deepEqual(snapshot(),before);
+let changed=before.find(x=>x.name==='Golden_bough_bark').geometry.index;const idx=changed.getX(0);changed.setX(0,changed.getX(1));assert(!prepareOakPair(roots,pair,options).ok);changed.setX(0,idx);assert.deepEqual(snapshot(),before);
+pair.scene.position.x+=.2;assert(!prepareOakPair(roots,pair,options).ok);pair.scene.position.x-=.2;
+const plan=prepareOakPair(roots,pair,options);assert(plan.ok);assert.equal(plan.retired.reduce((a,b)=>a+b.triangles,0),26202);
+const removed=new Set(plan.retired.map(x=>x.name));const scene=new Group();plan.apply(scene);assert(scene.children.includes(pair.scene));assert.deepEqual(snapshot(),before.filter(x=>!removed.has(x.name)));
+assert.equal(await loadOakPair({loadAsync:async()=>{throw Error('missing')}},5),null);
+assert.equal(await loadOakPair({loadAsync:async()=>({scene:new Group()})},5),null);
+assert.equal(await loadOakPair({loadAsync:()=>new Promise(r=>setTimeout(()=>r({scene:new Group()}),30))},5),null);
+console.log('PASS 2550 authored tris, 26202 old tree-only faces retired, all remaining objects/geometry exact, wrong geometry/role/missing/late atomic rejection');

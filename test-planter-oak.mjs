@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {Group,Box3} from 'three';
+import {loadGeometry} from './test-gltf-loader.mjs';
+import {validatePlanterOak,loadPlanterOak,mountPlanterOak} from './planter-oak.js';
+const asset=await loadGeometry('public/models/d3d-planter-oak.glb');
+assert(validatePlanterOak(asset,{textures:false}));
+const leaves=[];asset.scene.traverse(o=>{if(o.isMesh&&o.material.name.includes('foliage'))leaves.push(o)});
+assert.equal(leaves.length,1);
+const original=leaves[0].material.alphaTest;leaves[0].material.alphaTest=.1;assert(!validatePlanterOak(asset,{textures:false}));leaves[0].material.alphaTest=original;
+asset.scene.position.x+=1;assert(!validatePlanterOak(asset,{textures:false}));asset.scene.position.x-=1;
+assert.equal(await loadPlanterOak({loadAsync:async()=>{throw Error('missing')}},10),null);
+assert.equal(await loadPlanterOak({loadAsync:async()=>({scene:new Group()})},10),null);
+assert.equal(await loadPlanterOak({loadAsync:()=>new Promise(r=>setTimeout(()=>r({scene:new Group()}),30))},5),null);
+const destination=new Group(),originalChild=new Group();destination.add(originalChild);mountPlanterOak(asset,destination);assert.equal(destination.children[0],originalChild);assert.equal(destination.children[1],asset.scene);
+const bounds=new Box3().setFromObject(asset.scene);console.log('PASS 1275 triangle authored tree, safe bounds, wrong role/placement/alpha/missing/deadline, additive only',bounds.min.toArray(),bounds.max.toArray());

@@ -19,7 +19,7 @@ export function setGuideLabel(walking,atTarget){const label=walking?'Stop guide'
 export function setDirectoryPhase(playing,plannedPosition,plannedTarget){
  const panel=$('#map');panel.dataset.phase=playing?'world':'entry';
  $('#map-player-label').textContent=playing?'You / heading':'Planned spawn / heading';
- $('#fast-route').hidden=!playing;
+ $('#fast-route').hidden=!playing;$('#map-begin').hidden=playing;
  panel.querySelector('.map-svg').setAttribute('aria-label',playing?'North-oriented campus map with your current position':'North-oriented campus map with planned arrival position, not live navigation');
  if(!playing){for(const marker of mapPlayers)marker.setAttribute('transform',`translate(${fmt(plannedPosition.x)} ${fmt(plannedPosition.z)}) rotate(0)`);for(const marker of mapTargets){marker.setAttribute('cx',fmt(plannedTarget.x));marker.setAttribute('cy',fmt(plannedTarget.z));}for(const path of mapRoutes)path.setAttribute('points','');$('#map-status').textContent='Planned start: Arrival court · Heading N. Live navigation begins after Begin rounds.';}
 }

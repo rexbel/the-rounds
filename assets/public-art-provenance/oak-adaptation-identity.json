@@ -1,0 +1,32 @@
+[
+  {
+    "role": "West",
+    "variant": "Small_oak_tree__002_LOD0",
+    "source_height": 5.412905693054199,
+    "uniform_scale": 1.6626929250861942,
+    "world_root": [
+      -5.7,
+      0.1,
+      7.2
+    ],
+    "yaw_degrees": 180,
+    "source_coord_digest_unchanged": "f4ecf3388f1014a2dfa8ed9b0c2667b19ff5d777b73b06c389ce69f563855e41",
+    "original_triangles": 1333,
+    "custom_normals": true
+  },
+  {
+    "role": "East",
+    "variant": "Small_oak_tree__001_LOD0",
+    "source_height": 5.662968158721924,
+    "uniform_scale": 1.5892725771622935,
+    "world_root": [
+      6.4,
+      0.1,
+      7.2
+    ],
+    "yaw_degrees": 0,
+    "source_coord_digest_unchanged": "20a06ada666effdaf0b164d13fb040f75521811163f60333f3daf088ed16c06d",
+    "original_triangles": 1217,
+    "custom_normals": true
+  }
+]
