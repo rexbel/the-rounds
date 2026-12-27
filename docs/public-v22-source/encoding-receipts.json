@@ -1,0 +1,28 @@
+{
+  "b1": {
+    "original": 15831844,
+    "encoded": 9370156,
+    "originalSha": "90ccc8316fcbb6e087688ff41fa78bb723a7418bac01830d41a862e91697295a",
+    "encodedSha": "06c6cae43d8545aab17f6e6bebf321c8946eb189cc13c9f619c518a70bfddb8a",
+    "gzOriginal": 6073272,
+    "gzEncoded": 4905892,
+    "compressed": 140,
+    "raw": 46,
+    "totalOld": 14592104,
+    "totalNew": 8108204,
+    "compared": 186
+  },
+  "roof": {
+    "original": 17047536,
+    "encoded": 11531444,
+    "originalSha": "a9fea684674b1c66e12f617b93c746ea236518de1c1cc84f5cb37d2d4a6ec40f",
+    "encodedSha": "2c454a16fc01069e85844db763a99c6e04fe4baae3a6ca607171eaa44a0b481f",
+    "gzOriginal": 7876209,
+    "gzEncoded": 7586454,
+    "compressed": 676,
+    "raw": 43,
+    "totalOld": 14423566,
+    "totalNew": 8800264,
+    "compared": 719
+  }
+}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {loadGeometry} from './test-gltf-loader.mjs';
+import {loadRooftop,validateRooftop,ROOFTOP_URL,ROOFTOP_MOBILE_URL,ROOFTOP_MESHOPT_URL,ROOFTOP_LOAD_TIMEOUT_MS} from './rooftop-level.js';
+const source='public'+ROOFTOP_URL, mobile='public'+ROOFTOP_MOBILE_URL;
+const parse=file=>{const raw=fs.readFileSync(file),len=raw.readUInt32LE(12),json=JSON.parse(raw.subarray(20,20+len));return {raw,json,bin:raw.subarray(28+len)}};
+const a=parse(source),b=parse(mobile);
+assert.equal(createHash('sha256').update(a.raw).digest('hex'),'06adecb884bb2bb7548e30d065a12bd74a0dbcd1957e5da7a2332f25255b5a2d');
+assert(b.raw.length<a.raw.length*.75);
+const imgs=new Set(a.json.images.map(i=>i.bufferView));
+const bytes=(g,i)=>{const v=g.json.bufferViews[i];return g.bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength)};
+for(let i=0;i<a.json.bufferViews.length;i++){const {byteOffset:ao,byteLength:al,...av}=a.json.bufferViews[i],{byteOffset:bo,byteLength:bl,...bv}=b.json.bufferViews[i];assert.deepEqual(av,bv);if(!imgs.has(i))assert(bytes(a,i).equals(bytes(b,i)),'geometry/accessor byte parity '+i)}
+const clean=j=>{const {bufferViews,buffers,...rest}=j;return rest};assert.deepEqual(clean(a.json),clean(b.json));
+const original=await loadGeometry(source),lite=await loadGeometry(mobile);assert.equal(validateRooftop(original).triangles,380141);assert.equal(validateRooftop(lite).triangles,380141);
+const slowTransferMs=1000*(a.raw.length/500000+8282398/500000);assert(slowTransferMs>15000);assert(ROOFTOP_LOAD_TIMEOUT_MS>slowTransferMs*1.5);
+const seen=[],progress=[];const loader={setMeshoptDecoder(){},loadAsync:async(url,onProgress)=>{seen.push(url);onProgress?.({loaded:10,total:20});await new Promise(r=>setTimeout(r,25));return url===ROOFTOP_MESHOPT_URL?lite:original}};
+assert.equal(await loadRooftop(loader,200,{mobile:true,onProgress:e=>progress.push(e.loaded)}),lite);assert.equal(await loadRooftop(loader,200),original);assert.deepEqual(seen,[ROOFTOP_MESHOPT_URL,ROOFTOP_URL]);assert.deepEqual(progress,[10]);
+assert.equal(await loadRooftop({setMeshoptDecoder(){},loadAsync:async url=>{if(url===ROOFTOP_MESHOPT_URL)throw Error('404 mobile');return original}},100,{mobile:true}),original);
+assert.equal(await loadRooftop({loadAsync:()=>new Promise(()=>{})},5),null);
+assert.equal(await loadRooftop({loadAsync:async()=>{throw Error('HTTP 404')}},50),null);
+console.log('PASS mobile texture LOD exact nonimage buffer parity, all scene metadata, 380141 triangles, slow connection budget, URL selection, progress, deadline and missing asset');
