@@ -1,0 +1,9 @@
+# Public V24 visual source excerpt
+
+This file extracts the path pulse, local halo builder and authored diagonal COLOR_0 interpolation/triangle clipping helpers from the approved public V24 source. It adds only the standalone Three.js import to the excerpt. See the [release rationale and native QA](../public-v24-path-visibility.md).
+
+Integrate the primitives with your own authorized tile and lens geometry, using cumulative distance per paired light and existing draw cadence. Certify that cloned vertex-color materials have their intended color attribute; preserve source corner values, triangle interpolation and joint/UV continuity on clipped slabs. Outside the known source domain the default here is the measured neutral median for this project, not a universal material choice. Do not automatically apply a white value to other assets without measuring. `bindWestPathPulse` is the local integration helper (intentionally not exported). `updateWestPathPulse` only updates existing draw data when a time bucket changes. The halo uses one mesh with vertex alpha and depth testing and must sit just above the respective paving, below the lens; adapt height to your own authored surface. Do not add a timer just for this visual.
+
+No hidden actor coordinates, asset inventory, model binaries or private application files are provided. This is a scoped source excerpt and reuse explanation, not a standalone full campus implementation. The original-art repo root is independently runnable.
+
+The independent synthetic math smoke test can be run with Node (and the repo’s installed Three.js dependency): `node test-visual-primitives.mjs` from this directory. It verifies periodic bounded pulse values, reduced-motion static gain, exact RGBA corners and triangle-diagonal continuity without models. It does not replace the 76 exact hosted-source tests or native visual acceptance.
