@@ -2,6 +2,20 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the reproducible original-art public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
+![Actual public V23 hospital arrival](docs/screenshots/v23-native-arrival.png)
+
+*Actual 1920 × 963 Mac Chrome gameplay canvas from exact public V23 source and public art, captured with an isolated QA-only PNG exporter. The HTML HUD is not part of the canvas. This is not a concept render.*
+
+| Library approach | Warm Study interior |
+| --- | --- |
+| ![Actual V23 library approach](docs/screenshots/v23-native-library-approach.png) | ![Actual V23 library interior](docs/screenshots/v23-native-library-interior.png) |
+
+![Actual V23 Garden Terrace](docs/screenshots/v23-native-garden-terrace.png)
+
+[Current V23 capture provenance and exact checksums](docs/public-v23-warm-study.md#native-captures).
+
+### Historical V19 campus captures
+
 ![Actual public V19 hospital arrival and illuminated campus](docs/screenshots/v19-native-arrival.png)
 
 *Actual 1920 × 963 native desktop gameplay canvas, captured through a QA-only exporter using the same deployed public V19 source and art. The HTML HUD is not part of the canvas. This is not a mockup.*
@@ -47,7 +61,7 @@ This archived original-art edition deliberately uses an original unbranded illum
 
 *Actual public source meshes in matched rear and side phases, rendered offline using Blender from skinned Three.js vertices. This is a model diagnostic, not native gameplay. The narrower V21 stance and shoe angle are visible; the temporal upper-body improvement is quantified in the release note.*
 
-V23 is the current verified [public hosted release](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), adding warm library materials, garden planting and a shorter feathered player shadow with no new asset downloads. All 71 regression invocations, independent security review and compact/desktop native gameplay checks passed. The owner confirmed improved mobile visuals in the equivalent review build. The native screenshots above remain historical (no supported V23 capture export). [Release rationale, metrics and verification](docs/public-v23-warm-study.md) · [Scoped exact source and tests](docs/public-v23-source/).
+V23 is the current verified [public hosted release](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), adding warm library materials, garden planting and a shorter feathered player shadow with no new asset downloads. All 71 regression invocations, independent security review and compact/desktop native gameplay checks passed. The owner confirmed improved mobile visuals in the equivalent review build. Current V23 native canvases are shown above; V19 and V21 images remain explicitly historical. [Release rationale, metrics and verification](docs/public-v23-warm-study.md) · [Scoped exact source and tests](docs/public-v23-source/).
 
 V22 is the preceding verified [public hosted release](https://the-rounds-portfolio.rexbelgarde.chatgpt.site), with lossless mobile room transport for the B1 basement and rooftop. [V22 performance rationale and reproduction](docs/public-v22-room-loading.md) · [Scoped loader, encoder and verification source](docs/public-v22-source/). Native compact Chrome physical room round trips and cinematic chapters 7/8 verified actual room geometry and selected compressed assets; desktop original model selection verified. V21 is the preceding public hosted release, distinct from the runnable original-art code at the repository root. It preserves all previous public artwork and metadata while refining clinician gait, upper-body continuity and garden wayfinding. The exact hosted source passed 68 release scripts and production build. Native Mac Chrome checks passed at 393 × 643 and 1920 × 963 (movement, turn, reverse, guided library entry). The owner accepted the equivalent private gait visually on a physical iPhone; this is not a measured iPhone frame-rate claim. [V21 release and tests](docs/public-v21-gait.md) · [Scoped exact source and motion test archive](docs/public-v21-source/).
 
