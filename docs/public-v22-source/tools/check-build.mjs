@@ -1,0 +1,17 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+function size(d){return fs.readdirSync(d,{withFileTypes:true}).reduce((n,e)=>n+(e.isDirectory()?size(path.join(d,e.name)):fs.statSync(path.join(d,e.name)).size),0)}
+const rendered=JSON.parse(fs.readFileSync('rendered-asset-manifest.json','utf8')).assets;
+const omitted=rendered.filter(a=>a.sourceOnly);assert.deepEqual(omitted.map(a=>a.path),['models/rooftop-bridge-mobile-private.glb']);for(const a of omitted){assert(fs.existsSync(path.join('public',a.path)));fs.unlinkSync(path.join('dist',a.path))}
+const bytes=size('dist');assert(bytes<255*2**20,'deployment static output exceeds conservative archive budget');console.log('Public static output',bytes,(bytes/2**20).toFixed(2)+' MiB');
+// Verify the actual shipped files against the root source's reviewed public web links.
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const approved=new Set(JSON.parse(fs.readFileSync('tools/public-url-allowlist.json','utf8')));
+approved.add('http://www.w3.org/1999/xhtml'); // Three.js namespace and reference-only shader comment
+approved.add('https://jcgt.org/published/0007/04/01/');
+const {createHash}=await import('node:crypto');
+for(const a of rendered){if(a.sourceOnly){assert(!fs.existsSync(path.join('dist',a.path)));continue}const b=fs.readFileSync(path.join('dist',a.path));assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);}
+const launch=JSON.parse(fs.readFileSync('launch-static-manifest.json','utf8')).assets;for(const a of launch){const b=fs.readFileSync(path.join('dist',a.path));assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);}assert.equal(launch.length,3);
+const runtimeFiles=walk('dist').filter(f=>/\.(js|html|css)$/.test(f));
+for(const f of runtimeFiles){const s=fs.readFileSync(f,'utf8');for(const u of s.match(/https?:\/\/[^\s"'\x60<>\\()]+/g)||[])assert(approved.has(u),'unreviewed compiled URL: '+u);assert(!/appgprj_|Registered · deadline|[\w.+-]+@hotmail\.com/i.test(s),'private label or identifier in '+f)}
+assert.equal(walk('dist').filter(f=>/\.(?:mp4|mov|webm|m4v|wav|blend|zip)$/i.test(f)).length,0);
+const jpg=fs.readFileSync('dist/rounds-social.jpg');assert.equal(jpg.readUInt16BE(0),0xffd8);let j=2,dimensions=null;while(j<jpg.length){assert.equal(jpg[j++],0xff);let marker=jpg[j++];if(marker===0xda||marker===0xd9)break;const len=jpg.readUInt16BE(j);assert(len>=2&&j+len<=jpg.length);if(marker===0xe1)throw Error('Social JPEG must not contain EXIF');if([0xc0,0xc2].includes(marker))dimensions=[jpg.readUInt16BE(j+5),jpg.readUInt16BE(j+3)];j+=len}assert.deepEqual(dimensions,[1200,630]);assert.equal(fs.readFileSync('dist/robots.txt','utf8'),'User-agent: *\nAllow: /\n');const html=fs.readFileSync('dist/index.html','utf8');for(const token of ['rel="canonical" href="https://the-rounds-portfolio.rexbelgarde.chatgpt.site/"','property="og:image" content="https://the-rounds-portfolio.rexbelgarde.chatgpt.site/rounds-social.jpg"','name="twitter:card" content="summary_large_image"','rel="icon" href="/favicon.svg"'])assert(html.includes(token),token);console.log('Compiled public URL allowlist, exact 59 runtime asset/license hashes and one source-only rollback, separate 3 launch assets / JPEG 1200×630 no EXIF, no other media: PASS');

@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {
+      "path": "favicon.svg",
+      "bytes": 283,
+      "sha256": "a8bb6d5bc21c7384d9dd06c64bd8dbc0d137883ac5b0e3c6a99c99890277a380"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 23,
+      "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+    },
+    {
+      "path": "rounds-social.jpg",
+      "bytes": 202253,
+      "sha256": "d2e41f719f946c289b7f6b2226ff3dac98e2bbf517c967f4c85ee0f6965bf26d"
+    }
+  ],
+  "sourceCaptureSHA256": "e5aca8f5ac1de6169b2575d131fab40b75c4fc7739d372a7ebd4e091ea529f4c",
+  "socialDimensions": [
+    1200,
+    630
+  ]
+}
