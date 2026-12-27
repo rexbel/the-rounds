@@ -1,0 +1,93 @@
+{
+  "release": "V18 public",
+  "verified_utc": "2026-12-26T23:52:09.244626Z",
+  "site": "https://the-rounds-portfolio.rexbelgarde.chatgpt.site",
+  "baseline_commit": "4a491cbf95ce7a7662739e0b2eb244b7839e4c94",
+  "hosted_source_commit": "f2cc55ac9e01fce0286c866f44488ea3cf3e2c07",
+  "static_files": 61,
+  "static_bytes": 266791695,
+  "asset_count": 57,
+  "asset_bytes": 255090618,
+  "asset_inventory": "rendered-asset-manifest.json",
+  "assets_equal_to_v17": true,
+  "static_cap_bytes": 267386880,
+  "headroom_bytes": 595185,
+  "built": {
+    "entry_html": {
+      "bytes": 20337,
+      "sha256": "b867f1731cf61780f33cc78d752ca081409d9c49491e0627ad6a5efb61920ca9"
+    },
+    "javascript": {
+      "name": "index-a2xenUhv.js",
+      "bytes": 3329714,
+      "sha256": "92ae54d4e1022950982074a5708ecd210e7221971ae4e79a4d0f611bb9b842ed"
+    },
+    "stylesheet": {
+      "name": "index-BOyA4TVF.css",
+      "bytes": 68628,
+      "sha256": "81ddd704ecad2c636a18641a1835d5cfc6f81172abb847ac974a9902c1d4bf28"
+    },
+    "rooftop_chunk": {
+      "name": "rooftop-ground-BqyWxbEQ.js",
+      "bytes": 8282398,
+      "sha256": "247bcb644d28cf58148dc1262c22200eb9ddbcd74ff95671a60f263cadee063d"
+    }
+  },
+  "final_source": {
+    "main_js_sha256": "7d5fad50cbe388aace115eec971430ed33684b1d8afa85d2fa45fa7ea97c72a4",
+    "package_json_sha256": "eabc80fad92e1b5dae4be601b95a3832b1ee4ef78e74c88e716a30eda683c291",
+    "unchanged_lock_sha256": "0f9e383be3e2a173dcaae90cfebc5084369a274bb84915444aea3ac14798afcd"
+  },
+  "archive_sources": {
+    "apply-hunter.py": {
+      "sha256": "b89ecd8db16762519876984cc8ddee2d7a2aa13ccfdcba44c9f0b6d932c3d097",
+      "git_blob": "c59922da9b4236e19036acf1c013ab161332c60b",
+      "kind": "label-normalized integration script"
+    },
+    "apply-journal.py": {
+      "sha256": "6ad5010514977fe1945a2987f6ae016ba763c320a13efe0e71c9eef9c6ba1a1e",
+      "git_blob": "a9fcd0be32a3305c8a68771f63e6ba657e032e21",
+      "kind": "label-normalized integration script"
+    },
+    "apply-phase1.py": {
+      "sha256": "6ac184e0dd428dc1d9f1f74e9935f7124791a3b64268faaa2d12dbf6bbca4d21",
+      "git_blob": "7527b9063fb45fad909563aa4a49652743574553",
+      "kind": "label-normalized integration script"
+    },
+    "test-shift-ui.mjs": {
+      "sha256": "940cda1e371dcf7663e91ced9fcd274491109e0e24e6c41b0e76c9c4199a58ad",
+      "git_blob": "4a2efd24a3d11f03fe13f1d58b28c030ca6d4d61",
+      "kind": "byte-exact final public source"
+    },
+    "test-shift-relay.mjs": {
+      "sha256": "bb84a8b1c809ba22208a7b5e5d533f023fb32c93876f5571e56fb572691f139a",
+      "git_blob": "e780717e1bb4ec608e1a8fcb961f232b1580a41b",
+      "kind": "byte-exact final public source"
+    },
+    "test-shift-reception-geometry.mjs": {
+      "sha256": "1d92524d980d4b23904693b53e07ddcd330d533c4e406f008da4bf4c59e39bbf",
+      "git_blob": "b6394f490167623e515cac5afb5b1e5e8bc77759",
+      "kind": "byte-exact final public source"
+    },
+    "test-shift-integration.mjs": {
+      "sha256": "0e382a411d471d170502762661d875dc62f6b8135e9b4ed54189581f88214f19",
+      "git_blob": "335796258d16611c83b96c7944207ae95bf0e40d",
+      "kind": "byte-exact final public source"
+    },
+    "shift.css": {
+      "sha256": "8dfed4e19aaa5b34339a0f32fedf91bacd6aed0c55866d73381246a512bb366a",
+      "git_blob": "d5a4ad03dcb7890dc2f5aa27993ecc3fef3bc4ca",
+      "kind": "byte-exact final public source"
+    },
+    "shift-ui.js": {
+      "sha256": "4af0420668d2c7e10f52da0b94ee3daf496cac1c3b4b78929c761767bb95818a",
+      "git_blob": "d052f54053c7f292dced598d8c35a206120681bb",
+      "kind": "byte-exact final public source"
+    },
+    "shift-relay.js": {
+      "sha256": "422ac12fb6d090372214aec2990ea582690acdad5d00946fd1573bec5685bf1f",
+      "git_blob": "7253ee60d4d37bcf44f5ecda85983421a49c1c8c",
+      "kind": "byte-exact final public source"
+    }
+  }
+}

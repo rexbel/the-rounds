@@ -1,5 +1,5 @@
 {
-  "description": "Latest deployed public V17 render and audio verification inventory. Opaque IDs omit asset paths; historical releases retain separate immutable inventories. This verification inventory does not grant redistribution rights.",
+  "description": "Current deployed public V18 render and audio verification inventory, byte-identical to V17. Opaque IDs omit asset paths; historical releases retain separate immutable inventories. This verification inventory does not grant redistribution rights.",
   "asset_count": 57,
   "total_bytes": 255090618,
   "assets": [
