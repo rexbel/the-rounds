@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {selectPreferred} from './bounded-startup.mjs';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let fallbackCalls=0,disposed=[];
+const fallback=async()=>{fallbackCalls++;return 'fallback'};
+const dispose=value=>disposed.push(value);
+assert.equal(await selectPreferred({preferred:async()=> 'preferred',fallback,dispose}), 'preferred'); assert.equal(fallbackCalls,0);
+assert.equal(await selectPreferred({preferred:async()=>{throw Error('HTTP error')},fallback,dispose}), 'fallback'); assert.equal(fallbackCalls,1);
+assert.equal(await selectPreferred({preferred:async()=> 'invalid',fallback,validate:()=>false,dispose}), 'fallback'); assert.deepEqual(disposed,['invalid']);
+assert.equal(await selectPreferred({preferred:async()=>{await wait(35);return 'late'},fallback,preferredMs:5,dispose}), 'fallback');await wait(45);assert.deepEqual(disposed,['invalid','late']);
+const controller=new AbortController(); const before=fallbackCalls;const p=selectPreferred({preferred:async()=>{await wait(35);return 'cancelled late'},fallback,signal:controller.signal,dispose}); await wait(1);controller.abort(); assert.equal(await p,null);await wait(45);assert.equal(fallbackCalls,before);assert.ok(disposed.includes('cancelled late'));
+assert.equal(await selectPreferred({preferred:async()=>null,fallback:async()=>{throw Error('unavailable')},dispose}),null);
+console.log('PASS six generic conditional load, validation, deadline, late disposal, cancellation and failure cases');
