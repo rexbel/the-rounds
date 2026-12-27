@@ -66,7 +66,17 @@ No fresh full public physical relay or all-four native cameo sequence was repeat
 
 ## Captures and limitations
 
-Actual public native screenshot observations are recorded above. The browser control interface did not yet provide a filesystem-exportable screenshot at final release; archived earlier images remain explicitly historical. No conceptual, reconstructed or private screenshot substitutes for a V19 native capture. No video files or restricted media are included in this archive.
+After the public release, a QA-only canvas exporter captured three actual native desktop gameplay scenes from the same deployed public V19 source and art. Each original 1920 × 963 PNG is the rendered WebGL canvas only (no HTML HUD), not a screenshot mockup or conceptual render. The exporter is a test-only capture aid, not a change to the deployed V19 runtime. Original PNGs contain only IHDR, IDAT and IEND chunks with no embedded metadata.
+
+| Actual V19 canvas | Dimensions | SHA-256 |
+| --- | --- | --- |
+| [Hospital arrival](screenshots/v19-native-arrival.png) | 1920 × 963 | `e5aca8f5ac1de6169b2575d131fab40b75c4fc7739d372a7ebd4e091ea529f4c` |
+| [Project Library approach](screenshots/v19-native-library-approach.png) | 1920 × 963 | `164c5a9c81c2092290dee60b9914667f6278837f452a104e3ef2fad46fa198fd` |
+| [Garden Terrace](screenshots/v19-native-garden-terrace.png) | 1920 × 963 | `acd17488b7abe72b3d28984543634f72a7f96e9e1f3100907697d002ec7fa0ab` |
+
+[Optional social launch card](screenshots/v19-social-launch-card.jpg), 1200 × 630, SHA-256 `d2e41f719f946c289b7f6b2226ff3dac98e2bbf517c967f4c85ee0f6965bf26d`, is a designed composition derived from the actual public arrival canvas with portfolio title and public professional identity. JPEG metadata is JFIF-only; no EXIF or hidden data. It is archived as an optional design/launch asset and is not represented as an already-live social preview or an unmodified gameplay screenshot.
+
+Older original-edition and artist-rendered images remain separately labeled historical; no private screenshot, video file or restricted media is included.
 
 Physical mobile observations from separate reference work are not independent physical-device qualification of this public release. Exact public native desktop/viewport evidence is distinguished above from reference measurements and untested cases.
 

@@ -2,9 +2,17 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the reproducible original-art public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
-![Actual archived original-edition desktop campus and clinician](docs/screenshots/phase-public-mobile-campus-desktop.png)
+![Actual public V19 hospital arrival and illuminated campus](docs/screenshots/v19-native-arrival.png)
 
-*Actual archived original-edition 1440 × 810 native WebGL campus canvas. The navigation HTML is not included in this capture. [Historical desktop campus capture](docs/screenshots/phase-public-experience-campus.png).*
+*Actual 1920 × 963 native desktop gameplay canvas, captured through a QA-only exporter using the same deployed public V19 source and art. The HTML HUD is not part of the canvas. This is not a mockup.*
+
+| Project Library approach | Garden Terrace |
+| --- | --- |
+| ![Actual V19 library exterior approach](docs/screenshots/v19-native-library-approach.png) | ![Actual V19 Garden Terrace](docs/screenshots/v19-native-garden-terrace.png) |
+
+*Both actual 1920 × 963 native V19 gameplay canvases. [Capture provenance and exact checksums](docs/public-v19-campus-release.md#captures-and-limitations). [Optional 1200 × 630 social launch card](docs/screenshots/v19-social-launch-card.jpg), designed from the actual arrival canvas; not a claim that this card is currently live in link previews.*
+
+[Historical original-edition 1440 × 810 campus canvas](docs/screenshots/phase-public-mobile-campus-desktop.png) · [Earlier historical desktop campus capture](docs/screenshots/phase-public-experience-campus.png).
 
 [Run locally](#run-it) · [Explore the campus](#explore-the-campus) · [How it works](#how-it-works) · [Verification](#verification-and-reproduction) · [Knowledge archive](#knowledge-archive)
 
@@ -39,7 +47,7 @@ V19 is the current verified [public hosted release](https://the-rounds-portfolio
 
 The [57-entry current opaque art/audio inventory](docs/rendered-asset-manifest.json) totals 239,164,374 bytes, versus [V18's 57-entry inventory](docs/public-v18-asset-digests.json) at 255,090,618 bytes. Five byte-preserving logical-view/image repacks and removal of an unreachable scenery asset recovered capacity before adding the original West Wing library. The complete public static output is 251,012,564 bytes (239.38 MiB), leaving 16,374,316 bytes beneath the conservative 255 MiB cap. [Repack reconciliation and digests](docs/public-v19-repack-digests.json). Previous [V18 Phase 1 validation](docs/public-v18-phase1.md), [V17 digests](docs/public-v17-asset-digests.json), [V15 digests](docs/public-v15-asset-digests.json), [V14 digests](docs/public-v14-asset-digests.json), [V8 digests](docs/public-v8-asset-digests.json) and [V3 digests](docs/public-v3-asset-digests.json) remain archived. These are static artifact bytes, not measured handset memory or a total startup-time claim.
 
-Native Mac desktop/compact viewport checks, actual library project interactions, B1/roof return, direct synthetic evidence receipts, tour fallback and public-only links are documented in the V19 release note. The public edition was independently verified anonymously; actual physical public iPhone, an exact earlier stationary camera replay and all four fresh physical cameo discoveries were not repeated for V19. Historical canvas and artist images below remain labeled as those earlier editions. The complete hosted source and other rendered assets are intentionally not redistributed; the snapshots and original display asset are development references, not the complete hosted build.
+Native Mac desktop/compact viewport checks, actual library project interactions, B1/roof return, direct synthetic evidence receipts, tour fallback and public-only links are documented in the V19 release note. The public edition was independently verified anonymously; actual physical public iPhone, an exact earlier stationary camera replay and all four fresh physical cameo discoveries were not repeated for V19. The three current V19 native gameplay canvases above are separate from the clearly labeled historical canvas and artist images below. The complete hosted source and other rendered assets are intentionally not redistributed; the snapshots and original display asset are development references, not the complete hosted build.
 
 ## Why
 
