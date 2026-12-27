@@ -74,7 +74,7 @@ After the public release, a QA-only canvas exporter captured three actual native
 | [Project Library approach](screenshots/v19-native-library-approach.png) | 1920 × 963 | `164c5a9c81c2092290dee60b9914667f6278837f452a104e3ef2fad46fa198fd` |
 | [Garden Terrace](screenshots/v19-native-garden-terrace.png) | 1920 × 963 | `acd17488b7abe72b3d28984543634f72a7f96e9e1f3100907697d002ec7fa0ab` |
 
-[Optional social launch card](screenshots/v19-social-launch-card.jpg), 1200 × 630, SHA-256 `d2e41f719f946c289b7f6b2226ff3dac98e2bbf517c967f4c85ee0f6965bf26d`, is a designed composition derived from the actual public arrival canvas with portfolio title and public professional identity. JPEG metadata is JFIF-only; no EXIF or hidden data. It is archived as an optional design/launch asset and is not represented as an already-live social preview or an unmodified gameplay screenshot.
+[Social launch card](screenshots/v19-social-launch-card.jpg), 1200 × 630, SHA-256 `d2e41f719f946c289b7f6b2226ff3dac98e2bbf517c967f4c85ee0f6965bf26d`, is a designed composition derived from the actual public arrival canvas with portfolio title and public professional identity. JPEG metadata is JFIF-only; no EXIF or hidden data. It is a designed launch asset, not an unmodified gameplay screenshot. The subsequent [public V20 launch metadata release](public-v20-launch.md) now serves this exact JPEG as its Open Graph/Twitter image; share platforms may cache prior previews.
 
 Older original-edition and artist-rendered images remain separately labeled historical; no private screenshot, video file or restricted media is included.
 
