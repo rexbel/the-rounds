@@ -1,0 +1,7 @@
+# Public V21 scoped source snapshot
+
+These are exact selected public source files reproduced from the deployed public source commit, not a standalone copy of the complete hosted site. Motion data is an adaptation of Open Motion Project / ACCAD at The Ohio State University under CC BY 3.0, documented in [the release narrative](../public-v21-gait.md). The original donor BVH and rendered third-party asset files are not redistributed here.
+
+The existing public repository root is an independently runnable earlier original-art edition. To repeat the exact gait gates requires the corresponding authorized V20/V21 model variants (desktop/mobile Rocketbox and the three hospital GLBs), matching dependencies and complete public host source. The tests and source here are reference implementations; do not treat omitted assets or a fallback mesh as a passing exact-model test.
+
+Operator integration details: the public main.js only adds `retiredWayfinding:gardenTerrace.retiredWayfinding` to the local `qaGardenTerrace` JSON diagnostic. Settings credits the two source URLs in the release note with no-referrer-safe external anchors, and the URL allowlist adds only those two URLs. The source package test command adds the captured walk, rear gait and upper continuity actual geometry gates on desktop/mobile, and the garden stripe positive/rollback tests. V20 public-only content and launch metadata are unchanged. The full main.js is intentionally not archived to avoid exposing hidden in-world route details unnecessarily.
