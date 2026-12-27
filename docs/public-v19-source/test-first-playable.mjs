@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createFirstPlayableGate,canStartBackground} from './first-playable.js';
+let n=0;const g=createFirstPlayableGate(()=>n);
+assert(!g.playable&&!g.pending);n=1200;g.ready();n=1800;assert(g.begin());assert(!g.begin());assert(g.pending&&!g.playable);assert(g.consumePaintBarrier());assert(!g.consumePaintBarrier());assert(!g.present());n=1850;g.submit();n=2000;g.submitted();assert(!g.playable);n=2020;assert(g.present());assert(g.playable&&!g.pending);assert(!g.present());n=2200;g.guide();assert.deepEqual(g.snapshot(),{readyAt:1200,clickAt:1800,submitAt:1850,submittedAt:2000,presentedAt:2020,guideAt:2200,failed:false,clickToPresentedMs:220,readyToPresentedMs:820});
+const failed=createFirstPlayableGate(()=>n);failed.ready();failed.begin();failed.submit();failed.submitted();failed.fail();assert(!failed.present()&&!failed.pending&&!failed.playable);
+const base={playable:true,elapsed:1200,hidden:false,floor:false,roomLoading:false,modal:false,active:false,idleFor:350,waited:400};
+assert(canStartBackground(base));for(const p of [{playable:false},{elapsed:1199},{hidden:true},{floor:true},{roomLoading:true},{modal:true},{active:true},{idleFor:349}])assert(!canStartBackground({...base,...p}));
+assert(canStartBackground({...base,active:true,waited:4000}));assert(!canStartBackground({...base,roomLoading:true,active:true,waited:10000}));
+const source=fs.readFileSync('main.js','utf8');assert(source.includes('firstPlayable.submitted();if(beforePresent)requestAnimationFrame'));assert(source.includes('if(!firstPlayable.present())return'));assert(source.includes('mobileBackgroundController?.abort();pauseShift'));assert(source.includes('signal:controller.signal'));assert(source.includes('postBeginJobs.splice(0)'));for(const key of ['loadEntranceWindowTrim','loadPlanterOak','loadTardis'])assert(source.includes('postBeginJobs.push({load:loader=>'+key));assert(source.includes('if(mobileAssets){postBeginJobs.push'));
+console.log('PASS actual first-frame gate timing, failure, one presented frame, bounded idle and room-priority background admission, mobile source integration');
+
+assert(source.includes('FIRST_FRAME_TIMEOUT=20000'));
+assert(source.includes('if(mobileBeginTransition||liftTrip.active||modal'));
+assert(source.includes("$('#loading').inert=mobileBeginTransition||modal"));
+assert(source.includes('firstPlayable.fail();mobileBeginTransition=false;clearTimeout(beginWatchdog)'));
+assert(source.includes('pendingEntryGuide=id;return'));
+assert(source.includes('pendingEntryGuide=null;if(planned)'));
+assert(source.includes('pauseBeginDeadline();mobileBackgroundController?.abort()'));
+assert(source.includes('timer=setTimeout(()=>r(false),8000)'));
+assert(source.includes('attempt<3&&await waitMobileBackground()'));
+assert(source.includes('backgroundLaneStopped=true;controller.abort()'));
+console.log('PASS transition keyboard/pointer/fallback ownership, bounded visible watchdog and stale optional drain/attempt source guards');

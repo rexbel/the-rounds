@@ -1,7 +1,7 @@
 {
-  "description": "Current deployed public V18 render and audio verification inventory, byte-identical to V17. Opaque IDs omit asset paths; historical releases retain separate immutable inventories. This verification inventory does not grant redistribution rights.",
+  "description": "Verified deployed public V19 rendered-art/audio inventory. Opaque IDs omit hosted asset paths and do not grant redistribution rights.",
   "asset_count": 57,
-  "total_bytes": 255090618,
+  "total_bytes": 239164374,
   "assets": [
     {
       "id": "render-06adecb884bb2bb7548e",
@@ -24,14 +24,14 @@
       "sha256": "15ff092b70203dad10e013d440929541a3679370246831632544011bfe2a6e9e"
     },
     {
-      "id": "render-1a1fe77a01a351b46e71",
-      "bytes": 2286364,
-      "sha256": "1a1fe77a01a351b46e71b38caaeaf2bbb73950b6f23c884f3f72cf792d17eede"
+      "id": "render-1733e0ded21db952e8e1",
+      "bytes": 13377280,
+      "sha256": "1733e0ded21db952e8e1597288542e9d7e4611e2b385376d58c76f60f73f8772"
     },
     {
-      "id": "render-28e3083329f205d9c668",
-      "bytes": 15347936,
-      "sha256": "28e3083329f205d9c66820eba13c9995c63a9b5b12cf3793cb8292a46b4df8e1"
+      "id": "render-2a68e9c3a0dfe44d5fa5",
+      "bytes": 14449192,
+      "sha256": "2a68e9c3a0dfe44d5fa58da4470294b57d01abb464fa129b56f81fae54282836"
     },
     {
       "id": "render-2dab13f8f2983ed9a33d",
@@ -57,6 +57,11 @@
       "id": "render-4c399f95a936cb31dcc8",
       "bytes": 515664,
       "sha256": "4c399f95a936cb31dcc876bd55bc6e13e10a11067250302f8ccd4d461060652d"
+    },
+    {
+      "id": "render-555016c07f2f8da3c5e2",
+      "bytes": 2375816,
+      "sha256": "555016c07f2f8da3c5e2cef6e3410f6bc0b8bd2c6dac5992054242537296a9f6"
     },
     {
       "id": "render-5849f5c3fc1f06c31047",
@@ -94,11 +99,6 @@
       "sha256": "65626bb83e473ab405584e1f8d91903535bdb118aea237e6cffb9067b473fdde"
     },
     {
-      "id": "render-705f3f4d093457419ae8",
-      "bytes": 15435408,
-      "sha256": "705f3f4d093457419ae8bf34da34052f576fbc1ac8f697680c63787ea9b0af8d"
-    },
-    {
       "id": "render-7679591713561f54fa7b",
       "bytes": 1097708,
       "sha256": "7679591713561f54fa7bd6ed7112643250ae1394dad44565a59aa6849db5fac4"
@@ -127,6 +127,11 @@
       "id": "render-81d08ca378faeaca6cc8",
       "bytes": 1567088,
       "sha256": "81d08ca378faeaca6cc812c2035c87de2eaba6fc3f2236bc3b0077f549554c12"
+    },
+    {
+      "id": "render-82aa8dd457cf2758d397",
+      "bytes": 1684196,
+      "sha256": "82aa8dd457cf2758d3978d7ec18365d800866a5fb9908f7ac39ebab1cef3ea11"
     },
     {
       "id": "render-833c372a3cf745c3a1d0",
@@ -174,6 +179,11 @@
       "sha256": "a26d2e8ee411d2dee2dd68f36874bd3b465cce5e213192788e908129e6c04ee3"
     },
     {
+      "id": "render-a299b6cc0af6475413d8",
+      "bytes": 2054644,
+      "sha256": "a299b6cc0af6475413d8573c36713f109881fa3b50899d4b6ce5615e43bce983"
+    },
+    {
       "id": "render-a9fea684674b1c66e12f",
       "bytes": 17047536,
       "sha256": "a9fea684674b1c66e12f617b93c746ea236518de1c1cc84f5cb37d2d4a6ec40f"
@@ -209,11 +219,6 @@
       "sha256": "b506dda683fb7786e75417b8a83e2b2c80b802c455a448fd652be5eb18437b80"
     },
     {
-      "id": "render-c02f99699b33234ad747",
-      "bytes": 14276788,
-      "sha256": "c02f99699b33234ad747582dbe5634b577d36941ff325ec56d6f8a4995977c3a"
-    },
-    {
       "id": "render-c7557af2559132b2d8eb",
       "bytes": 458468,
       "sha256": "c7557af2559132b2d8eb07cbca2c0cca087b0fa15b0ae36b568051cbcec29dae"
@@ -232,6 +237,11 @@
       "id": "render-d11159a3f8c01372eda7",
       "bytes": 2698528,
       "sha256": "d11159a3f8c01372eda75c342cf4338be0fc5530716077c923fff6dadb36fffb"
+    },
+    {
+      "id": "render-d4d686b8e4481315ade2",
+      "bytes": 14535144,
+      "sha256": "d4d686b8e4481315ade2db71a0439777dfcb31c9068815c514b7a972a22554b7"
     },
     {
       "id": "render-e0d2f7158714363da430",
@@ -257,16 +267,6 @@
       "id": "render-eea2b6abb07f5f681705",
       "bytes": 1229684,
       "sha256": "eea2b6abb07f5f6817054c246b901f11da2947bd8f41a5dc82ebcf8728a3d133"
-    },
-    {
-      "id": "render-eee9908aa9b534530493",
-      "bytes": 14078052,
-      "sha256": "eee9908aa9b53453049367d2d9a1d752ee0ad20ce4781d398f64e35bbf7f6557"
-    },
-    {
-      "id": "render-f028f10ed72b2cfb8607",
-      "bytes": 2977968,
-      "sha256": "f028f10ed72b2cfb8607395d70440728b0cf7a4ca60f10f58ca7fc83868076d0"
     },
     {
       "id": "render-f2245b1f7d3335bb9e56",
