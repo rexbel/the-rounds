@@ -1,0 +1,332 @@
+{
+  "description": "Exact public V19 release source subset and original adapted West Wing display model. No source edits to included files; not a complete hosted source tree. Matching authorized hosted source and assets are required for complete runtime reproduction.",
+  "public_predecessor": "f2cc55ac9e01fce0286c866f44488ea3cf3e2c07",
+  "source_overlay_sha256": "486cd2810eb72c8aa51c7207ff3a27a7b0e5506d3a4e9740819abfaac40ac421",
+  "included_source_files": 62,
+  "included_original_glb_files": 1,
+  "omitted_source_overlay_entries": 18,
+  "omissions": [
+    "Integrated main source and selected actor/location-sensitive motion/navigation fixtures; preserve in corresponding authorized hosted source, do not infer hidden discovery placement from archive.",
+    "Path-bearing asset inventory/repack rows and overlay instructions replaced by opaque verification summaries.",
+    "Runtime security/URL guards with negative patterns retained in authorized hosted source only.",
+    "Additional authoring-only fixture and protected donor/art/audio/video artifacts not distributed."
+  ],
+  "files": [
+    {
+      "path": "actor-envelope-data.js",
+      "bytes": 37483,
+      "sha256": "e175335948f6c1326e0604cba060f7b53f110468b7afc3b18110fe0d4c79b2b1"
+    },
+    {
+      "path": "actor-render-cull.js",
+      "bytes": 7053,
+      "sha256": "5984b84680976444477b895d400cc639aa866ec18e646d828b7e4ab6e686ca7c"
+    },
+    {
+      "path": "camera-rig.js",
+      "bytes": 5514,
+      "sha256": "7cc1b3674bee530aac60514c98b977b8e4e5b5c7b0ed50634fe69e845662c180"
+    },
+    {
+      "path": "camera-visibility.js",
+      "bytes": 6979,
+      "sha256": "aaa0a11bef4b5ed3da97522c8ce5ae83f0e920bd633b82410d3bf4ba40fc8d03"
+    },
+    {
+      "path": "campus-map.js",
+      "bytes": 13051,
+      "sha256": "d25c406cc8ef7fb8720778d8a6f2052a3d418f4d13255b86be2ead1a32367f24"
+    },
+    {
+      "path": "campus-project-routes.js",
+      "bytes": 4335,
+      "sha256": "58acafee9657866471dfdfa99aff800a8d984db8baa87d0b725a1ab97af6a64c"
+    },
+    {
+      "path": "campus-project-ui.js",
+      "bytes": 5408,
+      "sha256": "7b8cb06bd2f9e085c63beac3a8e1a532ae7316689c797acd424597c3e7c9da3a"
+    },
+    {
+      "path": "campus-projects.js",
+      "bytes": 11709,
+      "sha256": "f60d9bcdc7248aa20a0c66e15ee6ebd410245a2e3193f118b37fb8f961b28c39"
+    },
+    {
+      "path": "cinematic-tour.js",
+      "bytes": 6396,
+      "sha256": "2e98f0d98b35d95b1c2121e0217ea49e7ca9e416880475375981f73bd9828b05"
+    },
+    {
+      "path": "control-navigation.js",
+      "bytes": 7834,
+      "sha256": "f2bcf36536f9319ed374543e8d3932b664a3a34818dd6206ffa379922fec61df"
+    },
+    {
+      "path": "crowd-mystery.js",
+      "bytes": 2776,
+      "sha256": "9a6ebfe1baa3587b1f4b00826e5253c9fafa6efd0caf488765acda6d63083825"
+    },
+    {
+      "path": "entry-experience.js",
+      "bytes": 11473,
+      "sha256": "958eab2b93d82f2623dcf0da600887ed2fe47072521ceee2238e2d01533cc043"
+    },
+    {
+      "path": "explore-games.js",
+      "bytes": 9351,
+      "sha256": "d8ff01c71dcf9f3ab607094e1d4992e91dcd68ec082f919ff4aa51111b91b4a6"
+    },
+    {
+      "path": "first-playable.js",
+      "bytes": 1488,
+      "sha256": "8ac0542d9bf8cc634d037175b62017ec67fd724d2b70a8be6b0377122b14c606"
+    },
+    {
+      "path": "garden-terrace.js",
+      "bytes": 9954,
+      "sha256": "630e8c94022bd1766144dbb285d7a094ab26c0be8a3795c2780209aec1cdbe64"
+    },
+    {
+      "path": "guide-route.js",
+      "bytes": 2266,
+      "sha256": "5072a7717906d654940c80c3452dfc7b7f01d6bd40510a9fd37589e876bf6766"
+    },
+    {
+      "path": "handoff-detective.js",
+      "bytes": 4121,
+      "sha256": "aa38b11d1179576f4808dcac2440f61169b1e7aa2132d12e915aefb3a8aef07a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 19675,
+      "sha256": "ec5237acb433cc9ceb7d3cc6886fa8bfb20bbb7449609ccaf8fca5a256a42fea"
+    },
+    {
+      "path": "lookdev.js",
+      "bytes": 25979,
+      "sha256": "8e27fd33a323c272cc1a5a9da367b0a520a0553918d390cc5394a91385f1bc39"
+    },
+    {
+      "path": "mobile-render-pacing.js",
+      "bytes": 920,
+      "sha256": "5e14e0400be30b0ec9e8aede2d93a49d4fb9dbd9a1ce1118ca1b1d42b44b0cdd"
+    },
+    {
+      "path": "npc-behavior.js",
+      "bytes": 8820,
+      "sha256": "2b86f76ed696884d72ce197e798b8292f99bac6e71dcaf00094e90642ce33766"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2540,
+      "sha256": "732d8449ed4e244b4f9bb31b9cc1c612cbb71fcf564007eb3d7f7442662c1c09"
+    },
+    {
+      "path": "phase2-boards.js",
+      "bytes": 14463,
+      "sha256": "81d468b34a4a4fef46edfe1e57c96ae121e25584ae431fb92a9d5afc50cd4ced"
+    },
+    {
+      "path": "phase2.css",
+      "bytes": 14849,
+      "sha256": "d8420bdb7d449e502aa087be54a6f0f3e3e3bd348941feb44dd57bf9a3c7a05a"
+    },
+    {
+      "path": "project-actions.js",
+      "bytes": 3760,
+      "sha256": "8d826e956eb2dfe198029854afb5de631d5bd6dab8b385cb9874bbe6091b86bd"
+    },
+    {
+      "path": "public/models/project-library-wing.glb",
+      "bytes": 2054644,
+      "sha256": "a299b6cc0af6475413d8573c36713f109881fa3b50899d4b6ce5615e43bce983"
+    },
+    {
+      "path": "quick-tour.css",
+      "bytes": 4021,
+      "sha256": "1cce512d325043fc854f97f60620b3874c5824242c8ccc07d0268fd3ce8bea7b"
+    },
+    {
+      "path": "quick-tour.js",
+      "bytes": 5848,
+      "sha256": "3d90114102f217f02abf95773cb94c42df3965b14e5204860bf0ae27613fe5d8"
+    },
+    {
+      "path": "render-profile-qa.js",
+      "bytes": 3830,
+      "sha256": "69ca91bee479e7749ce8290e713b26291de96e2e20eebd30740d2b67f66ae53b"
+    },
+    {
+      "path": "scenery-placement.js",
+      "bytes": 3788,
+      "sha256": "d8d58dc6ce848569342fa4e23676e0dc6f086fb670d05b7ae1124512e020df15"
+    },
+    {
+      "path": "style.css",
+      "bytes": 60947,
+      "sha256": "b7946ee0c391e6e1da8a1fc89708f55b773ae94c11f17948946c78d0972f5959"
+    },
+    {
+      "path": "test-asset-repack.mjs",
+      "bytes": 2134,
+      "sha256": "e6f419da65a7f7cff60b85b6257ae3e55a504c2a065bdcc7bbfed53843364249"
+    },
+    {
+      "path": "test-cameo-patrol.mjs",
+      "bytes": 3893,
+      "sha256": "c1e00821635d46c9cfc5aad51bc8c4a11444b0bb0905af3af621e6160936da39"
+    },
+    {
+      "path": "test-camera-visibility.mjs",
+      "bytes": 6651,
+      "sha256": "6f53080aa4389429e46c271aadd0a43c56019fe7ef31d6d9cf5df672b157687e"
+    },
+    {
+      "path": "test-camera.mjs",
+      "bytes": 2845,
+      "sha256": "106c1b7a06c1cb407e1cabb61ecb21c28466871f06930d013d66e6c011d334e3"
+    },
+    {
+      "path": "test-cinematic-tour.mjs",
+      "bytes": 4120,
+      "sha256": "f35726fed5613008772185aef4cc0508bd143085421751637f8bd56edc5bc0c6"
+    },
+    {
+      "path": "test-door-motion.mjs",
+      "bytes": 3030,
+      "sha256": "817477dc8c216ef11992a0475bb3bb122fca275dd551b64a6613e326938f3b85"
+    },
+    {
+      "path": "test-explore-games.mjs",
+      "bytes": 2671,
+      "sha256": "80d645425bc539fcd20ca585f104acd5181e862010d63c110653603a430335a2"
+    },
+    {
+      "path": "test-first-playable.mjs",
+      "bytes": 3023,
+      "sha256": "952fd5e56552d289608f8d6b77f13aa1d6639495c19637b4078e23a57d3a2760"
+    },
+    {
+      "path": "test-garden-terrace.mjs",
+      "bytes": 8662,
+      "sha256": "b66d74d5803a583a1e4cebafce37c10e998dfc34055820c1b6d39997fb0ce5f2"
+    },
+    {
+      "path": "test-geometry.mjs",
+      "bytes": 1836,
+      "sha256": "f0bfb7f99ce6a3af7943e9fe0bda5e419aed3e31ae3bb26b6bfc1002c9c9941a"
+    },
+    {
+      "path": "test-guided-motion.mjs",
+      "bytes": 2660,
+      "sha256": "eca7bc565fae5b8a96848e38d6debe0e7bd1a82aea30f9c52929dd42cbed9372"
+    },
+    {
+      "path": "test-k1-directory.mjs",
+      "bytes": 3378,
+      "sha256": "32ddbd816a4c14b95014f071cfde8fc3ba00f05cda90f944c0fa43d590c644bc"
+    },
+    {
+      "path": "test-k1-pointer.mjs",
+      "bytes": 3953,
+      "sha256": "d0d258afd2043e398f0e411f7df25bbae6752ecacd21f741503e62b2446cc6e5"
+    },
+    {
+      "path": "test-locomotion.mjs",
+      "bytes": 18714,
+      "sha256": "10724f4c9b2133c3ce0dd6f2991eea0b67585bfa29a454739c860b311f494c42"
+    },
+    {
+      "path": "test-mobile-high-safety.mjs",
+      "bytes": 2763,
+      "sha256": "6409e87fce622a3f976a7c605d62f194c016f9bf6c8c29d1a37bec3fb6f025c0"
+    },
+    {
+      "path": "test-mobile-render-pacing.mjs",
+      "bytes": 931,
+      "sha256": "5179129e00bf32f8f5b0dd1e0dfdcb0ba747eb517a8052a817c88b8fb9221194"
+    },
+    {
+      "path": "test-npc-behavior.mjs",
+      "bytes": 8102,
+      "sha256": "fbfdd6346f37d261a7603dbea28b1d51573a0b2dcf4a6b52070c3bc606f3f1a3"
+    },
+    {
+      "path": "test-phase2-boards.mjs",
+      "bytes": 10489,
+      "sha256": "2bf1962d93712bd65408a2b2add827ba8d9867814450ddad661397062345b18a"
+    },
+    {
+      "path": "test-phase2-integration.mjs",
+      "bytes": 4610,
+      "sha256": "1b55a1dce978e0cc39d158d51063cbb2be31468fcf8381a832bbd95e29a9de77"
+    },
+    {
+      "path": "test-physics.mjs",
+      "bytes": 1478,
+      "sha256": "7a4566135d76953b75b84af5fb15ba35b708a31bd50941d32a4cea63096b3d74"
+    },
+    {
+      "path": "test-player-motion.mjs",
+      "bytes": 700,
+      "sha256": "8ed63bddf2e3ca772198cf5c9628b898321422518deafffe56753edd2659e4e4"
+    },
+    {
+      "path": "test-project-actions.mjs",
+      "bytes": 4955,
+      "sha256": "a158710b94f52f2caccaf60f3f024fc5f8abb9de75f3a4d3ff2ba71143736e46"
+    },
+    {
+      "path": "test-quick-tour.mjs",
+      "bytes": 5325,
+      "sha256": "b64527e090d5490f5d64a71c4c02bb5e0b05db511d2bf3ce861ade792f730aa3"
+    },
+    {
+      "path": "test-rooftop-ground.mjs",
+      "bytes": 2483,
+      "sha256": "c0b5de8e031514e8c0aa5723e5bedec74051478207bd833414a1194776a862ec"
+    },
+    {
+      "path": "test-rooftop-loading.mjs",
+      "bytes": 2584,
+      "sha256": "febdfac84afe8a03c41400a357f8ec34d6430057fe223d31e12ea5ab56b45ee0"
+    },
+    {
+      "path": "test-shift-integration.mjs",
+      "bytes": 9228,
+      "sha256": "46cf550853f542b483966627cf511b2b4907739d318a17ed051ac4358ae6fe68"
+    },
+    {
+      "path": "test-station-npc.mjs",
+      "bytes": 8818,
+      "sha256": "7443c11a1af978536ce61d2e403224cd15f3b522a726c4fafd3628cc99c68588"
+    },
+    {
+      "path": "test-west-spawn.mjs",
+      "bytes": 10955,
+      "sha256": "e103e603a3af8966dfe21fed50e045d9f008623979084723fc98dd6da12a9660"
+    },
+    {
+      "path": "test-west-wing.mjs",
+      "bytes": 15811,
+      "sha256": "a4d1881e1d10425548e169b7f5d3818fa3ccc37f5edd2e49c4f430959edb48a5"
+    },
+    {
+      "path": "west-spawn-layout.js",
+      "bytes": 7207,
+      "sha256": "78b780552492f15c0b4958627b4dd8e722eb974a8315cee6c85f5604b1176e85"
+    },
+    {
+      "path": "west-wing-art.js",
+      "bytes": 14868,
+      "sha256": "d943287567d01aa4f3f5b50f09407164b602b6237389f98dbc41301fa2c02b8c"
+    },
+    {
+      "path": "west-wing.js",
+      "bytes": 27367,
+      "sha256": "b3f2f5a0bbeb162bd27df2e15e8f37a5465665930a9ec2d260adc58807bd35f9"
+    }
+  ],
+  "public_release": "e9ed77d464fc755dcc8b03b99bd8545efdbf56bb"
+}

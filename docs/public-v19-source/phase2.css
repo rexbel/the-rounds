@@ -1,0 +1,115 @@
+/* Phase 2 optional game skins. Existing panel owns the single scrollbar. */
+:is(#case,#project-demo) .phase2-board{
+ --p2-bg:#091c26;--p2-surface:#173744;--p2-border:#587d86;--p2-gold:#e9c58a;--p2-text:#f8f1e3;--p2-muted:#c8d7d8;--p2-sea:#8ce0d0;--p2-paper:#eee0be;--p2-ink:#203934;
+ box-sizing:border-box;display:grid;align-content:start;gap:12px;width:100%;max-width:100%;min-width:0;padding:12px;margin-block:12px;background:var(--p2-bg);border:1px solid var(--p2-border);border-radius:11px;color:var(--p2-text);font:400 .91rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;scroll-margin-top:64px
+}
+:is(#case,#project-demo) .phase2-board *,:is(#case,#project-demo) .phase2-board *::before,:is(#case,#project-demo) .phase2-board *::after{box-sizing:border-box;min-width:0}
+:is(#case,#project-demo) .phase2-board [hidden]{display:none!important}
+:is(#case,#project-demo) .phase2-board :is(p,blockquote,ul,ol,dl,h2,h3,h4){margin:0;color:inherit}
+:is(#case,#project-demo) .phase2-board h3{font:400 clamp(1.45rem,5.25vw,2rem)/1.12 Georgia,serif;letter-spacing:-.025em;color:var(--p2-text)}
+:is(#case,#project-demo) .phase2-board h4{font-weight:700;font-size:1rem;color:inherit}
+:is(#case,#project-demo) .phase2-board .phase2-kicker{font-size:.69rem;line-height:1.35;letter-spacing:.095em;font-weight:750;color:var(--p2-gold);text-transform:uppercase}
+:is(#case,#project-demo) .phase2-board .phase2-source-note{font-size:.72rem;color:var(--p2-muted);line-height:1.45;border-top:1px solid #54737b;padding-top:10px}
+:is(#case,#project-demo) .phase2-board :is(button,summary,a[role="button"]){min-height:44px;min-width:44px;max-width:100%;width:auto;margin:0;padding:9px 11px;border:1px solid var(--p2-border);border-radius:7px;color:var(--p2-text);background:#173a47;font:650 .83rem/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation;scroll-margin-top:64px}
+:is(#case,#project-demo) .phase2-board :is(button,summary,a[role="button"]):focus-visible{outline:3px solid #ffdf9e;outline-offset:3px;box-shadow:0 0 0 5px #112731}
+:is(#case,#project-demo) .phase2-board button:disabled{background:#253943;border-color:#627980;color:#adbec3;cursor:default;opacity:1}
+@media(hover:hover){:is(#case,#project-demo) .phase2-board button:not(:disabled):hover{border-color:var(--p2-gold);background:#254955}}
+:is(#case,#project-demo) .phase2-board :is(button[aria-pressed="true"],button[aria-selected="true"]){background:#e9c58a;color:#173139;border-color:#e9c58a;box-shadow:inset 0 0 0 2px #8c6c3b}
+:is(#case,#project-demo) .phase2-board button.phase2-action-primary:not(:disabled){background:var(--p2-gold);color:#163039;border-color:var(--p2-gold);font-weight:800}
+:is(#case,#project-demo) .phase2-board button.phase2-action-secondary{border-color:#799da4}
+:is(#case,#project-demo) .phase2-board :is(.phase2-progress,.phase2-controls,.phase2-match-lanes,.phase2-choice-list,.phase2-evidence){display:grid;gap:7px;min-width:0;max-width:100%}
+:is(#case,#project-demo) .phase2-board .phase2-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));align-items:stretch}
+:is(#case,#project-demo) .phase2-board .phase2-controls button:only-child{grid-column:1/-1;width:100%}
+:is(#case,#project-demo) .phase2-board .phase2-progress{grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr));list-style:none;padding:0;align-items:stretch}
+:is(#case,#project-demo) .phase2-board .phase2-progress>*{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:31px;padding:6px 5px;background:#193946;border:1px solid #416975;border-radius:5px;font-size:.71rem;font-weight:700;color:var(--p2-muted)}
+:is(#case,#project-demo) .phase2-board .phase2-progress>[aria-current="step"]{background:var(--p2-gold);color:#193039;border-color:var(--p2-gold)}
+:is(#case,#project-demo) .phase2-board .phase2-progress>[data-complete="true"]{color:#b1e5d7;border-color:#76b8a9}
+:is(#case,#project-demo) .phase2-board :is(.phase2-claim,.phase2-evidence-card,.phase2-result,.phase2-receipt,.phase2-clues,.phase2-peer-chart,.phase2-vote-history){border:1px solid var(--p2-border);border-radius:7px;padding:12px;background:var(--p2-surface)}
+:is(#case,#project-demo) .phase2-board :is(.phase2-result,.phase2-receipt){display:grid;gap:8px}
+:is(#case,#project-demo) .phase2-board .phase2-result[data-status="incorrect"]{border-left:4px solid #efbf89;background:#3d302a;color:#ffe7cb}
+:is(#case,#project-demo) .phase2-board .phase2-result[data-status="correct"]{border-left:4px solid var(--p2-sea)}
+:is(#case,#project-demo) .phase2-board .phase2-receipt[data-complete="true"]{border:2px solid #85c9b8;background:#183d40}
+:is(#case,#project-demo) .phase2-board .phase2-vote-history{font-size:.79rem;color:var(--p2-muted)}
+/* Detective: paper evidence slips, equal verdict lanes, explicit ink stamp. */
+#case .handoff-detective :is(.phase2-claim,.phase2-evidence-card){position:relative;display:grid;gap:7px;background:var(--p2-paper);color:var(--p2-ink);border:1px solid #bba985;border-radius:5px;box-shadow:2px 4px 0 #040d13}
+#case .handoff-detective :is(.phase2-claim,.phase2-evidence-card) :is(.phase2-kicker,small){color:#4e6057}
+#case .handoff-detective .phase2-claim{border-top:5px solid #c0a16c}
+#case .handoff-detective .phase2-claim :is(blockquote,p,strong),#case .handoff-detective .phase2-evidence-card blockquote{color:var(--p2-ink);font-size:clamp(.98rem,4vw,1.15rem);font-weight:725;line-height:1.4}
+#case .handoff-detective .phase2-evidence{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#case .handoff-detective .phase2-evidence>.phase2-evidence-card{grid-column:1/-1}
+#case .handoff-detective .phase2-evidence>button{min-height:52px;padding:7px 5px}
+#case .handoff-detective .phase2-evidence>button[aria-pressed="true"]{background:var(--p2-paper);color:var(--p2-ink);border-color:#cfb77d}
+#case .handoff-detective .phase2-evidence-card:has(button[aria-pressed="true"]),#case .handoff-detective .phase2-evidence-card[data-selected="true"]{outline:2px solid var(--p2-gold);outline-offset:2px}
+#case .handoff-detective .phase2-match-lanes{grid-template-columns:1fr}
+#case .handoff-detective .phase2-match-lanes button{width:100%;min-height:49px;background:#173a47;border:1px solid #789aa1;color:var(--p2-text);font-weight:750;text-align:center}
+#case .handoff-detective .phase2-match-lanes button[aria-pressed="true"]{border:2px solid var(--p2-gold);box-shadow:inset 0 0 0 2px #40535a}
+#case .handoff-detective .phase2-result:is([data-verdict="needs-confirmation"],[data-verdict="supported"]){background:var(--p2-paper);color:var(--p2-ink);border:1px solid #bba985;box-shadow:2px 4px 0 #040d13}
+#case .handoff-detective .phase2-stamp{display:inline-flex;align-items:center;justify-content:center;justify-self:start;width:fit-content;max-width:100%;padding:6px 11px;color:#963c36;background:var(--p2-paper);border:4px double currentColor;border-radius:4px;font-weight:900;letter-spacing:.055em;text-transform:uppercase;font-size:clamp(.82rem,3vw,1.04rem);line-height:1.2;transform:rotate(-3deg);margin:4px 5px 8px}
+#case .handoff-detective .phase2-stamp:is([data-verdict="supported"],[data-complete="true"]){color:#205c50}
+#case .handoff-detective .phase2-receipt[data-complete="true"]{background:var(--p2-paper);color:var(--p2-ink);border:2px solid #99aaa0}
+/* Crowd: spotlight stage, dramatic clue, peer chart and explicit score. */
+#project-demo .crowd-mystery{background:radial-gradient(ellipse at 50% 15%,#1a4051 0%,#102c3b 38%,#091c26 79%);border-color:#648e9d}
+#project-demo .crowd-mystery .phase2-progress{grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:6px}
+#project-demo .crowd-mystery .phase2-progress>*{border-radius:20px;border-color:#6b9da8;min-height:31px;padding:5px 4px}
+#project-demo .crowd-mystery .phase2-progress>[aria-current="step"]{color:#173139;background:var(--p2-gold);border-color:var(--p2-gold)}
+#project-demo .crowd-mystery .phase2-clues{background:#153b49;border:1px solid var(--p2-sea);padding:15px 13px}
+#project-demo .crowd-mystery .phase2-clues :is(blockquote,p,strong):not(.phase2-kicker){font-size:clamp(1.1rem,5vw,1.42rem);font-weight:740;line-height:1.36}
+#project-demo .crowd-mystery .phase2-choice-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#project-demo .crowd-mystery .phase2-choice-list button{width:100%;min-height:48px}
+#project-demo .crowd-mystery .phase2-peer-chart{display:grid;gap:8px;background:#113744}
+#project-demo .crowd-mystery .phase2-peer-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(32px,1fr) minmax(1.5rem,auto);align-items:center;gap:8px;font-size:.75rem;line-height:1.3}
+#project-demo .crowd-mystery .phase2-bar{height:10px;max-width:100%;min-width:0;border-radius:8px;background:#476b78;overflow:hidden}
+#project-demo .crowd-mystery .phase2-bar>*{display:block;height:100%;max-width:100%;border-radius:8px;background:var(--p2-sea)}
+#project-demo .crowd-mystery .phase2-audience{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;align-items:center}
+#project-demo .crowd-mystery .phase2-dot{display:block;width:100%;aspect-ratio:1;max-width:18px;justify-self:center;border:1px solid #8ca8b1;border-radius:50%;background:#566d7a}
+#project-demo .crowd-mystery .phase2-dot[data-voted="true"]{background:var(--p2-sea);border-color:var(--p2-sea)}
+#project-demo .crowd-mystery .phase2-score{display:grid;text-align:center;gap:8px;color:var(--p2-text);border:1px solid var(--p2-gold);border-radius:8px;background:#142e3c;padding:14px 10px}
+#project-demo .crowd-mystery .phase2-score-main{font:700 clamp(1.9rem,8vw,2.9rem)/1.15 system-ui,sans-serif;color:var(--p2-text)}
+#project-demo .crowd-mystery .phase2-score-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#project-demo .crowd-mystery .phase2-score-pair>*{display:grid;gap:4px;text-align:left;padding:9px;background:#1d4652;border:1px solid #71919c;border-radius:6px}
+#project-demo .crowd-mystery .phase2-receipt[data-complete="true"]{background:var(--p2-paper);color:var(--p2-ink);text-align:center;font-weight:730;border-color:#c1ac7e}
+@media(max-width:390px){
+ :is(#case,#project-demo) .phase2-board{padding:9px;gap:10px;font-size:.86rem}
+ :is(#case,#project-demo) .phase2-board :is(.phase2-claim,.phase2-evidence-card,.phase2-result,.phase2-receipt,.phase2-clues,.phase2-peer-chart,.phase2-vote-history){padding:10px}
+ :is(#case,#project-demo) .phase2-board .phase2-progress>*{font-size:.66rem}
+}
+@media(max-width:340px){
+ :is(#case,#project-demo) .phase2-board{padding:7px}
+ :is(#case,#project-demo) .phase2-board .phase2-controls,#project-demo .crowd-mystery .phase2-choice-list{grid-template-columns:1fr}
+ #project-demo .crowd-mystery .phase2-peer-row{grid-template-columns:minmax(0,1.3fr) minmax(24px,.8fr) auto;gap:4px}
+}
+@media(max-height:500px){:is(#case,#project-demo) .phase2-board{padding:9px;gap:8px}}
+@media(prefers-reduced-motion:reduce){:is(#case,#project-demo) .phase2-board,:is(#case,#project-demo) .phase2-board *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Renderer alignment: full-size evidence cards and a single panel-owned scroll. */
+:is(#case,#project-demo) .phase2-board .phase2-content{display:grid;align-content:start;gap:12px;min-width:0}
+#case .handoff-detective .phase2-section-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#case .handoff-detective .phase2-evidence-card .phase2-source-note{color:#4e6057;border:0;padding:0}
+#case .handoff-detective button.phase2-evidence-card{text-align:left;justify-items:start;min-height:52px;line-height:1.35}
+#case .handoff-detective .phase2-quote{display:block;color:var(--p2-ink);font-size:.9rem;font-weight:690}
+:is(#case,#project-demo) .phase2-board .phase2-counter{color:var(--p2-sea);font-weight:700;font-size:.77rem}
+#case .handoff-detective .phase2-evidence-card .phase2-counter{color:#205c50}
+:is(#case,#project-demo) .phase2-board .phase2-receipt dl{display:grid;gap:3px}
+:is(#case,#project-demo) .phase2-board .phase2-receipt dd{margin:0 0 8px;overflow-wrap:anywhere}
+:is(#case,#project-demo) .phase2-board .phase2-receipt dt{font-weight:750}
+/* Evidence cards use state-aware foregrounds: dark unselected, cream selected.
+   Explicit descendant colors prevent the static paper-card rule from leaking onto buttons. */
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"]{background:#173a47;color:#f8f1e3;border-color:#799da4}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"] .phase2-kicker{color:#e9c58a}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"] .phase2-source-note{color:#c8d7d8}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"] .phase2-quote{color:#f8f1e3}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"] .phase2-counter{color:#8ce0d0}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="true"]{background:#eee0be;color:#203934;border-color:#cfb77d}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="true"] :is(.phase2-kicker,.phase2-source-note){color:#4e6057}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="true"] .phase2-quote{color:#203934}
+#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="true"] .phase2-counter{color:#205c50}
+@media(hover:hover){#case .handoff-detective .phase2-evidence>button.phase2-evidence-card[aria-pressed="false"]:not(:disabled):hover{background:#254955}}
+/* Match verdicts are equally weighted before a decision; no gold correctness hint. */
+#case .handoff-detective .phase2-match-lanes button:not(:disabled){background:#173a47;color:#f8f1e3;border:1px solid #789aa1;font-weight:750}
+#case .handoff-detective .phase2-match-lanes button:disabled{background:#253943;color:#adbec3;border:1px solid #627980;font-weight:750}
+@media(hover:hover){#case .handoff-detective .phase2-match-lanes button:not(:disabled):hover{background:#254955;border-color:#e9c58a}}
+:is(#case,#project-demo) .phase2-board .phase2-receipt[data-complete="true"] .phase2-kicker{color:#4e6057}
+/* The clue/answer kicker is its own line, and focus lands below the sticky Close. */
+:is(#case,#project-demo) .phase2-board .phase2-kicker{display:block;margin-bottom:4px}
+:is(#case,#project-demo) .phase2-board :is(.phase2-claim,.phase2-clues) >strong{display:block}
+:is(#case,#project-demo) .phase2-board .phase2-title{scroll-margin-block-start:76px}
+:is(#case,#project-demo) .phase2-board .phase2-progress>[data-complete="true"]{background:#244852;color:#b1e5d7;border-color:#76b8a9}
