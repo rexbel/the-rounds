@@ -1,0 +1,5 @@
+# Public V31/V32 scoped source references
+
+These are selected public release implementation and regression snapshots, not a complete runnable copy of the hosted campus. The original-art runnable edition remains at the repository root. Exact runtime source snapshots cover the optional R2 model transport, bounded startup alternatives and gzip identity, scenic skyline transformation, and the B1 camera solver and framing. Regression references require other hosted source modules and authored donor geometry intentionally not redistributed. The R2 test uses a generic unapproved hostname in place of one nonpublic negative-control hostname; this does not change the tested exclusion. All other files are exact public source. The app's public-level selection, honest degraded-state indicator, and camera integration are explained in the [release report](../public-v32-combined-release.md); no private source, artwork, donor binaries, or access secrets included here.
+
+The prior [V30 reusable transport snapshot](../public-v30-source/) is preserved for comparison.
