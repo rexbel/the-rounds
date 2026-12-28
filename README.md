@@ -6,6 +6,10 @@
 
 The public deployment retains the original R2 seating and compact local fallback; mobile rooftop loading is bounded and buffer changes are coalesced only when drawing. [Implementation, test evidence and limitations](docs/public-v36-reliability.md).
 
+![Actual public V36 reception gameplay canvas](docs/screenshots/v36-native-reception.png)
+
+*Genuine 1920 × 963 native Mac Chrome gameplay canvas of the exact public V36 replica, with the compact local seating fallback. Live R2 delivery was tested separately.*
+
 ### V34 default deferred décor and tour-transfer priority
 
 ![Actual public V34 atrium gameplay canvas](docs/screenshots/v34-native-atrium.png)

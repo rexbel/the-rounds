@@ -33,4 +33,12 @@ V36: 75 static files, **261,492,744 bytes**, +2,760 bytes relative to V35; 72 ex
 
 See [V33 Wave 2 attribution](public-v33-wave2-decor.md) and [V34 scheduling rationale](public-v34-decor-priority.md). [Scoped reusable source references](public-v36-source/) are deliberately not a full hosted runtime.
 
-Native canvas captures are pending export approval. The native route checks above refer to the exact candidate replica, not a claim of a physical iPhone GPU diagnosis.
+## Live native verification
+
+Both public hostnames served the exact V36 main and rooftop module. Direct GET verified all four existing R2 object hashes and byte lengths. Native Mac compact default startup made no décor, R2 or B1 request before Begin, then loaded the correct remote mobile reception seating and atrium ceiling. The actual physical rooftop rendered, accepted walking/orbit and returned to the campus without console errors. Local décor opt-out used the compact local seating and ceiling. Separate B1 opt-in tests delivered the valid local optimized basement and remained playable; a successful live remote B1 transfer was not independently observed in these V36 runs. Prior opt-in transport evidence is historical, not a claim of current remote B1 success.
+
+## Native visual evidence
+
+![Actual public V36 reception gameplay canvas](screenshots/v36-native-reception.png)
+
+1920 × 963 PNG, 3,305,990 bytes, SHA-256 `85d3bfed2e6d3788ddb4d25eccb703dcb3ebed742f4ccd0187888ff627e61f1a`. Exact unmodified V36 source and main hash verified before isolated QA-only canvas exporter; genuine Mac Chrome gameplay at reception with compact local fallback seating in desktop opt-out, ordinary staff visible. Not a direct hosted screenshot or R2 benchmark; no HTML HUD, hidden discoveries, private content or metadata. This archive includes the confirmed exported reception capture only. Rooftop was inspected in native gameplay; no portable rooftop image was obtained.
