@@ -2,6 +2,14 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the reproducible original-art public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
+### V35–36 seating reclaim and rendering reliability
+
+The public deployment retains the original R2 seating and compact local fallback; mobile rooftop loading is bounded and buffer changes are coalesced only when drawing. [Implementation, test evidence and limitations](docs/public-v36-reliability.md).
+
+![Actual public V36 reception gameplay canvas](docs/screenshots/v36-native-reception.png)
+
+*Genuine 1920 × 963 native Mac Chrome gameplay canvas of the exact public V36 replica, with the compact local seating fallback. Live R2 delivery was tested separately.*
+
 ### V34 default deferred décor and tour-transfer priority
 
 ![Actual public V34 atrium gameplay canvas](docs/screenshots/v34-native-atrium.png)
@@ -125,7 +133,9 @@ This archived original-art edition deliberately uses an original unbranded illum
 
 *Actual public source meshes in matched rear and side phases, rendered offline using Blender from skinned Three.js vertices. This is a model diagnostic, not native gameplay. The narrower V21 stance and shoe angle are visible; the temporal upper-body improvement is quantified in the release note.*
 
-V34 is the current verified [public hosted release](https://rounds.nextrex.health). Optional décor defaults to R2 after Begin, with [local décor opt-out](https://rounds.nextrex.health/?r2Decor=0), identical local fallback and unchanged separate B1 opt-in. A cinematic-floor priority correction cancels in-flight optional work before critical loading, and reschedules after the tour. All 89 regression commands, live mobile/desktop, opt-out, independent security review and physical iPhone acceptance passed. No asset removed. [V34 release narrative](docs/public-v34-decor-priority.md) · [Scoped reusable source](docs/public-v34-source/).
+V36 is the current verified [public hosted release](https://rounds.nextrex.health). V35 reclaimed 2.57 MiB of redundant desktop seating delivery while retaining the R2 original and compact local fallback. V36 adds pre-draw buffer coalescing and failure-safe compact rooftop loading with delayed cosmetic admission. All 91 regression commands, native candidate QA, independent security review and exact hosted hashes passed; staged rooftop iPhone acceptance passed. Intermittent device-level flash diagnosis remains open. [V35–36 release narrative](docs/public-v36-reliability.md) · [Scoped reusable source](docs/public-v36-source/).
+
+V34 is an earlier verified [public hosted release](https://rounds.nextrex.health). Optional décor defaults to R2 after Begin, with [local décor opt-out](https://rounds.nextrex.health/?r2Decor=0), identical local fallback and unchanged separate B1 opt-in. A cinematic-floor priority correction cancels in-flight optional work before critical loading, and reschedules after the tour. All 89 regression commands, live mobile/desktop, opt-out, independent security review and physical iPhone acceptance passed. No asset removed. [V34 release narrative](docs/public-v34-decor-priority.md) · [Scoped reusable source](docs/public-v34-source/).
 
 V33 is an earlier verified [public hosted release](https://rounds.nextrex.health). An explicit [Wave 2 test link](https://rounds.nextrex.health/?r2Decor=1) enables R2 for the profile-correct reception seating and atrium ceiling only after Begin. All 89 regression commands, native normal/opt-in mobile and desktop, independent security review, exact hosted checks and physical iPhone acceptance passed. All original local fallback models remain intact. [Wave 2 release narrative](docs/public-v33-wave2-decor.md) · [Scoped reusable source](docs/public-v33-source/).
 
