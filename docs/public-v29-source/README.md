@@ -1,0 +1,7 @@
+# V29 reusable material batching and provenance
+
+The original public V29 runtime certifies authored source geometry and source material roles, exports only compatible mesh data, reuses already-resident materials, stages merged geometry transactionally, limits draw/triangle/memory budgets, and falls back to the accepted garden on missing or incompatible assets. This folder preserves a generalized, standalone example of the material batching mechanism using synthetic geometry, not the exact proprietary hosted application or licensed model files. No world placement coordinates or private assets are shared.
+
+- [Original authored oak provenance](oak-source-provenance.json) records selected LOD1 source names, source mesh bounds and triangle counts, geometry/UV hashes and attribution.
+- [Generic material batching example](resident-material-batches.mjs) and [synthetic test](test-resident-material-batches.mjs) verify shared material identity, transformed bounds, source immutability, capacity failure and borrowed material ownership. Run from the repository after `npm ci` with `node docs/public-v29-source/test-resident-material-batches.mjs`. The example passed against the V29 Three.js dependency; it is intentionally not a substitute for renderer-specific source certification, placement and lifecycle tests.
+- [Public V29 release note](../public-v29-neighborhood-garden.md) records tested outcomes and capture provenance.

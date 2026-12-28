@@ -1,0 +1,83 @@
+{
+  "author": "LOLIPOP",
+  "license": "CC BY 4.0",
+  "source_url": "https://skfb.ly/pNwKz",
+  "source_fbx_sha256": "dab0a11ee6ade237bfa5b0a55f38b04a142a12c6afce5491a2056fe62f64eed5",
+  "source_materials": {
+    "Bark_Mat": [
+      "Oak bark tex_Normal.png"
+    ],
+    "Cluster_Mat": []
+  },
+  "same_material_objects_as_resident_small001_002_003": true,
+  "variants": [
+    {
+      "role": "OakMedium001",
+      "variant": "Medium_oak_tree__001_LOD1",
+      "source_height": 10.544934272766113,
+      "source_min": [
+        -4.571836471557617,
+        -3.0380542278289795,
+        -0.023359233513474464
+      ],
+      "source_max": [
+        4.315096855163574,
+        4.419064044952393,
+        10.521574974060059
+      ],
+      "source_triangle_count": 1854,
+      "bark_tris": 774,
+      "foliage_tris": 1080,
+      "source_position_sha256": "4b118f4c0b4b58d033b40f12465729a113d2ce91ca633a74965429ac3ab6d7f9",
+      "source_uv_sha256": "2486d1adc1b0cab4de1a40c8133556548a82e182dbd2dbbc44b8f81bce3ab20b",
+      "custom_normals": true,
+      "source_color": true
+    },
+    {
+      "role": "OakMedium003",
+      "variant": "Medium_oak_tree__003_LOD1",
+      "source_height": 12.688347816467285,
+      "source_min": [
+        -5.076590061187744,
+        -3.987230062484741,
+        -0.20673252642154694
+      ],
+      "source_max": [
+        4.325052738189697,
+        5.327240943908691,
+        12.48161506652832
+      ],
+      "source_triangle_count": 2612,
+      "bark_tris": 1004,
+      "foliage_tris": 1608,
+      "source_position_sha256": "b535feced99fe50827c77fa5397d833e8f2d30089341626b8f3a4cd395d398dd",
+      "source_uv_sha256": "75c3268b84e9d8963e66931c83a35e261bc792a8dec5baef5fde3f051fe65255",
+      "custom_normals": true,
+      "source_color": true
+    },
+    {
+      "role": "OakSmall003",
+      "variant": "Small_oak_tree__003_LOD1",
+      "source_height": 5.355591297149658,
+      "source_min": [
+        -1.9220417737960815,
+        -2.075472831726074,
+        -0.21508543193340302
+      ],
+      "source_max": [
+        1.6705728769302368,
+        1.3802608251571655,
+        5.140505790710449
+      ],
+      "source_triangle_count": 797,
+      "bark_tris": 473,
+      "foliage_tris": 324,
+      "source_position_sha256": "13010a8d5c526ae5486e10de996ffafd4c223032923f888ceff0283f359eb04e",
+      "source_uv_sha256": "daa0317804e1f639c471cc2ad21128c0f61f40e331393a723cf46d9520ce2dbc",
+      "custom_normals": true,
+      "source_color": true
+    }
+  ],
+  "asset_sha256": "2bc50ab3e237b3fd5521c4f4d5b9b8b141bd58f5119d9ac4c4959d2bc52e3faf",
+  "bytes": 241180
+}
