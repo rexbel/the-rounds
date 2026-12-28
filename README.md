@@ -2,6 +2,14 @@
 
 **A playable 3D hospital portfolio and reproducible development journal by Rex Belgarde.** This repository is the reproducible original-art public edition, with an original illuminated circular arrival stage, compact navigation, and fictional local exercises. Explore clinical product design, evidence-first AI, and the craft of building an immersive browser experience with Three.js, Rapier, and Blender.
 
+### V32 reliability and camera refinement
+
+| Continuous garden skyline | Wider stable basement view |
+| --- | --- |
+| ![Actual public V32 compact garden](docs/screenshots/v32-native-garden.png) | ![Actual public V32 compact basement](docs/screenshots/v32-native-basement.png) |
+
+*Genuine 393 × 643 Mac Chrome gameplay canvases from the verified public source and an isolated capture-only exporter, not concepts. [V31 R2 pilot and V32 combined release rationale, measurements and verification](docs/public-v32-combined-release.md).*
+
 ### V30 startup refinement: lossless model delivery
 
 | Public arrival, desktop | Public arrival, compact |
@@ -105,7 +113,9 @@ This archived original-art edition deliberately uses an original unbranded illum
 
 *Actual public source meshes in matched rear and side phases, rendered offline using Blender from skinned Three.js vertices. This is a model diagnostic, not native gameplay. The narrower V21 stance and shoe angle are visible; the temporal upper-body improvement is quantified in the release note.*
 
-V30 is the current verified [public hosted release](https://rounds.nextrex.health). The verified public models are delivered using lossless gzip companions with integrity checks, bounded progress-aware startup and original fallback. At a controlled 10 Mbps in native Mac Chrome, compact readiness improved from 24.46 s to 15.12 s and ready model data fell from 25.71 MB to 13.76 MB; desktop improved from 30.35 s with degraded art to 23.68 s with the full campus. All 85 checks and independent security review passed. The corresponding private build passed physical iPhone acceptance. [Audit and native captures](docs/public-v30-startup-transport.md) · [Reusable transport source](docs/public-v30-source/).
+V32 is the current verified [public hosted release](https://rounds.nextrex.health). It combines a continuous skyline, recoverable startup transport and a wider, stable basement camera. V31 introduced the public mobile basement R2 pilot as an explicit opt-in, retaining all on-site fallback assets. V32 preserves this boundary. All 88 regression commands, native gameplay/failure tests, independent security review and both hosted addresses passed. The corresponding owner-review refinements passed physical iPhone acceptance. [Release narrative and native evidence](docs/public-v32-combined-release.md) · [Scoped reusable source](docs/public-v32-source/).
+
+V30 is an earlier verified [public hosted release](https://rounds.nextrex.health). The verified public models are delivered using lossless gzip companions with integrity checks, bounded progress-aware startup and original fallback. At a controlled 10 Mbps in native Mac Chrome, compact readiness improved from 24.46 s to 15.12 s and ready model data fell from 25.71 MB to 13.76 MB; desktop improved from 30.35 s with degraded art to 23.68 s with the full campus. All 85 checks and independent security review passed. The corresponding private build passed physical iPhone acceptance. [Audit and native captures](docs/public-v30-startup-transport.md) · [Reusable transport source](docs/public-v30-source/).
 
 V29 is the preceding verified [public hosted release](https://rounds.nextrex.health). It uses three distinct original oak-pack LOD1 variants, layered planting and textured Brooklyn rowhouses extending around the western return. The accepted owner review build passed physical iPhone testing. All 83 public regression commands, native compact/desktop visual and fallback checks, security review and exact hosted checks passed. Only 252,557 additional static bytes, including a geometry-only 241,180-byte GLB; no duplicate texture downloads or added lights. [Release rationale and public capture provenance](docs/public-v29-neighborhood-garden.md) · [Reusable material batching pattern and original asset provenance](docs/public-v29-source/).
 
